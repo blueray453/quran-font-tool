@@ -1,0 +1,6 @@
+@font-face {
+  font-family: 'Quran';
+  src: url('fonts/Amiri-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+.quran { font-family: 'Quran', serif; direction: rtl; }
