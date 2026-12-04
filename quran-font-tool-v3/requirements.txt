@@ -1,2 +1,0 @@
-fonttools>=4.40
-brotli>=1.0

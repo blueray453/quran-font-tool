@@ -1,6 +1,6 @@
 # Quran font tool (`qtool`)
 
-One program that answers the practical questions about Arabic and Qur'anic fonts and text: *do these fonts cover my text? which fonts should I combine? how does it look? what CSS do I use? which script is my text?* The report lists every **question followed by its answer**, so you can see what each check is for.
+One program that answers the practical questions about Arabic and Qur'anic fonts and text: *do these fonts cover my text? which fonts should I combine? how does it look? which script is my text? is each file really the font its name says?* The report lists every **question followed by its answer**, so you can see what each check is for.
 
 It reads **all fonts in the `fonts/` folder** and **all text in the `input/` folder** (or text piped in), and writes a fresh report to `output/` every time you run it. Add or remove a font, run again, get a new report.
 
@@ -27,7 +27,7 @@ quran-font-tool/
   requirements.txt    fonttools, brotli
   fonts/              your fonts: add, remove, or organise in subfolders
   input/              your text: every *.txt here is used when you give no other text
-  output/             the report (HTML, Markdown, JSON) and fonts.css; overwritten each run
+  output/             the report — report.html plus separate data files for the two tabs: report-font.md/.json and report-text.md/.json; overwritten each run
   docs/QUESTIONS.md   what every question means and how it is computed
   docs/FONTS.md       inventory of the fonts in this package (with licence warnings)
 ```
@@ -44,10 +44,10 @@ To use fonts from another place: `python qtool.py --fonts /path/to/fonts` (repea
 
 ## Giving it text
 
-Text priority: `--text` / `--text-file` / stdin first; if none is given, every `input/*.txt` is used. Use `--no-input` to ignore the folder.
+Text priority: `--text` / `--text-file` / stdin first. **If you give no text at all, every `input/*.txt` file is used (in this package: `input/sample.txt`) and the report says so** — the header shows "package default — no text was given", so there is never a doubt about what was analysed. Use `--no-input` to disable the fallback entirely.
 
 ```
-python qtool.py                                  # fonts/ + input/*.txt
+python qtool.py                                  # fonts/ + input/*.txt (default, and the report says so)
 python qtool.py --text-file my_verses.txt
 python qtool.py --text "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ"
 cat lines.txt | python qtool.py                  # stdin (any program that prints Arabic lines)
@@ -69,14 +69,23 @@ Windows tip: if piped Arabic looks wrong in PowerShell, save the text to a UTF-8
 | Command | Questions it runs |
 |---|---|
 | `report` | everything below |
-| `check` | 1 coverage, 3 decomposition, 5 Qur'anic marks, 7 shaping, 8 glyph health, 10 encoding |
+| `check` | 1 coverage, 5 Qur'anic marks, 7 shaping, 8 glyph health |
 | `pick` | 2 best fonts, 4 font combination |
 | `show` | 11 how the text looks, 12 how the pause signs look |
-| `ship` | 16 licence/embedding flags, 17 script characters, 18 duplicates, 20 CSS, 21 subset fonts, 25 unicode-range values |
-| `text` | 22 character inventory, 23 which script, 24 unusual characters |
+| `ship` | 16 licence/embedding flags, 17 script compatibility, 18 duplicates, 25 unicode-range values, 27 file name vs font name + table sizes |
+| `text` | 10 encoding/private-use, 23 which script, 24 unusual characters, 26 Unicode-point verification |
 | `list` | print the fonts found, then stop |
 
 Question numbers never change, so `--only 1,4,23` always means the same thing. Details: `docs/QUESTIONS.md`.
+
+## The two tabs
+
+The HTML report and the data files are split the way you think about the work:
+
+| Tab | File | Questions |
+|---|---|---|
+| **Font analysis** | `report-font.json`, `report-font.md` | 1, 2, 4, 5, 7, 8, 11, 12, 16, 17, 18, 25, 27 |
+| **Text analysis** | `report-text.json`, `report-text.md` | 10, 23, 24, 26 |
 
 ## Options
 
@@ -88,31 +97,26 @@ Question numbers never change, so `--only 1,4,23` always means the same thing. D
 | `--only 1,4,23` | run only these questions |
 | `--out DIR` | output folder. Default: `output/` next to `qtool.py` |
 | `--format html,md,json` | which report files to write (default all three) |
-| `--primary FILE` | force the primary font for question 4 and the CSS |
-| `--family NAME` | CSS `font-family` name (default `Quran`) |
-| `--css-path PATH` | URL prefix for fonts in the CSS (default `fonts/`) |
-| `--subset` | create subset `.woff2` files with only your characters (Q21) |
-| `--keep "chars"` | extra characters to keep when subsetting |
+| `--primary FILE` | force the primary font for question 4 |
 | `--refs DIR` | folder of Quran JSON files; lines are matched to verse keys (Q23) |
-| `--sample-lines N`, `--embed top\|all\|none` | how many sample lines (default 3) and how many fonts are embedded in the HTML (default the 6 best) |
+| `--sample-lines N` | limit specimen lines in Q11 (default: **all** lines of your input) |
+| `--embed top\|all\|none` | how many fonts are embedded in the HTML (default **all**, so every font shows specimens) |
 | `-q` | print nothing to the console |
 
 ## What you get in `output/`
 
 | File | Content |
 |---|---|
-| `report.html` | the question-and-answer report with rendered specimens (fonts embedded, works offline) |
-| `report.md` | the same answers and tables as Markdown (no specimens) |
-| `report.json` | the answers and tables as data |
-| `fonts.css` | `@font-face` rules for the chosen primary font and fallbacks — every face carries its `unicode-range` value (Q20); the values for all fonts are in Q25 |
-| `fonts/` | subset `.woff2` files, only with `--subset` (their unicode-range is in Q21) |
+| `report.html` | the question-and-answer report with two tabs (Font analysis / Text analysis), rendered specimens (all input lines, all fonts embedded — works offline) |
+| `report-font.json` / `report-font.md` | the font-analysis questions as data / Markdown |
+| `report-text.json` / `report-text.md` | the text-analysis questions as data / Markdown |
 
 ## Common jobs
 
-- **"Which font should I use for my site?"** `python qtool.py report --only 2,4,11,20`, then open `output/report.html` and use `output/fonts.css`.
-- **"Does this new font work for my text?"** drop it in `fonts/`, run, look at Q1, Q8, Q11.
+- **"Which font should I use for my site?"** `python qtool.py report --only 2,4,11`, then open `output/report.html`; Q25 holds the `unicode-range` value of every font.
+- **"Does this new font work for my text?"** drop it in `fonts/`, run, look at Q1, Q8, Q11, Q26.
 - **"Which script is my text?"** `python qtool.py text --refs /path/to/quran-json-folder` (Uthmani, Imlaei or IndoPak, plus verse keys for exact matches).
-- **"Make the fonts small for the web."** `python qtool.py report --only 4,20,21 --subset`, then use `output/fonts/` and `output/fonts.css`. Check the licence first: some fonts forbid subsetting or require renaming.
+- **"Is this file really the font it claims to be?"** Q27: internal name table vs file name, plus per-table sizes as a fingerprint.
 
 ## Troubleshooting
 
@@ -122,7 +126,7 @@ Question numbers never change, so `--only 1,4,23` always means the same thing. D
 | `Missing dependency` | `pip install -r requirements.txt` |
 | `.woff2` fonts are skipped or fail | `pip install brotli` |
 | Many questions say "Skipped: needs Arabic text" | give text (`input/*.txt`, stdin, `--text`) |
-| Report is large (3 MB) | fonts are embedded for the specimens; use `--embed none` |
+| Report is large (~10 MB) | every font is embedded so all specimens render; use `--embed top` (6 best fonts) or `--embed none` |
 | Arabic looks wrong in the terminal | the files are fine; open the HTML report |
 
 ## Limits you should know
@@ -132,4 +136,4 @@ Question numbers never change, so `--only 1,4,23` always means the same thing. D
 - Embedding and licence flags are hints, not legal advice. **No licence files came with the bundled fonts**; see `docs/FONTS.md` and check each licence before you redistribute the package or publish a font.
 - Not included (optional ideas): mark-collision detection, PNG specimens without font fallback, visual font diff, three-script text comparison.
 
-Version 1.1.0
+Version 1.2.0
