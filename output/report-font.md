@@ -6,7 +6,7 @@ About the font files only. No text needed.
 
 ## F1. Is each font file really the font its name suggests, and is any font stored twice?
 
-**Answer:** 6 of 23 files carry a file name that differs from the font's internal name: DigitalKhattV2.otf, font-arabic2.woff2, font.ttf, Indopak Nastaleeq.ttf, UthmanicHafs_V22.ttf, UthmanTN1.otf. 2 group(s) of files are the same font stored more than once: AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf = Indopak Nastaleeq.ttf = font.ttf; KFGQPC Uthman Taha Naskh Regular.ttf = UthmanTN1.otf.
+**Answer:** 6 of 23 files carry a file name that differs from the font's internal name: DigitalKhattV2.otf, font-arabic2.woff2, font.ttf, Indopak Nastaleeq.ttf, UthmanicHafs_V22.ttf, UthmanTN1.otf. 2 group(s) of files are the same font stored more than once: AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf = Indopak Nastaleeq.ttf = font.ttf; KFGQPC Uthman Taha Naskh Regular.ttf = UthmanTN1.otf. 1 file(s) in the font folder were skipped (listed below the table).
 
 | File | File name vs font name | Family (name ID 1) | Full name (ID 4) | PostScript (ID 6) | Version (ID 5) | File size | Glyphs / mapped characters | Tables | Largest tables (size) | SHA-256 (first 12) | Same font as |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -35,6 +35,8 @@ About the font files only. No text needed.
 | UthmanTN1.otf | DIFFERENT | KFGQPC Uthman Taha Naskh | KFGQPC Uthman Taha Naskh | KFGQPCUthmanTahaNaskh | Version 0.10 | 169 KB | 637 / 293 | 21 | glyf 96K hdmx 14K GPOS 13K GSUB 12K post 7K DSIG 6K | d034f4895ef5 | KFGQPC Uthman Taha Naskh Regular.ttf |
 
 The file name proves nothing: vendors rename files, strip spaces, append version numbers or localise them. The name table inside the font is the identity, and the table directory (which tables, how big) with the glyph count is the fingerprint: two files with the same internal name but different sizes or tables are not the same font. “Same font as” lists files with an identical checksum, or the same name, version, glyph count and character count.
+
+**Skipped, not analysed:** fontawesome-webfont.woff2 (no Arabic letters).
 
 ## F2. Who made each font, and what do its licence and embedding flags allow?
 
@@ -102,33 +104,33 @@ Compatibility = share of that script's signature characters the font maps (95–
 
 ## F4. Does each font have the Qur'anic marks (waqf signs, saktah, ﷺ, ۞, ۩ …)?
 
-**Answer:** 6 font(s) have all 29 checklist marks.
+**Answer:** 6 font(s) have all 29 checklist marks. Red cells show the missing ones.
 
-| Font | Marks present | Missing marks |
-|---|---|---|
-| _PDMS_Saleem_QuranFont Regular.ttf | 29/29 | — |
-| Al Qalam Quran Majeed Web Regular.ttf | 28/29 | U+06E5 |
-| AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf | 29/29 | — |
-| Amiri-Regular.ttf | 29/29 | — |
-| AmiriQuran.ttf | 28/29 | U+0674 |
-| AmiriQuranColored.ttf | 28/29 | U+0674 |
-| DigitalKhattIndoPak.otf | 21/29 | U+06D7 U+FDFA U+FDFD U+06E0 U+06E1 U+06E5 U+06E4 U+0674 |
-| DigitalKhattV2.otf | 22/29 | U+FDFA U+FDFD U+06E4 U+0656 U+0657 U+0615 U+0674 |
-| font-arabic2.woff2 | 11/29 | U+06D6 U+06D7 U+06D8 U+06D9 U+06DA U+06DB U+06DC U+06DE U+06E9 U+FDFD U+06DF U+06E0 U+06E1 U+06E2 U+06ED U+06E5 U+06E6 U+06E4 |
-| font.ttf | 29/29 | — |
-| Indopak Nastaleeq.ttf | 29/29 | — |
-| KacstBook.ttf | 2/29 | U+06D6 U+06D7 U+06D8 U+06D9 U+06DA U+06DB U+06DC U+06DE U+06E9 U+FDFA U+FDFD U+0670 U+0671 U+06DF U+06E0 U+06E1 U+06E2 U+06ED U+06E5 U+06E6 U+06E4 U+0653 U+0655 U+0656 U+0657 U+0615 U+0674 |
-| Katibeh-Regular.ttf | 24/29 | U+FDFA U+FDFD U+06E5 U+0657 U+0674 |
-| KFGQPC Uthman Taha Naskh Regular.ttf | 6/29 | U+06D6 U+06D7 U+06D8 U+06D9 U+06DA U+06DB U+06DC U+06DE U+06E9 U+FDFD U+0671 U+06DF U+06E0 U+06E1 U+06E2 U+06ED U+06E5 U+06E6 U+06E4 U+0656 U+0657 U+0615 U+0674 |
-| KFGQPC Uthmanic Script HAFS Regular.otf | 27/29 | U+FDFA U+FDFD |
-| KFGQPCNastaleeq-Regular.ttf | 27/29 | U+FDFA U+FDFD |
-| me_quran_volt_newmet.ttf | 25/29 | U+FDFA U+FDFD U+0615 U+0674 |
-| MUHAMMADI QURANIC FONT.ttf | 26/29 | U+FDFA U+FDFD U+0615 |
-| NotoNaskhArabic-Regular.ttf | 29/29 | — |
-| Scheherazade-Bold.ttf | 27/29 | U+FDFA U+FDFD |
-| Scheherazade-Regular.ttf | 27/29 | U+FDFA U+FDFD |
-| UthmanicHafs_V22.ttf | 27/29 | U+FDFA U+FDFD |
-| UthmanTN1.otf | 6/29 | U+06D6 U+06D7 U+06D8 U+06D9 U+06DA U+06DB U+06DC U+06DE U+06E9 U+FDFD U+0671 U+06DF U+06E0 U+06E1 U+06E2 U+06ED U+06E5 U+06E6 U+06E4 U+0656 U+0657 U+0615 U+0674 |
+| Font (marks present) | ◌ۖ | ◌ۗ | ◌ۘ | ◌ۙ | ◌ۚ | ◌ۛ | ◌ۜ | ◌۞ | ◌۩ | ﷺ | ﷽ | ◌ٰ | ٱ | ◌ـ | ◌۟ | ◌۠ | ◌ۡ | ◌ْ | ◌ۢ | ◌ۭ | ◌ۥ | ◌ۦ | ◌ۤ | ◌ٓ | ◌ٕ | ◌ٖ | ◌ٗ | ◌ؕ | ٴ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| _PDMS_Saleem_QuranFont Regular.ttf  (29/29) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Al Qalam Quran Majeed Web Regular.ttf  (28/29) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf  (29/29) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Amiri-Regular.ttf  (29/29) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| AmiriQuran.ttf  (28/29) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × |
+| AmiriQuranColored.ttf  (28/29) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × |
+| DigitalKhattIndoPak.otf  (21/29) | ✓ | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | × | × | ✓ | ✓ | ✓ | × | ✓ | × | ✓ | ✓ | ✓ | ✓ | ✓ | × |
+| DigitalKhattV2.otf  (22/29) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | × | × | × | × |
+| font-arabic2.woff2  (11/29) | × | × | × | × | × | × | × | × | × | ✓ | × | ✓ | ✓ | ✓ | × | × | × | ✓ | × | × | × | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| font.ttf  (29/29) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Indopak Nastaleeq.ttf  (29/29) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| KacstBook.ttf  (2/29) | × | × | × | × | × | × | × | × | × | × | × | × | × | ✓ | × | × | × | ✓ | × | × | × | × | × | × | × | × | × | × | × |
+| Katibeh-Regular.ttf  (24/29) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | × |
+| KFGQPC Uthman Taha Naskh Regular.ttf  (6/29) | × | × | × | × | × | × | × | × | × | ✓ | × | ✓ | × | ✓ | × | × | × | ✓ | × | × | × | × | × | ✓ | ✓ | × | × | × | × |
+| KFGQPC Uthmanic Script HAFS Regular.otf  (27/29) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| KFGQPCNastaleeq-Regular.ttf  (27/29) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| me_quran_volt_newmet.ttf  (25/29) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × |
+| MUHAMMADI QURANIC FONT.ttf  (26/29) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ |
+| NotoNaskhArabic-Regular.ttf  (29/29) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Scheherazade-Bold.ttf  (27/29) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Scheherazade-Regular.ttf  (27/29) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| UthmanicHafs_V22.ttf  (27/29) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| UthmanTN1.otf  (6/29) | × | × | × | × | × | × | × | × | × | ✓ | × | ✓ | × | ✓ | × | × | × | ✓ | × | × | × | × | × | ✓ | ✓ | × | × | × | × |
 
 | Code | Mark | Fonts that lack it |
 |---|---|---|
@@ -162,36 +164,36 @@ Compatibility = share of that script's signature characters the font maps (95–
 | U+0615 | small high tah | 6 of 23 |
 | U+0674 | high hamza | 9 of 23 |
 
-Which of these marks your text actually uses, and which fonts fail on them, is in C1 and C2.
+Green ✓ = the font maps the mark, red × = it does not. Hover a column head for its code point and name. Which of these marks your text actually uses, and which fonts fail on them, is in C1 and C2.
 
 ## F5. Will Arabic shaping and mark positioning work (OpenType features), and how tall is a line?
 
-**Answer:** 21 of 23 fonts look fully equipped. Not fully: KacstBook.ttf, MUHAMMADI QURANIC FONT.ttf.
+**Answer:** 11 of 23 fonts have everything checked here. Missing something: AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf, DigitalKhattIndoPak.otf, DigitalKhattV2.otf, font.ttf, Indopak Nastaleeq.ttf, KacstBook.ttf, KFGQPC Uthman Taha Naskh Regular.ttf, KFGQPC Uthmanic Script HAFS Regular.otf, KFGQPCNastaleeq-Regular.ttf, me_quran_volt_newmet.ttf, MUHAMMADI QURANIC FONT.ttf, UthmanTN1.otf.
 
-| Font | Arabic script tables | Joining features | Mark positioning | Mark-to-mark | Natural line height | Verdict |
-|---|---|---|---|---|---|---|
-| _PDMS_Saleem_QuranFont Regular.ttf | yes | init medi fina calt | mark | yes | 1.74 em | good |
-| Al Qalam Quran Majeed Web Regular.ttf | yes | init medi fina calt | mark | yes | 1.74 em | good |
-| AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf | yes | init medi fina calt | mark | yes | 2.11 em | good |
-| Amiri-Regular.ttf | yes | init medi fina rlig | mark | yes | 1.76 em | good |
-| AmiriQuran.ttf | yes | init medi fina rlig | mark | yes | 2.45 em | good |
-| AmiriQuranColored.ttf | yes | init medi fina rlig | mark | yes | 2.45 em | good |
-| DigitalKhattIndoPak.otf | yes | init medi fina rclt rlig | mark | yes | 2.40 em | good |
-| DigitalKhattV2.otf | yes | init medi fina rclt rlig | mark | yes | 2.40 em | good |
-| font-arabic2.woff2 | yes | init medi fina calt rlig | mark | yes | 1.09 em | good |
-| font.ttf | yes | init medi fina calt | mark | yes | 2.11 em | good |
-| Indopak Nastaleeq.ttf | yes | init medi fina calt | mark | yes | 2.11 em | good |
-| KacstBook.ttf | yes | init medi fina | mark | no | 1.10 em | no mark-to-mark |
-| Katibeh-Regular.ttf | yes | init medi fina calt rlig | mark | yes | 1.20 em | good |
-| KFGQPC Uthman Taha Naskh Regular.ttf | yes | init medi fina calt | mark | yes | 1.68 em | good |
-| KFGQPC Uthmanic Script HAFS Regular.otf | yes | init medi fina calt | mark | yes | 1.76 em | good |
-| KFGQPCNastaleeq-Regular.ttf | yes | init medi fina calt | mark | yes | 1.76 em | good |
-| me_quran_volt_newmet.ttf | yes | init medi fina calt rlig | mark | yes | 2.19 em | good |
-| MUHAMMADI QURANIC FONT.ttf | yes | init medi fina calt rlig | mark | no | 1.22 em | no mark-to-mark |
-| NotoNaskhArabic-Regular.ttf | yes | init medi fina rlig | mark | yes | 1.70 em | good |
-| Scheherazade-Bold.ttf | yes | init medi fina calt rlig | mark | yes | 1.69 em | good |
-| Scheherazade-Regular.ttf | yes | init medi fina calt rlig | mark | yes | 1.69 em | good |
-| UthmanicHafs_V22.ttf | yes | init medi fina calt rlig | mark | yes | 1.76 em | good |
-| UthmanTN1.otf | yes | init medi fina calt | mark | yes | 1.68 em | good |
+| Font | Arabic script tables | Joining features | Mark positioning | Mark-to-mark | Natural line height | Space glyph | No-break space glyph | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| _PDMS_Saleem_QuranFont Regular.ttf | yes | init medi fina calt | mark | yes | 1.74 em | yes | yes | good |
+| Al Qalam Quran Majeed Web Regular.ttf | yes | init medi fina calt | mark | yes | 1.74 em | yes | yes | good |
+| AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf | yes | init medi fina calt | mark | yes | 2.11 em | yes | no | good |
+| Amiri-Regular.ttf | yes | init medi fina rlig | mark | yes | 1.76 em | yes | yes | good |
+| AmiriQuran.ttf | yes | init medi fina rlig | mark | yes | 2.45 em | yes | yes | good |
+| AmiriQuranColored.ttf | yes | init medi fina rlig | mark | yes | 2.45 em | yes | yes | good |
+| DigitalKhattIndoPak.otf | yes | init medi fina rclt rlig | mark | yes | 2.40 em | yes | no | good |
+| DigitalKhattV2.otf | yes | init medi fina rclt rlig | mark | yes | 2.40 em | yes | no | good |
+| font-arabic2.woff2 | yes | init medi fina calt rlig | mark | yes | 1.09 em | yes | yes | good |
+| font.ttf | yes | init medi fina calt | mark | yes | 2.11 em | yes | no | good |
+| Indopak Nastaleeq.ttf | yes | init medi fina calt | mark | yes | 2.11 em | yes | no | good |
+| KacstBook.ttf | yes | init medi fina | mark | no | 1.10 em | yes | no | no mark-to-mark |
+| Katibeh-Regular.ttf | yes | init medi fina calt rlig | mark | yes | 1.20 em | yes | yes | good |
+| KFGQPC Uthman Taha Naskh Regular.ttf | yes | init medi fina calt | mark | yes | 1.68 em | yes | no | good |
+| KFGQPC Uthmanic Script HAFS Regular.otf | yes | init medi fina calt | mark | yes | 1.76 em | yes | no | good |
+| KFGQPCNastaleeq-Regular.ttf | yes | init medi fina calt | mark | yes | 1.76 em | yes | no | good |
+| me_quran_volt_newmet.ttf | yes | init medi fina calt rlig | mark | yes | 2.19 em | yes | no | good |
+| MUHAMMADI QURANIC FONT.ttf | yes | init medi fina calt rlig | mark | no | 1.22 em | yes | yes | no mark-to-mark |
+| NotoNaskhArabic-Regular.ttf | yes | init medi fina rlig | mark | yes | 1.70 em | yes | yes | good |
+| Scheherazade-Bold.ttf | yes | init medi fina calt rlig | mark | yes | 1.69 em | yes | yes | good |
+| Scheherazade-Regular.ttf | yes | init medi fina calt rlig | mark | yes | 1.69 em | yes | yes | good |
+| UthmanicHafs_V22.ttf | yes | init medi fina calt rlig | mark | yes | 1.76 em | yes | yes | good |
+| UthmanTN1.otf | yes | init medi fina calt | mark | yes | 1.68 em | yes | no | good |
 
-Features present do not guarantee good output; they show the font was built for Arabic shaping. Without mark-to-mark, stacked marks (shadda + vowel + small alef) may collide. Line height is (ascent − descent + line gap) / em from the hhea table: a low value with tall marks can clip them.
+Features present do not guarantee good output; they show the font was built for Arabic shaping. Without mark-to-mark, stacked marks (shadda + vowel + small alef) may collide. Line height is (ascent − descent + line gap) / em from the hhea table: a low value with tall marks can clip them. A missing no-break space makes browsers fall back to another font for that character.

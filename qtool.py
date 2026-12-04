@@ -140,6 +140,72 @@ P = lambda text: ("p", text)
 CODE = lambda text: ("code", text)
 RAW = lambda h, md="(see report.html for the rendered view)": ("raw", h, md)
 
+class Html(str):
+    """A table cell that carries its own HTML; the plain string is what Markdown and JSON get."""
+    def __new__(cls, plain, markup):
+        o = super().__new__(cls, plain); o.markup = markup; return o
+
+BADGE = {"problem": "bad", "blocking": "bad", "DIFFERENT": "bad", "not compatible": "bad", "limited": "bad", "error": "bad",
+         "warning": "warn", "partial": "warn", "fallback": "warn", "mostly": "warn", "no mark-to-mark": "warn",
+         "note": "info", "same": "ok", "compatible": "ok", "good": "ok"}
+def badge(text, cls): return Html(text, f"<span class='badge {cls}'>{html.escape(text)}</span>")
+yesno = lambda v, bad="warn": badge("yes", "ok") if v else badge("no", bad)
+
+def spans_by_char(text, cls_of):
+    out = []
+    for i, ch in enumerate(text):
+        k = cls_of(ch)
+        if k:
+            if out and out[-1][1] == i and out[-1][2] == k: out[-1] = (out[-1][0], i + 1, k)
+            else: out.append((i, i + 1, k))
+    return out
+
+def hl_html(text, spans):
+    """Escape text and wrap spans (start, end, css-class) in <span>; invisible characters inside a span are made visible."""
+    out, pos, wide = [], 0, []
+    for a, b, k in spans:            # widen to the whole letter + marks cluster so a lone mark is easy to see
+        while a > 0 and kind(text[a]) == "mark": a -= 1
+        while b < len(text) and kind(text[b]) == "mark": b += 1
+        wide.append((a, b, k))
+    for a, b, k in sorted(wide):
+        if a < pos: continue
+        seg = "".join(f"‹{cp(ch)}›" if ud.category(ch) in ("Cf", "Cc") and ord(ch) not in ARABIC_CF else ch for ch in text[a:b])
+        out.append(html.escape(text[pos:a])); out.append(f"<span class='{k}'>{html.escape(seg)}</span>"); pos = b
+    out.append(html.escape(text[pos:])); return "".join(out)
+
+def excerpt(text, spans, width=34):
+    """A window of the line around its first highlighted span (never cut inside a letter + marks cluster)."""
+    if not spans or len(text) <= 2 * width + 10: return text, spans, False, False
+    a, b = max(0, spans[0][0] - width), min(len(text), spans[0][1] + width)
+    while a < spans[0][0] and kind(text[a]) == "mark": a += 1
+    while b < len(text) and kind(text[b]) == "mark": b += 1
+    return text[a:b], [(x - a, y - a, k) for x, y, k in spans if x >= a and y <= b], a > 0, b < len(text)
+
+def ctx_html(text, spans, width=34):
+    t, sp, pre, post = excerpt(text, spans, width)
+    return ("… " if pre else "") + hl_html(t, sp) + (" …" if post else "")
+
+def matrix(corner, rows, cols, cells, col_titles=None, ok_sym="✓", bad_sym="×"):
+    """A grid of font x item cells (green = fine, red = problem), HTML plus a Markdown twin."""
+    col_titles = col_titles or [""] * len(cols)
+    h = ("<div class='scroll'><table class='hm'><thead><tr><th>" + html.escape(corner) + "</th>" +
+         "".join(f"<th title=\"{html.escape(t)}\">{html.escape(c)}</th>" for c, t in zip(cols, col_titles)) + "</tr></thead><tbody>")
+    for lab, row in zip(rows, cells):
+        h += "<tr><th class='rl'>" + (lab.markup if isinstance(lab, Html) else html.escape(str(lab))) + "</th>" + "".join(
+            f"<td class='{'x' if v else 'o'}'>{bad_sym if v else ok_sym}</td>" for v in row) + "</tr>"
+    h += "</tbody></table></div>"
+    md = "| " + corner + " | " + " | ".join(cols) + " |\n|" + "---|" * (len(cols) + 1) + "\n" + "\n".join(
+        "| " + str(lab) + " | " + " | ".join(bad_sym if v else ok_sym for v in row) + " |" for lab, row in zip(rows, cells))
+    return RAW(h, md)
+
+def cell_html(c):
+    if isinstance(c, Html): return c.markup
+    s = str(c)
+    if s in BADGE: return f"<span class='badge {BADGE[s]}'>{html.escape(s)}</span>"
+    m = re.fullmatch(r"(\d+%) — (compatible|mostly|partial|not compatible)", s)
+    if m: return f"<span class='badge {BADGE[m.group(2)]}'>{m.group(1)} {m.group(2)}</span>"
+    return ar_html(s)
+
 def ar_html(s):
     e = html.escape(str(s))
     return re.sub(r"((?:[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+[ ]?)+)", r'<span class="ar">\1</span>', e)
@@ -152,7 +218,7 @@ def blocks_html(bl):
         elif b[0] == "raw": out.append(b[1])
         elif b[0] == "table":
             out.append("<div class='scroll'><table><thead><tr>" + "".join(f"<th>{html.escape(h)}</th>" for h in b[1]) + "</tr></thead><tbody>"
-                       + "".join("<tr>" + "".join(f"<td>{ar_html(c)}</td>" for c in r) + "</tr>" for r in b[2]) + "</tbody></table></div>")
+                       + "".join("<tr>" + "".join(f"<td>{cell_html(c)}</td>" for c in r) + "</tr>" for r in b[2]) + "</tbody></table></div>")
     return "\n".join(out)
 
 def blocks_md(bl):
@@ -504,9 +570,10 @@ def f1(c):
             stem, fam, fulln, psn = norm_name(f["path"].stem), norm_name(f["family"]), norm_name(f["full"]), norm_name(ps)
             same = bool(stem) and (stem in (fam, fulln, psn) or fam in stem or fulln in stem or stem in fulln or stem in psn)
             if not same: diff.append(f["file"])
+            dups_here = ", ".join(dup.get(f["file"], []))
             rows.append([f["file"], "same" if same else "DIFFERENT", f["family"] or "—", f["full"] or "—", ps or "—", (f["version"] or "—")[:28],
                          f"{f['size'] / 1024:.0f} KB", f"{f['glyphs']:,} / {len(f['cmap']):,}", str(len(tables)), top, f["sha"],
-                         ", ".join(dup.get(f["file"], [])) or "—"])
+                         Html(dups_here or "—", f"<span class='dupe'>{html.escape(dups_here)}</span>" if dups_here else "—")])
             tt.close()
         except Exception as e:
             errs.append(f["file"]); rows.append([f["file"], "error", "—", "—", "—", str(e)[:40], f"{f['size'] / 1024:.0f} KB", "—", "—", "—", f["sha"], "—"])
@@ -515,19 +582,23 @@ def f1(c):
            + (f": {', '.join(diff)}." if diff else "; all names agree.")
            + (f" {len(groups)} group(s) of files are the same font stored more than once: " + "; ".join(" = ".join(g) for g in sorted(groups)) + "." if groups else " No font is stored twice."))
     if errs: ans += f" {len(errs)} file(s) could not be read fully: {', '.join(errs)}."
-    return (ans, "attention" if diff or groups else "ok",
+    if c.skipped: ans += f" {len(c.skipped)} file(s) in the font folder were skipped (listed below the table)."
+    skipped_block = [RAW("<p class='skipnote'><b>Skipped, not analysed:</b> " + "; ".join(html.escape(x) for x in c.skipped) + ". They have no Arabic letters, so they cannot be used for Arabic text.</p>",
+                         "**Skipped, not analysed:** " + "; ".join(c.skipped) + ".")] if c.skipped else []
+    return (ans, "attention" if diff or groups or c.skipped else "ok",
             [T(["File", "File name vs font name", "Family (name ID 1)", "Full name (ID 4)", "PostScript (ID 6)", "Version (ID 5)", "File size",
                 "Glyphs / mapped characters", "Tables", "Largest tables (size)", "SHA-256 (first 12)", "Same font as"], rows),
              P("The file name proves nothing: vendors rename files, strip spaces, append version numbers or localise them. The name table inside the font is the identity, "
                "and the table directory (which tables, how big) with the glyph count is the fingerprint: two files with the same internal name but different sizes or tables are not the same font. "
-               "“Same font as” lists files with an identical checksum, or the same name, version, glyph count and character count.")])
+               "“Same font as” lists files with an identical checksum, or the same name, version, glyph count and character count.")] + skipped_block)
 
 @question("F2", "font", "Who made each font, and what do its licence and embedding flags allow?", needs_text=False)
 def f2(c):
     rows, flags = [], collections.Counter()
     for f in sorted(c.fonts, key=lambda f: f["file"].lower()):
         lab = embed_label(f["fstype"]); flags[lab] += 1
-        rows.append([f["file"], lab, (f["license"] or f["copyright"])[:120] or "—", f["license_url"][:70] or "—"])
+        free = lab.startswith("installable")
+        rows.append([f["file"], badge(lab, "ok" if free else "bad" if "restricted" in lab else "warn"), (f["license"] or f["copyright"])[:120] or "—", f["license_url"][:70] or "—"])
     risky = sum(v for k, v in flags.items() if k != "installable (no restriction flag)")
     return (f"{risky} of {len(c.fonts)} fonts carry an embedding restriction flag; read each licence before shipping.", "attention" if risky else "ok",
             [T(["Font", "Embedding flags (OS/2 fsType)", "Licence / copyright text stored in the font", "Licence URL"], rows),
@@ -555,86 +626,111 @@ def f3(c):
 
 @question("F4", "font", "Does each font have the Qur'anic marks (waqf signs, saktah, ﷺ, ۞, ۩ …)?", needs_text=False)
 def f4(c):
-    rows = []; allok = 0
-    for f in sorted(c.fonts, key=lambda f: f["file"].lower()):
-        miss = [(o, l) for o, l in MARKS if o not in f["cmap"]]; allok += not miss
-        rows.append([f["file"], f"{len(MARKS) - len(miss)}/{len(MARKS)}", " ".join(f"U+{o:04X}" for o, _ in miss) or "—"])
-    leg = [[f"U+{o:04X}", l, f"{sum(1 for f in c.fonts if o not in f['cmap'])} of {len(c.fonts)}"] for o, l in MARKS]
-    return (f"{allok} font(s) have all {len(MARKS)} checklist marks.", "info",
-            [T(["Font", "Marks present", "Missing marks"], rows), T(["Code", "Mark", "Fonts that lack it"], leg),
-             P("Which of these marks your text actually uses, and which fonts fail on them, is in C1 and C2.")])
+    fonts = sorted(c.fonts, key=lambda f: f["file"].lower()); allok = 0; rows, cells = [], []
+    for f in fonts:
+        miss = [o for o, _ in MARKS if o not in f["cmap"]]; allok += not miss
+        rows.append(f["file"] + f"  ({len(MARKS) - len(miss)}/{len(MARKS)})"); cells.append([o not in f["cmap"] for o, _ in MARKS])
+    grid = matrix("Font (marks present)", rows, [show_ch(chr(o)) for o, _ in MARKS], cells, [f"U+{o:04X} {l}" for o, l in MARKS])
+    leg = [[f"U+{o:04X}", Html(l, f"<span class='ar'>{html.escape(l)}</span>"), f"{sum(1 for f in c.fonts if o not in f['cmap'])} of {len(c.fonts)}"] for o, l in MARKS]
+    return (f"{allok} font(s) have all {len(MARKS)} checklist marks. Red cells show the missing ones.", "info",
+            [grid, T(["Code", "Mark", "Fonts that lack it"], leg),
+             P("Green ✓ = the font maps the mark, red × = it does not. Hover a column head for its code point and name. Which of these marks your text actually uses, and which fonts fail on them, is in C1 and C2.")])
 
 @question("F5", "font", "Will Arabic shaping and mark positioning work (OpenType features), and how tall is a line?", needs_text=False)
 def f5(c):
     rows, bad = [], []
     for f in sorted(c.fonts, key=lambda f: f["file"].lower()):
-        s = shaping(f)
-        if s["verdict"] != "good": bad.append(f["file"])
-        rows.append([f["file"], "yes" if s["arab"] else "no", " ".join(s["join"]) or "none", " ".join(s["mark"]) or "none",
-                     "yes" if s["mkmk"] else "no", f"{f['line_h']:.2f} em" if f["line_h"] else "—", s["verdict"]])
-    return (f"{len(c.fonts) - len(bad)} of {len(c.fonts)} fonts look fully equipped." + (f" Not fully: {', '.join(bad)}." if bad else ""),
+        sh = shaping(f); nb = 0xA0 in f["cmap"]
+        if sh["verdict"] != "good" or not nb or 0x20 not in f["cmap"]: bad.append(f["file"])
+        rows.append([f["file"], yesno(sh["arab"], "bad"), " ".join(sh["join"]) or "none", " ".join(sh["mark"]) or "none", yesno(sh["mkmk"]),
+                     f"{f['line_h']:.2f} em" if f["line_h"] else "—", yesno(0x20 in f["cmap"], "bad"), yesno(nb), sh["verdict"]])
+    return (f"{len(c.fonts) - len(bad)} of {len(c.fonts)} fonts have everything checked here." + (f" Missing something: {', '.join(bad)}." if bad else ""),
             "attention" if bad else "ok",
-            [T(["Font", "Arabic script tables", "Joining features", "Mark positioning", "Mark-to-mark", "Natural line height", "Verdict"], rows),
+            [T(["Font", "Arabic script tables", "Joining features", "Mark positioning", "Mark-to-mark", "Natural line height", "Space glyph", "No-break space glyph", "Verdict"], rows),
              P("Features present do not guarantee good output; they show the font was built for Arabic shaping. Without mark-to-mark, stacked marks (shadda + vowel + small alef) may collide. "
-               "Line height is (ascent − descent + line gap) / em from the hhea table: a low value with tall marks can clip them.")])
+               "Line height is (ascent − descent + line gap) / em from the hhea table: a low value with tall marks can clip them. A missing no-break space makes browsers fall back to another font for that character.")])
 
 # ============================================================================= TEXT TAB (no fonts needed)
 def ids_where(c, pred): return [c.ids[i] for i, l in enumerate(c.lines) if pred(l)]
 
+SEV_CLS = {"problem": "gm", "warning": "gw", "note": "gi"}
+
+def nfc_marker(t):
+    out = []
+    for m in re.finditer("[\u0600-\u06FF][\u064B-\u065F\u0670\u06D6-\u06ED]{2,}", t):
+        if ud.normalize("NFC", m.group()) != m.group(): out.append((m.start(), m.end(), "x"))
+    return out
+
 @question("T1", "text", "What is wrong with my text? (every issue, with the line IDs)")
 def t1(c):
-    L, cn = c.lines, c.counter; issues, clean = [], []
-    def add(name, sev, uses, ids, why):
+    L, cn = c.lines, c.counter; issues, clean, ctx = [], [], []
+    def add(name, sev, uses, ids, why, mark=None):
         ids = list(ids)
-        if ids or uses: issues.append([name, sev, f"{uses:,}" if uses is not None else "–", f"{len(ids):,}", fmt_ids(ids, 10), why])
+        if ids or uses:
+            issues.append([name, sev, f"{uses:,}" if uses is not None else "–", f"{len(ids):,}", fmt_ids(ids, 10), why])
+            if mark and ids: ctx.append((name, sev, ids, mark))
         else: clean.append(name.split(":")[0])
     has_any = lambda chars: (lambda l: any(ch in l for ch in chars))
+    of = lambda pred: (lambda t: spans_by_char(t, lambda ch: "x" if pred(ch) else None))
+    inset = lambda cs: of(lambda ch: ch in cs)
     latin = {ch: n for ch, n in cn.items() if ch.isascii() and ch.isalpha()}
     add("Latin letters inside the Arabic text: " + " ".join(sorted(latin)), "problem", sum(latin.values()), ids_where(c, lambda l: re.search("[A-Za-z]", l)),
-        "Most Quranic fonts have no Latin glyphs, so the browser silently switches to another font for these characters.")
+        "Most Quranic fonts have no Latin glyphs, so the browser silently switches to another font for these characters.", inset(latin))
     punct = {ch: n for ch, n in cn.items() if ch.isascii() and not ch.isalnum() and not ch.isspace() and ch.isprintable()}
     add("ASCII punctuation and symbols: " + " ".join(sorted(punct)), "warning", sum(punct.values()), ids_where(c, has_any(punct)),
-        "Many Arabic fonts lack ASCII punctuation. The Arabic equivalents are ، ؛ ؟ ۔")
+        "Many Arabic fonts lack ASCII punctuation. The Arabic equivalents are ، ؛ ؟ ۔", inset(punct))
     dig = {"ASCII 0-9": sum(n for ch, n in cn.items() if "0" <= ch <= "9"), "Arabic-Indic ٠-٩": sum(n for ch, n in cn.items() if "\u0660" <= ch <= "\u0669"),
            "Persian ۰-۹": sum(n for ch, n in cn.items() if "\u06F0" <= ch <= "\u06F9")}
     used = {k: v for k, v in dig.items() if v}
     if len(used) > 1:
         add("Digits in mixed styles: " + ", ".join(f"{k} ({v})" for k, v in used.items()), "warning", sum(used.values()),
-            ids_where(c, lambda l: re.search("[0-9\u0660-\u0669\u06F0-\u06F9]", l)), "Use one digit style; fonts often draw the two styles with different glyph sets.")
+            ids_where(c, lambda l: re.search("[0-9\u0660-\u0669\u06F0-\u06F9]", l)), "Use one digit style; fonts often draw the two styles with different glyph sets.",
+            of(lambda ch: ch.isdigit()))
     foreign = {ch: n for ch, n in cn.items() if not ch.isascii() and not ARABIC_RE.match(ch) and not PUA_RE.match(ch) and not ignorable(ch)}
     add("Symbols outside the Arabic and ASCII ranges: " + " ".join(f"{ch} {cp(ch)}" for ch in sorted(foreign)), "problem", sum(foreign.values()), ids_where(c, has_any(foreign)),
-        "Almost no font maps these; they will not render.")
+        "Almost no font maps these; they will not render.", inset(foreign))
     pua = {ch: n for ch, n in cn.items() if PUA_RE.match(ch)}
-    add("Private-use characters", "problem", sum(pua.values()), ids_where(c, has_any(pua)), "Their meaning depends on one font's own encoding.")
+    add("Private-use characters", "problem", sum(pua.values()), ids_where(c, has_any(pua)), "Their meaning depends on one font's own encoding.", inset(pua))
     pf = {ch: n for ch, n in cn.items() if (0xFB50 <= ord(ch) <= 0xFDFF or 0xFE70 <= ord(ch) <= 0xFEFF) and ord(ch) not in (0xFDFA, 0xFDFD)}
-    add("Arabic presentation forms (pre-joined letters)", "warning", sum(pf.values()), ids_where(c, has_any(pf)), "Prefer plain letters and let the font join them.")
+    add("Arabic presentation forms (pre-joined letters)", "warning", sum(pf.values()), ids_where(c, has_any(pf)), "Prefer plain letters and let the font join them.", inset(pf))
     pers = {ch: n for ch, n in cn.items() if any(k in cname(ch) for k in ("FARSI", "KEHEH", "HEH GOAL", "DOACHASHMEE", "TCHEH", "GAF", "JEH", "PEH", "NOON GHUNNA", "YEH BARREE", "TTEH", "DDAL", "RREH"))}
-    add("Persian/Urdu letters: " + " ".join(sorted(pers)), "warning", sum(pers.values()), ids_where(c, has_any(pers)), "Look-alikes of Arabic letters; searches and fonts treat them as different characters.")
-    orphan_re = re.compile(r"(^|[^\u0600-\u06FF])[\u064B-\u065F\u0670\u06DF-\u06E8\u06EA-\u06ED]")
-    add("A mark with no letter before it", "problem", None, ids_where(c, lambda l: orphan_re.search(l)), "The mark has nothing to attach to; it will float or collide with the previous character.")
+    add("Persian/Urdu letters: " + " ".join(sorted(pers)), "warning", sum(pers.values()), ids_where(c, has_any(pers)), "Look-alikes of Arabic letters; searches and fonts treat them as different characters.", inset(pers))
+    orphan_re = re.compile("(^|[^\u0600-\u06FF])[\u064B-\u065F\u0670\u06DF-\u06E8\u06EA-\u06ED]")
+    add("A mark with no letter before it", "problem", None, ids_where(c, lambda l: orphan_re.search(l)), "The mark has nothing to attach to; it will float or collide with the previous character.",
+        lambda t: [(m.start(), m.end(), "x") for m in orphan_re.finditer(t)])
     zw = {ch: n for ch, n in cn.items() if ud.category(ch) == "Cf" and ord(ch) not in ARABIC_CF}
-    add("Zero-width / bidi characters kept in the text: " + " ".join(cp(z) for z in zw), "warning", sum(zw.values()), ids_where(c, has_any(zw)), "Invisible, but they change joining and ordering.")
-    nfc = ids_where(c, lambda l: ud.normalize("NFC", l) != l)
-    add("Marks not in canonical (NFC) order", "note", None, nfc, "Most fonts handle both orders, but some position marks differently, and search or comparison treats the two orders as different text.")
-    add("Tatweel U+0640 (stretching character)", "note", cn["\u0640"], ids_where(c, lambda l: "\u0640" in l), "Common in Uthmani text; fonts treat it differently.")
+    add("Zero-width / bidi characters kept in the text: " + " ".join(cp(z) for z in zw), "warning", sum(zw.values()), ids_where(c, has_any(zw)), "Invisible, but they change joining and ordering.", inset(zw))
+    add("Marks not in canonical (NFC) order", "note", None, ids_where(c, lambda l: ud.normalize("NFC", l) != l),
+        "Most fonts handle both orders, but some position marks differently, and search or comparison treats the two orders as different text.", nfc_marker)
+    add("Tatweel U+0640 (stretching character)", "note", cn["\u0640"], ids_where(c, lambda l: "\u0640" in l), "Common in Uthmani text; fonts treat it differently.", inset({"\u0640"}))
     seen = collections.defaultdict(list)
     for i, l in enumerate(L): seen[" ".join(l.split())].append(c.ids[i])
-    rep = [v for v in seen.values() if len(v) > 1]
-    add("Repeated lines: " + "; ".join(" = ".join(v[:3]) for v in rep[:6]) + (" …" if len(rep) > 6 else ""), "note", None, [i for v in rep for i in v], "The same text appears under different IDs.")
+    rep_ = [v for v in seen.values() if len(v) > 1]
+    add("Repeated lines: " + "; ".join(" = ".join(v[:3]) for v in rep_[:6]) + (" …" if len(rep_) > 6 else ""), "note", None, [i for v in rep_ for i in v], "The same text appears under different IDs.")
     marked = sum(t != "unmarked" for t in c.ltypes())
     if marked / (len(L) or 1) >= 0.5: add("Lines with no diacritics while most lines have them", "note", None, [c.ids[i] for i, t in enumerate(c.ltypes()) if t == "unmarked"], "Inconsistent vocalisation; unmarked lines cannot show how a font places marks.")
-    dbl = ids_where(c, lambda l: "  " in l)
-    add("Double spaces", "note", None, dbl, "Collapsed by browsers; harmless but untidy.")
+    add("Double spaces", "note", None, ids_where(c, lambda l: "  " in l), "Collapsed by browsers; harmless but untidy.")
     add("Direction marks / BOM removed before analysis", "note", None, [r["id"] for r in c.rows if r["had_invisible"]], "U+200E, U+200F and U+FEFF were removed from the analysed text (your file is not changed).")
     add("Leading or trailing spaces trimmed before analysis", "note", None, [r["id"] for r in c.rows if r["trimmed"]], "Trimmed for analysis only (your file is not changed).")
     add("Empty lines skipped", "note", None, [r["id"] for r in c.all_rows if not r["text"]], "Not counted as lines.")
-    order = {"problem": 0, "warning": 1, "note": 2}; issues.sort(key=lambda r: order[r[1]])
+    order = {"problem": 0, "warning": 1, "note": 2}
+    issues.sort(key=lambda r: order[r[1]]); ctx.sort(key=lambda x: order[x[1]])
     n = collections.Counter(r[1] for r in issues)
+    groups = []
+    for name, sev, ids, mark in ctx:
+        shown, items = ids[:3], ""
+        for i in shown:
+            t = L[pos_of(c)[i]]; sp = [(a, b, SEV_CLS[sev]) for a, b, _ in mark(t)]
+            items += f"<div class='ex'><span class='lid'>{html.escape(i)}</span><span class='ar xt'>{ctx_html(t, sp)}</span></div>"
+        more = f" <span class='muted'>(first {len(shown)} of {len(ids):,} lines)</span>" if len(ids) > len(shown) else ""
+        groups.append(f"<div class='exg'><div class='exh'><span class='badge {BADGE[sev]}'>{sev}</span> {html.escape(name)}{more}</div>{items}</div>")
     ans = (f"{n['problem']} problem(s), {n['warning']} warning(s) and {n['note']} note(s) found." if issues else "Nothing wrong found.")
-    return (ans, "attention" if n["problem"] or n["warning"] else "ok",
-            [T(["Issue", "Severity", "Uses", "Lines", "Line IDs", "Why it matters"], issues),
-             P("Checked and found nothing: " + ", ".join(clean) + "." if clean else "Every check found something."),
-             P("This report only lists problems. Your text is never changed.")])
+    blocks = [T(["Issue", "Severity", "Uses", "Lines", "Line IDs", "Why it matters"], issues)]
+    if groups:
+        blocks.append(RAW("<h4 class='exsub'>The problems in context <span class='muted'>(red = problem, yellow = warning, blue = note)</span></h4>" + "".join(groups),
+                          "Highlighted examples of each issue are in report.html."))
+    blocks += [P("Checked and found nothing: " + ", ".join(clean) + "." if clean else "Every check found something."), P("This report only lists problems. Your text is never changed.")]
+    return ans, "attention" if n["problem"] or n["warning"] else "ok", blocks
 
 @question("T2", "text", "Which script is my text: Uthmani, Imlaei or IndoPak, line by line?")
 def t2(c):
@@ -644,7 +740,16 @@ def t2(c):
     by = collections.defaultdict(list)
     for i, t in enumerate(c.ltypes()): by[t].append(c.ids[i])
     dom = max(by, key=lambda t: len(by[t]))
-    rows = [[LINE_LABEL[t], f"{len(ids):,}", "(the majority)" if t == dom and len(by) > 1 else fmt_ids(ids, 12)] for t, ids in sorted(by.items(), key=lambda x: -len(x[1]))]
+    UTH, IND = "\u0671\u0640\u06E5\u06E6\u06DF", "\u06E1\u0615\u0656\u0657\u06E4کیہھے"
+    cls_of = lambda ch: "hu" if ch in UTH else "hp" if (ch in IND or PUA_RE.match(ch)) else None
+    def example(i):
+        t = c.lines[pos_of(c)[i]]; sp = spans_by_char(t, cls_of)
+        if not sp:
+            cut = t[:70] + ("…" if len(t) > 70 else "")
+            return Html(f"{i}: {cut}", f"<span class='lid'>{html.escape(i)}</span> <span class='ar'>{html.escape(cut)}</span>")
+        return Html(f"{i}: {excerpt(t, sp)[0]}", f"<span class='lid'>{html.escape(i)}</span> <span class='ar'>{ctx_html(t, sp)}</span>")
+    rows = [[LINE_LABEL[t], f"{len(ids):,}", "(the majority)" if t == dom and len(by) > 1 else fmt_ids(ids, 12), example(ids[0])]
+            for t, ids in sorted(by.items(), key=lambda x: -len(x[1]))]
     sig = collections.defaultdict(lambda: [0, []])
     for ch, k in c.counter.items():
         tag = "Uthmani sign" if ch in "\u0671\u0640\u06E5\u06E6\u06DF" else "IndoPak sign" if (ch in "\u06E1\u0615\u0656\u0657\u06E4کیہھے" or PUA_RE.match(ch)) else None
@@ -652,7 +757,7 @@ def t2(c):
     sig_rows = [[f"{show_ch(ch)} {cp(ch)}", tag, f"{k:,}", fmt_ids(ids, 8)] for (ch, tag), (k, ids) in sorted(sig.items(), key=lambda x: -x[1][0])]
     minor = [LINE_LABEL[t] + f" ({len(ids)})" for t, ids in by.items() if t != dom and t in ("uthmani", "indopak", "mixed")]
     ans = f"{names[v]} ({conf})." + (f" Lines that differ from the rest: {', '.join(minor)}; check them in C1." if minor else "")
-    blocks = [T(["Line type", "Lines", "Line IDs"], rows), T(["Signature character", "Script it points to", "Uses", "Line IDs"], sig_rows or [["none found", "–", "0", "–"]]),
+    blocks = [T(["Line type", "Lines", "Line IDs", "First example (Uthmani signs violet, IndoPak signs magenta)"], rows), T(["Signature character", "Script it points to", "Uses", "Line IDs"], sig_rows or [["none found", "–", "0", "–"]]),
               P("Many verses are spelled identically in Uthmani and Imlaei, so a single short line cannot be told apart; longer passages and reference matching are more reliable.")]
     if c.a.refs:
         refs = load_refs(c.a.refs); hits = collections.defaultdict(list)
@@ -682,9 +787,13 @@ def t3(c):
     rows, flagged = [], 0; cnt = collections.Counter()
     short = {"letters": "Arabic letter", "marks": "Arabic mark/sign", "other": "non-Arabic"}
     for ch, n in sorted(c.needed.items(), key=lambda x: ord(x[0])):
-        v = verify(ch); flagged += not v.startswith("✓"); cnt[bucket(ch)] += 1
-        ids = c.char_ids[ch]
-        rows.append([show_ch(ch), cp(ch), cname(ch).title(), block(ch), kind(ch), short[bucket(ch)], f"{n:,}", f"{len(ids):,}", fmt_ids(ids, 6), v])
+        v = verify(ch); good = v.startswith("✓"); flagged += not good; cnt[bucket(ch)] += 1
+        ids = c.char_ids[ch]; sc = show_ch(ch)
+        rtl = "ar " if ARABIC_RE.match(ch) else ""
+        chcell = Html(sc, f"<span class='{rtl}'>{html.escape(sc)}</span>" if good else
+                      f"<span class='{rtl}{'gm' if PUA_RE.match(ch) else 'gw' if bucket(ch) == 'other' else 'gi'}'>{html.escape(sc)}</span>")
+        chk = Html(v, f"<span class='{'okt' if good else 'wt'}'>{html.escape(v)}</span>")
+        rows.append([chcell, cp(ch), cname(ch).title(), block(ch), kind(ch), short[bucket(ch)], f"{n:,}", f"{len(ids):,}", fmt_ids(ids, 6), chk])
     ans = (f"The text uses {len(c.needed)} distinct code points: {cnt['letters']} Arabic letters, {cnt['marks']} Arabic marks & signs, {cnt['other']} non-Arabic. "
            f"{flagged} need a look (see the last column).")
     return (ans, "attention" if cnt["other"] or any(r[9].startswith("private") for r in rows) else "info",
@@ -733,9 +842,9 @@ def font_qa(c, f, a):
         sent.append(f"Non-Arabic characters not rendered because {why}: {' '.join(sorted(chs))} (lines {fmt_ids(ids, 8)}). The browser will draw them with another font.")
     qa.append(("Which characters are not rendered, and why?", "ok" if not sent else "bad" if arab else "warn",
                sent or ["None. Every character of your text has a glyph in this font."]))
-    det = "; ".join(f"{LINE_LABEL[t]} lines ({k}): {sc * 100:.0f}%" for t, (k, sc) in sorted(a["fit_detail"].items(), key=lambda x: -x[1][0]))
+    det = "; ".join(f"{LINE_LABEL[t]} lines ({k}): {int(sc * 100 + 1e-9)}%" for t, (k, sc) in sorted(a["fit_detail"].items(), key=lambda x: -x[1][0]))
     qa.append(("Does it fit the script of my lines?", "ok" if a["fit"] >= 0.95 else "warn" if a["fit"] >= 0.8 else "bad",
-               [f"Script fit {a['fit'] * 100:.0f}% (character support, not visual style). {det}."]))
+               [f"Script fit {int(a['fit'] * 100 + 1e-9)}% (character support, not visual style). {det}."]))
     sh = a["shaping"]
     qa.append(("Will joining and mark positioning work?", "ok" if sh["verdict"] == "good" else "warn",
                [f"{sh['verdict'].capitalize()}. Joining: {' '.join(sh['join']) or 'none'}; mark positioning: {' '.join(sh['mark']) or 'none'}; mark-to-mark: {'yes' if sh['mkmk'] else 'no'}."
@@ -757,7 +866,7 @@ def c1(c):
     ranked, an, dups = c.ranked(), c.analyses(), c.same_font(); N = len(c.fonts)
     rank_of = {f["file"]: i for i, f in enumerate(ranked, 1)}
     common = c.common_samples() if c.a.samples > 0 else []
-    cards, md, data = [], [], []
+    cards, md, data, lb = [], [], [], []
     for rank, f in enumerate(ranked, 1):
         a = an[f["file"]]; score = a["score"]; cls = "good" if score >= 90 else "mid" if score >= 70 else "low"
         extra = []
@@ -772,17 +881,21 @@ def c1(c):
             + (f" <span class='grp'>{html.escape(str(c.groups[i]))}</span>" if c.groups[i] else "") + f" <span class='why'>{why}</span></div>"
             f"<div class='ar spec' style=\"font-family:'{fam}','Noto Naskh Arabic',serif\">{mark_failing(c.lines[i], a['fail'])}</div></div>" for i, why in picks)
         p = a["parts"]
-        chip = lambda label, v: f"<span class='chip {'good' if v >= .95 else 'mid' if v >= .7 else 'low'}'>{label} {v * 100:.0f}%</span>"
+        chip = lambda label, v: f"<span class='chip {'good' if v >= .95 else 'mid' if v >= .7 else 'low'}'>{label} {int(v * 100 + 1e-9)}%</span>"
         chips = "".join(chip(lab, p[b]) for b, lab in (("letters", "Arabic letters"), ("marks", "Arabic marks"), ("other", "non-Arabic")) if p[b] is not None)
         chips += f"<span class='chip {'good' if not a['bad_idx'] else 'low'}'>lines {len(c.lines) - len(a['bad_idx']):,}/{len(c.lines):,}</span>" + chip("script fit", a["fit"])
         chips += f"<span class='chip {'good' if a['shaping']['verdict'] == 'good' else 'mid'}'>shaping: {a['shaping']['verdict']}</span>"
         same = dups.get(f["file"])
         sm = (f"<div class='same'>Same font as {', '.join(html.escape(x) + ' (#' + str(rank_of[x]) + ')' for x in same)}: these ranks are not independent evidence.</div>" if same else "")
+        bad_set = set(a["bad_idx"])
+        strip = ("<div class='striplab'>Where it fails in your text: one tick per line in file order, red = the font cannot render that line completely</div><div class='strip'>"
+                 + "".join(f"<i class='f' title='{html.escape(c.ids[i])}'></i>" if i in bad_set else "<i></i>" for i in range(len(c.lines))) + "</div>")
+        lb.append((rank, f["file"], score, cls, len(c.lines) - len(bad_set), len(a["fail"])))
         qa = font_qa(c, f, a)
         dl = "".join(f"<dt>{html.escape(q)}</dt><dd class='{st}'>" + ("<ul>" + "".join(f"<li>{ar_html(x)}</li>" for x in ans) + "</ul>" if len(ans) > 1 else ar_html(ans[0])) + "</dd>" for q, st, ans in qa)
-        cards.append(f"<article class='fcard {cls}'><header><span class='rank'>#{rank}</span><span class='fname'>{html.escape(f['file'])}</span>"
+        cards.append(f"<article class='fcard {cls}' id='fc-{rank}'><header><span class='rank'>#{rank}</span><span class='fname'>{html.escape(f['file'])}</span>"
                      f"<span class='score {cls}'>{score:.1f}</span></header><div class='bar'><i class='{cls}' style='width:{score:.1f}%'></i></div>"
-                     f"<div class='chips'>{chips}</div>{sm}<div class='samples'>{sam}</div><dl class='qa'>{dl}</dl></article>")
+                     f"<div class='chips'>{chips}</div>{strip}{sm}<div class='samples'>{sam}</div><dl class='qa'>{dl}</dl></article>")
         md.append(f"### #{rank} {f['file']} — {score:.1f}/100\n" + (f"_Same font as {', '.join(same)}._\n" if same else "")
                   + (f"Sample lines: {', '.join(c.ids[i] for i, _ in picks)}\n\n" if picks else "\n")
                   + "\n".join(f"- **{q}** " + (" ".join(ans) if len(ans) == 1 else "\n  - " + "\n  - ".join(ans)) for q, _, ans in qa) + "\n")
@@ -791,6 +904,12 @@ def c1(c):
                      "not_rendered": [{"char": ch, "code": cp(ch), "name": cname(ch), "severity": severity(ch), "reason": why, "uses": c.needed[ch], "lines": c.char_ids[ch]} for ch, why in sorted(a["fail"].items(), key=lambda x: ord(x[0]))],
                      "encoding_issues": a["enc"], "answers": [{"question": q, "status": st, "answer": ans} for q, st, ans in qa]})
     wrows = [[WLABEL[k], str(v)] for k, v in c.weights.items()]
+    board = ("<div class='lb'>" + "".join(
+        f"<a class='lbrow' href='#fc-{r}'><span class='rank'>#{r}</span><span class='lbn'>{html.escape(n)}</span>"
+        f"<span class='lbbar'><i class='{k}' style='width:{sc:.1f}%'></i></span><span class='lbs {k}'>{sc:.1f}</span>"
+        f"<span class='lbi'>{lo:,}/{len(c.lines):,} lines · {nf} character(s) not rendered</span></a>" for r, n, sc, k, lo, nf in lb) + "</div>")
+    board_md = "| # | Font | Score | Lines rendered | Characters not rendered |\n|---|---|---|---|---|\n" + "\n".join(
+        f"| {r} | {n} | {sc:.1f} | {lo}/{len(c.lines)} | {nf} |" for r, n, sc, k, lo, nf in lb)
     full = sum(1 for f in c.fonts if not an[f["file"]]["fail"]); noblock = sum(1 for f in c.fonts if not any(severity(ch) == "blocking" for ch in an[f["file"]]["fail"]))
     top = ranked[:3]
     ans = (f"Best fit: {top[0]['file']} ({an[top[0]['file']]['score']:.1f}/100)" + (f", then {top[1]['file']} ({an[top[1]['file']]['score']:.1f})" if len(top) > 1 else "")
@@ -801,7 +920,7 @@ def c1(c):
              "Duplicate files are marked, because identical files score identically.</p>")
     return (ans, "info" if noblock else "attention",
             [RAW(intro, "All fonts are listed, best first. Every character counts toward the score; nothing is dropped before scoring."),
-             T(["Part of the score", "Weight (sums to 100)"], wrows),
+             RAW(board, board_md), T(["Part of the score", "Weight (sums to 100)"], wrows),
              RAW("<div class='fcards'>" + "".join(cards) + "</div>", "\n".join(md))], data)
 
 REASON_TEXT = {"no glyph": "the font has no glyph for it", "empty glyph": "the glyph is empty (draws nothing)",
@@ -817,24 +936,31 @@ def plain_why(ch, bad, N, an):
 
 @question("C2", "both", "Which characters are not rendered, by which fonts, and why?")
 def c2(c):
-    an, N = c.analyses(), len(c.fonts); rows, data, none_ok, some_bad = [], [], [], 0
-    order = {"blocking": 0, "fallback": 1}
-    items = []
+    an, N = c.analyses(), len(c.fonts); rows, data, none_ok = [], [], []
+    order = {"blocking": 0, "fallback": 1}; items = []
     for ch, n in c.needed.items():
         bad = [f["file"] for f in c.fonts if ch in an[f["file"]]["fail"]]
         if bad: items.append((order[severity(ch)], -len(bad), ord(ch), ch, n, bad))
-    for _, _, _, ch, n, bad in sorted(items):
-        some_bad += 1; none_ok += [ch] if len(bad) == N else []
-        who = f"all {N} fonts" if len(bad) == N else f"{len(bad)} of {N}: {short_list(bad, 4)}"
-        rows.append([show_ch(ch), cp(ch), cname(ch).title(), severity(ch), f"{n:,}", fmt_ids(c.char_ids[ch], 6), who, plain_why(ch, bad, N, an)])
+    items.sort()
+    for _, _, _, ch, n, bad in items:
+        none_ok += [ch] if len(bad) == N else []
+        sc = show_ch(ch); k = "gm" if severity(ch) == "blocking" else "gw"
+        rows.append([Html(sc, f"<span class='{'ar ' if ARABIC_RE.match(ch) else ''}{k}'>{html.escape(sc)}</span>"), cp(ch), cname(ch).title(), severity(ch), f"{n:,}", fmt_ids(c.char_ids[ch], 6),
+                     f"{len(bad)} of {N}", plain_why(ch, bad, N, an)])
         data.append({"char": ch, "code": cp(ch), "name": cname(ch), "severity": severity(ch), "uses": n, "lines": c.char_ids[ch], "not_rendered_by": bad, "of_fonts": N})
     nb = sum(1 for r in rows if r[3] == "blocking")
     if not rows: return f"All {len(c.needed)} code points of your text are rendered by every font.", "ok", [], data
-    ans = (f"{len(c.needed) - some_bad} of {len(c.needed)} code points are rendered by every font. {some_bad} are not rendered by at least one font "
-           f"({nb} Arabic = blocking, {some_bad - nb} non-Arabic = fallback)."
+    ans = (f"{len(c.needed) - len(rows)} of {len(c.needed)} code points are rendered by every font. {len(rows)} are not rendered by at least one font "
+           f"({nb} Arabic = blocking, {len(rows) - nb} non-Arabic = fallback)."
            + (f" Rendered by no font at all: {' '.join(f'{ch} {cp(ch)}' for ch in none_ok)}." if none_ok else ""))
+    ranked = c.ranked()
+    grid = matrix("Character", [Html(f"{show_ch(it[3])} {cp(it[3])}", f"<span class='{'ar ' if ARABIC_RE.match(it[3]) else ''}{'gm' if severity(it[3]) == 'blocking' else 'gw'}'>{html.escape(show_ch(it[3]))}</span> <span class='muted'>{cp(it[3])}</span>") for it in items],
+                  [f"#{i}" for i in range(1, len(ranked) + 1)], [[it[3] in an[f["file"]]["fail"] for f in ranked] for it in items],
+                  [f["file"] for f in ranked])
+    legend = "Columns are the font ranks of C1: " + " · ".join(f"#{i} {f['file']}" for i, f in enumerate(ranked, 1)) + "."
     return (ans, "attention" if nb or none_ok else "info",
-            [T(["Char", "Unicode point", "Unicode name", "Severity", "Uses", "Line IDs", "Not rendered by", "Why, and what to do"], rows),
+            [T(["Char", "Unicode point", "Unicode name", "Severity", "Uses", "Line IDs", "Fonts that fail", "Why, and what to do"], rows),
+             P("Which font fails on which character (red × = not rendered, green ✓ = rendered). Hover a column head for the font name."), grid, P(legend),
              P("Blocking = an Arabic letter, mark or sign: the text cannot be shown correctly in that font. Fallback = a Latin letter, digit, punctuation or symbol: the browser draws it with a different font, "
                "so the text is readable but the look changes. Support is judged from each font's character map (no decomposition or look-alike substitution); a mapped glyph that is empty counts as not rendered. "
                "The same facts per font, with the affected lines, are on each card in C1.")], data)
@@ -847,15 +973,25 @@ def c3(c):
         bad = [f["file"] for f in c.fonts if i in sets[f["file"]]]
         if not bad: continue
         chars = sorted({ch for ch in set(l) if any(ch in an[f]["fail"] for f in bad)}, key=ord)
-        row = [c.ids[i]] + ([str(c.groups[i])] if c.gkey else []) + [l, " ".join(f"{show_ch(ch)} {cp(ch)}" for ch in chars), f"{len(bad)} of {N}", f"{N - len(bad)} of {N}"]
+        fs = set(chars); sp = spans_by_char(l, lambda ch: "gm" if ch in fs and bucket(ch) != "other" else "gw" if ch in fs else None)
+        row = [c.ids[i]] + ([str(c.groups[i])] if c.gkey else []) + [Html(l, f"<span class='ar'>{hl_html(l, sp)}</span>"),
+               " ".join(f"{show_ch(ch)} {cp(ch)}" for ch in chars), f"{len(bad)} of {N}", f"{N - len(bad)} of {N}"]
         rows.append((-len(bad), i, row)); data.append({"id": c.ids[i], "group": c.groups[i], "chars_at_fault": chars, "fonts_failing": len(bad), "of_fonts": N})
     rows = [r for _, _, r in sorted(rows, key=lambda x: (x[0], x[1]))]
     n = len(c.lines)
     if not rows: return f"All {n:,} lines render completely in every font.", "ok", [], data
     all_fail = sum(1 for d in data if d["fonts_failing"] == N)
     ans = f"{len(rows)} of {n:,} lines fail in at least one font" + (f" ({all_fail} fail in all {N})" if all_fail else "") + f"; the other {n - len(rows):,} render completely in every font."
-    head = ["Line ID"] + ([c.gkey.capitalize()] if c.gkey else []) + ["Text", "Characters at fault", "Fonts that fail", "Fonts that render it"]
-    return ans, "attention", [T(head, rows)], data
+    head = ["Line ID"] + ([c.gkey.capitalize()] if c.gkey else []) + ["Text (red = Arabic character some font cannot render, yellow = non-Arabic)", "Characters at fault", "Fonts that fail", "Fonts that render it"]
+    blocks = [T(head, rows)]
+    if c.gkey:
+        byg = collections.defaultdict(lambda: [0, 0, 0])
+        for i in range(len(c.lines)):
+            g = str(c.groups[i]); byg[g][0] += 1
+            nbad = sum(1 for f in c.fonts if i in sets[f["file"]]); byg[g][1] += nbad > 0; byg[g][2] = max(byg[g][2], nbad)
+        grows = [[g, f"{v[0]}", f"{v[1]}", f"{v[2]} of {N}"] for g, v in sorted(byg.items(), key=lambda x: (-x[1][1], x[0])) if v[1]]
+        blocks.append(T([c.gkey.capitalize(), "Lines", "Lines that fail somewhere", "Most fonts failing on one line"], grows))
+    return ans, "attention", blocks, data
 
 @question("C4", "both", "Which fonts should I combine to cover all of my text?")
 def c4(c):
@@ -938,10 +1074,34 @@ p{margin:8px 0}.fcards{display:grid;gap:18px;margin-top:14px}
 .smeta{font-size:11.5px;color:var(--base01);display:flex;gap:8px;flex-wrap:wrap}.lid{color:var(--cyan);font-weight:700}.grp{color:var(--violet)}.why{font-style:italic}
 .spec{font-size:var(--fs);line-height:2.15;color:var(--base2);text-rendering:optimizeLegibility;padding-top:14px}
 .gm{background:rgba(220,50,47,.3);border-bottom:2px dotted var(--red);border-radius:3px}
+.gw{background:rgba(181,137,0,.3);border-bottom:2px dotted var(--yellow);border-radius:3px}
+.gi{background:rgba(38,139,210,.25);border-bottom:2px dotted var(--blue);border-radius:3px}
+.hu{color:var(--violet);background:rgba(108,113,196,.22);border-radius:3px}.hp{color:var(--magenta);background:rgba(211,54,130,.22);border-radius:3px}
+.badge{display:inline-block;padding:0 9px;border-radius:99px;font-size:11.5px;font-weight:700;border:1px solid var(--base01);white-space:nowrap;line-height:1.6}
+.badge.bad{color:var(--red);border-color:var(--red);background:rgba(220,50,47,.12)}.badge.warn{color:var(--yellow);border-color:var(--yellow);background:rgba(181,137,0,.12)}
+.badge.ok{color:var(--green);border-color:var(--green);background:rgba(133,153,0,.12)}.badge.info{color:var(--blue);border-color:var(--blue);background:rgba(38,139,210,.12)}
+.okt{color:var(--green)}.wt{color:var(--yellow)}.dupe{color:var(--orange);font-weight:600}
+.skipnote{border-left:3px solid var(--red);background:rgba(220,50,47,.1);padding:8px 12px;border-radius:6px}
+.exsub{color:var(--base1);margin:20px 0 6px;font-size:15px}.exg{margin:12px 0}.exh{font-size:13px;color:var(--base1);margin-bottom:4px}
+.ex{display:flex;gap:14px;align-items:baseline;background:var(--base03);border-radius:8px;padding:2px 14px;margin:3px 0}
+.ex .xt{font-size:24px;line-height:2.1;color:var(--base2);flex:1}
+table.hm{width:auto}table.hm th,table.hm td{padding:3px 6px;text-align:center;font-size:12px;border:1px solid var(--base03)}
+table.hm thead th{font-size:14px;color:var(--base2);text-transform:none;letter-spacing:0;font-weight:600}
+table.hm th.rl{text-align:left;position:sticky;left:0;background:#06323e;white-space:nowrap;text-transform:none;letter-spacing:0;font-size:12.5px;color:var(--base1);z-index:1}
+table.hm td.x{background:rgba(220,50,47,.5);color:var(--base2);font-weight:800}table.hm td.o{color:var(--green);background:rgba(133,153,0,.1)}
+.lb{display:grid;gap:3px;margin:12px 0}.lbrow{display:grid;grid-template-columns:54px minmax(150px,1.3fr) minmax(110px,2fr) 50px minmax(190px,1.6fr);gap:12px;align-items:center;
+background:var(--base03);padding:6px 12px;border-radius:8px;color:var(--base0)}.lbrow:hover{background:#0a3f4d;text-decoration:none}
+.lbn{color:var(--base2);font-weight:600;word-break:break-all}.lbbar{height:8px;background:var(--base02);border-radius:99px;overflow:hidden}.lbbar i{display:block;height:100%;background:var(--base01)}
+.lbbar i.good{background:var(--green)}.lbbar i.mid{background:var(--yellow)}.lbbar i.low{background:var(--red)}.lbs{font-weight:800;font-variant-numeric:tabular-nums}
+.lbs.good{color:var(--green)}.lbs.mid{color:var(--yellow)}.lbs.low{color:var(--red)}.lbi{font-size:12px;color:var(--base00)}
+.striplab{font-size:11.5px;color:var(--base00);margin-top:12px}.strip{display:flex;gap:1px;height:12px;margin-top:3px}
+.strip i{flex:1;background:var(--green);opacity:.35;border-radius:1px}.strip i.f{background:var(--red);opacity:1}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:12.5px;margin-top:10px;color:var(--base00)}.key .ar{font-size:15px;padding:0 6px}
+.tabs button .att{background:rgba(181,137,0,.22);color:var(--yellow);margin-left:4px}
 dl.qa{margin:12px 0 0;display:grid;gap:2px}dl.qa dt{color:var(--base1);font-weight:700;font-size:13px;margin-top:10px}
 dl.qa dd{margin:2px 0 0;padding-left:12px;border-left:3px solid var(--base01);font-size:13.5px}dl.qa dd.ok{border-left-color:var(--green)}
 dl.qa dd.warn{border-left-color:var(--yellow)}dl.qa dd.bad{border-left-color:var(--red)}dl.qa ul{margin:0;padding-left:18px}
-@media(max-width:700px){main{padding:18px 12px}.tabs button{padding:8px 12px}.tabs label{display:none}}"""
+@media(max-width:700px){.lbrow{grid-template-columns:44px 1fr 46px}.lbrow .lbbar,.lbrow .lbi{display:none}main{padding:18px 12px}.tabs button{padding:8px 12px}.tabs label{display:none}}"""
 
 def write_reports(results, ctx, out, fmts, meta):
     out.mkdir(parents=True, exist_ok=True)
@@ -971,7 +1131,9 @@ def write_reports(results, ctx, out, fmts, meta):
         secs = "".join(f"<section class='q {r['status']}' id='{r['id']}'><h3><span class='qid'>{r['id']}</span>{html.escape(r['question'])}</h3>"
                        f"<p class='a'><b>Answer.</b> {ar_html(r['answer'])}</p>{blocks_html(r['blocks'])}</section>" for r in sub)
         parts.append(f"<div id='tab-{name}' class='tab'><h2>{html.escape(label)}</h2><p class='lead'>{html.escape(desc)}</p><ul class='toc'>{toc}</ul>{secs}</div>")
-        buttons.append(f"<button id='b-{name}' onclick=\"tab('{name}')\">{html.escape(label)}<span>{len(sub)}</span></button>")
+        att = sum(1 for r in sub if r["status"] in ("attention", "error"))
+        buttons.append(f"<button id='b-{name}' onclick=\"tab('{name}')\">{html.escape(label)}<span>{len(sub)}</span>"
+                       + (f"<span class='att' title='sections that need attention'>{att} to check</span>" if att else "") + "</button>")
     script = ("const names=" + json.dumps([t[0] for t in shown]) + ";function tab(n,keep){for(const t of names){document.getElementById('tab-'+t).style.display=t===n?'block':'none';"
               "document.getElementById('b-'+t).className=t===n?'on':'';}if(!keep)history.replaceState(null,'','#'+n);window.scrollTo({top:0})}"
               "function init(){const h=location.hash.slice(1);let n=names[0];if(names.includes(h))n=h;else if(h){const el=document.getElementById(h);"
@@ -982,7 +1144,10 @@ def write_reports(results, ctx, out, fmts, meta):
     (out / "report.html").write_text(
         f"<!doctype html><html lang='en'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Font and text report</title>"
         f"<style>{chr(10).join(ctx.face_css)}\n{CSS}</style><main><h1>Font and text report<small>qtool {__version__}</small></h1><p class='muted'>{html.escape(meta['summary'])}</p>"
-        f"<p class='inote'>{inote}</p>{bar}{''.join(parts)}</main><script>{script}</script></html>", encoding="utf-8")
+        f"<p class='inote'>{inote}</p>"
+        "<div class='key'><b>Colour key:</b> <span class='ar gm'>red</span> not rendered / problem <span class='ar gw'>yellow</span> warning / non-Arabic fallback "
+        "<span class='ar gi'>blue</span> note <span class='ar hu'>violet</span> Uthmani sign <span class='ar hp'>magenta</span> IndoPak sign "
+        "<span class='badge ok'>green</span> fine</div>" f"{bar}{''.join(parts)}</main><script>{script}</script></html>", encoding="utf-8")
 
 def print_fonts(fonts, skipped, folders):
     print("Font folder(s): " + ", ".join(str(Path(x).resolve()) for x in folders))

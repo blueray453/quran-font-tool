@@ -10,6 +10,32 @@ About the fonts and the text together.
 
 All fonts are listed, best first. Every character counts toward the score; nothing is dropped before scoring.
 
+| # | Font | Score | Lines rendered | Characters not rendered |
+|---|---|---|---|---|
+| 1 | Amiri-Regular.ttf | 99.4 | 301/302 | 2 |
+| 2 | Scheherazade-Bold.ttf | 99.4 | 301/302 | 2 |
+| 3 | Scheherazade-Regular.ttf | 99.4 | 301/302 | 2 |
+| 4 | _PDMS_Saleem_QuranFont Regular.ttf | 99.4 | 301/302 | 4 |
+| 5 | AmiriQuran.ttf | 99.4 | 301/302 | 2 |
+| 6 | AmiriQuranColored.ttf | 99.4 | 301/302 | 2 |
+| 7 | Al Qalam Quran Majeed Web Regular.ttf | 99.4 | 301/302 | 2 |
+| 8 | Katibeh-Regular.ttf | 99.3 | 300/302 | 3 |
+| 9 | font-arabic2.woff2 | 96.4 | 273/302 | 6 |
+| 10 | MUHAMMADI QURANIC FONT.ttf | 96.4 | 301/302 | 2 |
+| 11 | NotoNaskhArabic-Regular.ttf | 92.9 | 297/302 | 10 |
+| 12 | KFGQPC Uthman Taha Naskh Regular.ttf | 90.9 | 269/302 | 13 |
+| 13 | UthmanTN1.otf | 90.9 | 269/302 | 13 |
+| 14 | UthmanicHafs_V22.ttf | 87.2 | 245/302 | 11 |
+| 15 | KFGQPC Uthmanic Script HAFS Regular.otf | 86.9 | 289/302 | 12 |
+| 16 | KFGQPCNastaleeq-Regular.ttf | 86.9 | 289/302 | 12 |
+| 17 | AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf | 86.1 | 289/302 | 15 |
+| 18 | font.ttf | 86.1 | 289/302 | 15 |
+| 19 | Indopak Nastaleeq.ttf | 86.1 | 289/302 | 15 |
+| 20 | me_quran_volt_newmet.ttf | 86.1 | 289/302 | 13 |
+| 21 | DigitalKhattV2.otf | 83.2 | 241/302 | 16 |
+| 22 | DigitalKhattIndoPak.otf | 82.9 | 238/302 | 17 |
+| 23 | KacstBook.ttf | 79.3 | 250/302 | 20 |
+
 | Part of the score | Weight (sums to 100) |
 |---|---|
 | Arabic letters rendered (share of uses) | 30 |
@@ -68,7 +94,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
 
 - **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
 - **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
-- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 75%; mixed Uthmani/IndoPak signs lines (1): 88%.
+- **Does it fit the script of my lines?** Script fit 99% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 75%; mixed Uthmani/IndoPak signs lines (1): 87%.
 - **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
 - **Any glyph or spacing problems?** No.
 - **Does my text need a different encoding for this font?** No.
@@ -78,7 +104,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
 
 - **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
 - **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
-- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 75%; mixed Uthmani/IndoPak signs lines (1): 88%.
+- **Does it fit the script of my lines?** Script fit 99% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 75%; mixed Uthmani/IndoPak signs lines (1): 87%.
 - **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
 - **Any glyph or spacing problems?** No.
 - **Does my text need a different encoding for this font?** No.
@@ -88,7 +114,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
 
 - **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
 - **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
-- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 94%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 97%.
+- **Does it fit the script of my lines?** Script fit 99% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 94%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 97%.
 - **Will joining and mark positioning work?** Good. Joining: init medi fina calt; mark positioning: mark; mark-to-mark: yes.
 - **Any glyph or spacing problems?** No.
 - **Does my text need a different encoding for this font?** No.
@@ -100,7 +126,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d134:1, d020:1
 - **Which characters are not rendered, and why?** 
   - ◌ٗ U+0657 Arabic Inverted Damma is not rendered because the font has no glyph for it. Used 2× in d134:1.
   - Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
-- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 94%; IndoPak-style lines (1): 90%; mixed Uthmani/IndoPak signs lines (1): 92%.
+- **Does it fit the script of my lines?** Script fit 99% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 94%; IndoPak-style lines (1): 90%; mixed Uthmani/IndoPak signs lines (1): 92%.
 - **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
 - **Any glyph or spacing problems?** No.
 - **Does my text need a different encoding for this font?** No.
@@ -115,7 +141,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d002:2, d003:1
   - ◌ۚ U+06DA Arabic Small High Jeem is not rendered because the font has no glyph for it. Used 12× in d007:1, d009:1, d010:1, d011:2, d011:3, d026:1 … +3.
   - ◌ۡ U+06E1 Arabic Small High Dotless Head Of Khah is not rendered because the font has no glyph for it (it has standard sukun U+0652 instead: a different encoding). Used 1× in d252:1.
   - Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
-- **Does it fit the script of my lines?** Script fit 71% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 73%; Uthmani-sign lines (10): 22%; IndoPak-style lines (1): 55%; mixed Uthmani/IndoPak signs lines (1): 39%.
+- **Does it fit the script of my lines?** Script fit 71% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 73%; Uthmani-sign lines (10): 22%; IndoPak-style lines (1): 55%; mixed Uthmani/IndoPak signs lines (1): 38%.
 - **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
 - **Any glyph or spacing problems?** No.
 - **Does my text need a different encoding for this font?** Yes: your text has IndoPak sukun U+06E1 but this font only has standard sukun U+0652.
@@ -125,7 +151,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
 
 - **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
 - **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
-- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 95%; mixed Uthmani/IndoPak signs lines (1): 98%.
+- **Does it fit the script of my lines?** Script fit 99% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 95%; mixed Uthmani/IndoPak signs lines (1): 97%.
 - **Will joining and mark positioning work?** No mark-to-mark. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: no. Stacked marks may collide.
 - **Any glyph or spacing problems?** No.
 - **Does my text need a different encoding for this font?** No.
@@ -153,7 +179,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d002:2, d003:1
   - ◌ۚ U+06DA Arabic Small High Jeem is not rendered because the font has no glyph for it. Used 12× in d007:1, d009:1, d010:1, d011:2, d011:3, d026:1 … +3.
   - ◌ۡ U+06E1 Arabic Small High Dotless Head Of Khah is not rendered because the font has no glyph for it (it has standard sukun U+0652 instead: a different encoding). Used 1× in d252:1.
   - Non-Arabic characters not rendered because the font has no glyph for it: T e i m s ⦗ ⦘ (lines d020:1, d059:1, d059:2, d059:3). The browser will draw them with another font.
-- **Does it fit the script of my lines?** Script fit 71% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 73%; Uthmani-sign lines (10): 17%; IndoPak-style lines (1): 35%; mixed Uthmani/IndoPak signs lines (1): 26%.
+- **Does it fit the script of my lines?** Script fit 70% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 73%; Uthmani-sign lines (10): 16%; IndoPak-style lines (1): 35%; mixed Uthmani/IndoPak signs lines (1): 25%.
 - **Will joining and mark positioning work?** Good. Joining: init medi fina calt; mark positioning: mark; mark-to-mark: yes.
 - **Any glyph or spacing problems?** Yes: no no-break space (U+00A0).
 - **Does my text need a different encoding for this font?** Yes: your text has IndoPak sukun U+06E1 but this font only has standard sukun U+0652; your text has alef wasla U+0671 but this font only has plain alef U+0627.
@@ -171,7 +197,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d002:2, d003:1
   - ◌ۚ U+06DA Arabic Small High Jeem is not rendered because the font has no glyph for it. Used 12× in d007:1, d009:1, d010:1, d011:2, d011:3, d026:1 … +3.
   - ◌ۡ U+06E1 Arabic Small High Dotless Head Of Khah is not rendered because the font has no glyph for it (it has standard sukun U+0652 instead: a different encoding). Used 1× in d252:1.
   - Non-Arabic characters not rendered because the font has no glyph for it: T e i m s ⦗ ⦘ (lines d020:1, d059:1, d059:2, d059:3). The browser will draw them with another font.
-- **Does it fit the script of my lines?** Script fit 71% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 73%; Uthmani-sign lines (10): 17%; IndoPak-style lines (1): 35%; mixed Uthmani/IndoPak signs lines (1): 26%.
+- **Does it fit the script of my lines?** Script fit 70% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 73%; Uthmani-sign lines (10): 16%; IndoPak-style lines (1): 35%; mixed Uthmani/IndoPak signs lines (1): 25%.
 - **Will joining and mark positioning work?** Good. Joining: init medi fina calt; mark positioning: mark; mark-to-mark: yes.
 - **Any glyph or spacing problems?** Yes: no no-break space (U+00A0).
 - **Does my text need a different encoding for this font?** Yes: your text has IndoPak sukun U+06E1 but this font only has standard sukun U+0652; your text has alef wasla U+0671 but this font only has plain alef U+0627.
@@ -258,7 +284,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1, d059:1
 
 - **Does it render all my lines?** No. 13 of 302 lines do not render completely: d012:1, d020:1, d059:1, d059:2, d059:3, d155:1, d179:1, d193:1, d260:2, d260:3, d263:1, d264:1 … +1.
 - **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ( ) * , . 3 T e i m s ⦗ ⦘ (lines d012:1, d020:1, d059:1, d059:2, d059:3, d155:1, d179:1, d193:1 … +5). The browser will draw them with another font.
-- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 65%; mixed Uthmani/IndoPak signs lines (1): 82%.
+- **Does it fit the script of my lines?** Script fit 99% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 65%; mixed Uthmani/IndoPak signs lines (1): 82%.
 - **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
 - **Any glyph or spacing problems?** Yes: no no-break space (U+00A0).
 - **Does my text need a different encoding for this font?** No.
@@ -272,7 +298,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d013:1, d014:1
   - ؟ U+061F Arabic Question Mark is not rendered because the font has no glyph for it. Used 2× in d159:1.
   - ◌ٗ U+0657 Arabic Inverted Damma is not rendered because the font has no glyph for it. Used 2× in d134:1.
   - Non-Arabic characters not rendered because the font has no glyph for it: ( ) * , . 3 T e i m s ⦗ ⦘ (lines d012:1, d020:1, d059:1, d059:2, d059:3, d155:1, d179:1, d193:1 … +5). The browser will draw them with another font.
-- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 50%; mixed Uthmani/IndoPak signs lines (1): 75%.
+- **Does it fit the script of my lines?** Script fit 99% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 50%; mixed Uthmani/IndoPak signs lines (1): 75%.
 - **Will joining and mark positioning work?** Good. Joining: init medi fina rclt rlig; mark positioning: mark; mark-to-mark: yes.
 - **Any glyph or spacing problems?** 
   - Yes: no no-break space (U+00A0).
@@ -289,7 +315,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d008:1, d013:1
   - ◌ۗ U+06D7 Arabic Small High Ligature Qaf With Lam With Alef Maksura is not rendered because the font has no glyph for it. Used 3× in d008:1, d030:4, d038:1.
   - ◌ۡ U+06E1 Arabic Small High Dotless Head Of Khah is not rendered because the font has no glyph for it (it has standard sukun U+0652 instead: a different encoding). Used 1× in d252:1.
   - Non-Arabic characters not rendered because the font has no glyph for it: ( ) * , . 3 T e i m s ⦗ ⦘ (lines d012:1, d020:1, d059:1, d059:2, d059:3, d155:1, d179:1, d193:1 … +5). The browser will draw them with another font.
-- **Does it fit the script of my lines?** Script fit 96% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 96%; Uthmani-sign lines (10): 89%; IndoPak-style lines (1): 55%; mixed Uthmani/IndoPak signs lines (1): 72%.
+- **Does it fit the script of my lines?** Script fit 95% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 96%; Uthmani-sign lines (10): 88%; IndoPak-style lines (1): 55%; mixed Uthmani/IndoPak signs lines (1): 71%.
 - **Will joining and mark positioning work?** Good. Joining: init medi fina rclt rlig; mark positioning: mark; mark-to-mark: yes.
 - **Any glyph or spacing problems?** 
   - Yes: no no-break space (U+00A0).
@@ -309,7 +335,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d001:2, d002:2
   - ◌ۚ U+06DA Arabic Small High Jeem is not rendered because the font has no glyph for it. Used 12× in d007:1, d009:1, d010:1, d011:2, d011:3, d026:1 … +3.
   - ◌ۡ U+06E1 Arabic Small High Dotless Head Of Khah is not rendered because the font has no glyph for it (it has standard sukun U+0652 instead: a different encoding). Used 1× in d252:1.
   - Non-Arabic characters not rendered because the font has no glyph for it: ( ) * , . 3 T e i m s ⦗ ⦘ (lines d012:1, d020:1, d059:1, d059:2, d059:3, d155:1, d179:1, d193:1 … +5). The browser will draw them with another font.
-- **Does it fit the script of my lines?** Script fit 67% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 69%; Uthmani-sign lines (10): 6%; IndoPak-style lines (1): 5%; mixed Uthmani/IndoPak signs lines (1): 5%.
+- **Does it fit the script of my lines?** Script fit 66% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 69%; Uthmani-sign lines (10): 5%; IndoPak-style lines (1): 5%; mixed Uthmani/IndoPak signs lines (1): 5%.
 - **Will joining and mark positioning work?** No mark-to-mark. Joining: init medi fina; mark positioning: mark; mark-to-mark: no. Stacked marks may collide.
 - **Any glyph or spacing problems?** Yes: no no-break space (U+00A0).
 - **Does my text need a different encoding for this font?** Yes: your text has IndoPak sukun U+06E1 but this font only has standard sukun U+0652; your text has alef wasla U+0671 but this font only has plain alef U+0627.
@@ -319,33 +345,65 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d001:2, d002:2
 
 **Answer:** 44 of 69 code points are rendered by every font. 25 are not rendered by at least one font (12 Arabic = blocking, 13 non-Arabic = fallback). Rendered by no font at all: ⦗ U+2997 ⦘ U+2998.
 
-| Char | Unicode point | Unicode name | Severity | Uses | Line IDs | Not rendered by | Why, and what to do |
+| Char | Unicode point | Unicode name | Severity | Uses | Line IDs | Fonts that fail | Why, and what to do |
 |---|---|---|---|---|---|---|---|
-| ◌ٗ | U+0657 | Arabic Inverted Damma | blocking | 2 | d134:1 | 5 of 23: DigitalKhattV2.otf, KacstBook.ttf, Katibeh-Regular.ttf, KFGQPC Uthman Taha Naskh Regular.ttf … +1 | Not rendered because the font has no glyph for it (5 fonts). Use a font that has it (see C1). |
-| ◌ۗ | U+06D7 | Arabic Small High Ligature Qaf With Lam With Alef Maksura | blocking | 3 | d008:1, d030:4, d038:1 | 5 of 23: DigitalKhattIndoPak.otf, font-arabic2.woff2, KacstBook.ttf, KFGQPC Uthman Taha Naskh Regular.ttf … +1 | Not rendered because the font has no glyph for it (5 fonts). Use a font that has it (see C1). |
-| ◌ۡ | U+06E1 | Arabic Small High Dotless Head Of Khah | blocking | 1 | d252:1 | 5 of 23: DigitalKhattIndoPak.otf, font-arabic2.woff2, KacstBook.ttf, KFGQPC Uthman Taha Naskh Regular.ttf … +1 | Not rendered because the font encodes this sign differently (5 fonts). Use a font that has it (see C1). |
-| ٦ | U+0666 | Arabic-Indic Digit Six | blocking | 1 | d020:1 | 4 of 23: _PDMS_Saleem_QuranFont Regular.ttf, AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf, font.ttf, Indopak Nastaleeq.ttf | Not rendered because the glyph is empty (draws nothing) (4 fonts). Use a font that has it (see C1). |
-| ٧ | U+0667 | Arabic-Indic Digit Seven | blocking | 1 | d020:1 | 4 of 23: _PDMS_Saleem_QuranFont Regular.ttf, AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf, font.ttf, Indopak Nastaleeq.ttf | Not rendered because the glyph is empty (draws nothing) (4 fonts). Use a font that has it (see C1). |
-| ◌ۖ | U+06D6 | Arabic Small High Ligature Sad With Lam With Alef Maksura | blocking | 22 | d002:1, d002:2, d003:1, d004:1, d005:1, d011:1 … +11 | 4 of 23: font-arabic2.woff2, KacstBook.ttf, KFGQPC Uthman Taha Naskh Regular.ttf, UthmanTN1.otf | Not rendered because the font has no glyph for it (4 fonts). Use a font that has it (see C1). |
-| ◌ۚ | U+06DA | Arabic Small High Jeem | blocking | 12 | d007:1, d009:1, d010:1, d011:2, d011:3, d026:1 … +3 | 4 of 23: font-arabic2.woff2, KacstBook.ttf, KFGQPC Uthman Taha Naskh Regular.ttf, UthmanTN1.otf | Not rendered because the font has no glyph for it (4 fonts). Use a font that has it (see C1). |
-| ٱ | U+0671 | Arabic Letter Alef Wasla | blocking | 1 | d252:1 | 3 of 23: KacstBook.ttf, KFGQPC Uthman Taha Naskh Regular.ttf, UthmanTN1.otf | Not rendered because the font encodes this sign differently (3 fonts). Use a font that has it (see C1). |
-| ، | U+060C | Arabic Comma | blocking | 249 | d013:1, d014:1, d018:1, d019:1, d020:1, d056:1 … +46 | 2 of 23: DigitalKhattIndoPak.otf, DigitalKhattV2.otf | Not rendered because the font has no glyph for it (2 fonts). Use a font that has it (see C1). |
-| ؟ | U+061F | Arabic Question Mark | blocking | 2 | d159:1 | 2 of 23: DigitalKhattIndoPak.otf, DigitalKhattV2.otf | Not rendered because the font has no glyph for it (2 fonts). Use a font that has it (see C1). |
-| آ | U+0622 | Arabic Letter Alef With Madda Above | blocking | 62 | d009:1, d013:1, d024:1, d028:1, d030:3, d030:4 … +39 | 1 of 23: UthmanicHafs_V22.ttf | Not rendered because the font has no glyph for it (1 font). Use a font that has it (see C1). |
-| ◌ٰ | U+0670 | Arabic Letter Superscript Alef | blocking | 30 | d001:2, d002:1, d004:1, d006:1, d008:1, d010:1 … +16 | 1 of 23: KacstBook.ttf | Not rendered because the font has no glyph for it (1 font). Use a font that has it (see C1). |
-| ⦗ | U+2997 | Left Black Tortoise Shell Bracket | fallback | 1 | d020:1 | all 23 fonts | Not rendered by any of the 23 fonts: none has a glyph for it. Replace or remove it in the text, or add a font that has it. |
-| ⦘ | U+2998 | Right Black Tortoise Shell Bracket | fallback | 1 | d020:1 | all 23 fonts | Not rendered by any of the 23 fonts: none has a glyph for it. Replace or remove it in the text, or add a font that has it. |
-| T | U+0054 | Latin Capital Letter T | fallback | 3 | d059:1, d059:2, d059:3 | 13 of 23: AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf, DigitalKhattIndoPak.otf, DigitalKhattV2.otf, font.ttf … +9 | Not rendered because the font has no glyph for it (13 fonts). The browser falls back to another font; add a fallback font (see C4). |
-| e | U+0065 | Latin Small Letter E | fallback | 3 | d059:1, d059:2, d059:3 | 13 of 23: AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf, DigitalKhattIndoPak.otf, DigitalKhattV2.otf, font.ttf … +9 | Not rendered because the font has no glyph for it (13 fonts). The browser falls back to another font; add a fallback font (see C4). |
-| i | U+0069 | Latin Small Letter I | fallback | 3 | d059:1, d059:2, d059:3 | 13 of 23: AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf, DigitalKhattIndoPak.otf, DigitalKhattV2.otf, font.ttf … +9 | Not rendered because the font has no glyph for it (13 fonts). The browser falls back to another font; add a fallback font (see C4). |
-| m | U+006D | Latin Small Letter M | fallback | 3 | d059:1, d059:2, d059:3 | 13 of 23: AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf, DigitalKhattIndoPak.otf, DigitalKhattV2.otf, font.ttf … +9 | Not rendered because the font has no glyph for it (13 fonts). The browser falls back to another font; add a fallback font (see C4). |
-| s | U+0073 | Latin Small Letter S | fallback | 3 | d059:1, d059:2, d059:3 | 13 of 23: AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf, DigitalKhattIndoPak.otf, DigitalKhattV2.otf, font.ttf … +9 | Not rendered because the font has no glyph for it (13 fonts). The browser falls back to another font; add a fallback font (see C4). |
-| * | U+002A | Asterisk | fallback | 2 | d268:1 | 11 of 23: AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf, DigitalKhattIndoPak.otf, DigitalKhattV2.otf, font.ttf … +7 | Not rendered because the font has no glyph for it (11 fonts). The browser falls back to another font; add a fallback font (see C4). |
-| ( | U+0028 | Left Parenthesis | fallback | 3 | d059:1, d059:2, d059:3 | 10 of 23: AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf, DigitalKhattIndoPak.otf, DigitalKhattV2.otf, font.ttf … +6 | Not rendered because the glyph is empty (draws nothing) (3 fonts); the font has no glyph for it (7 fonts). The browser falls back to another font; add a fallback font (see C4). |
-| ) | U+0029 | Right Parenthesis | fallback | 3 | d059:1, d059:2, d059:3 | 10 of 23: AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf, DigitalKhattIndoPak.otf, DigitalKhattV2.otf, font.ttf … +6 | Not rendered because the glyph is empty (draws nothing) (3 fonts); the font has no glyph for it (7 fonts). The browser falls back to another font; add a fallback font (see C4). |
-| , | U+002C | Comma | fallback | 4 | d179:1 | 10 of 23: AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf, DigitalKhattIndoPak.otf, DigitalKhattV2.otf, font.ttf … +6 | Not rendered because the font has no glyph for it (10 fonts). The browser falls back to another font; add a fallback font (see C4). |
-| . | U+002E | Full Stop | fallback | 12 | d012:1, d155:1, d193:1, d260:2, d260:3, d263:1 … +1 | 10 of 23: AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf, DigitalKhattIndoPak.otf, DigitalKhattV2.otf, font.ttf … +6 | Not rendered because the font has no glyph for it (10 fonts). The browser falls back to another font; add a fallback font (see C4). |
-| 3 | U+0033 | Digit Three | fallback | 3 | d059:1, d059:2, d059:3 | 7 of 23: AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf, DigitalKhattIndoPak.otf, DigitalKhattV2.otf, font.ttf … +3 | Not rendered because the font has no glyph for it (7 fonts). The browser falls back to another font; add a fallback font (see C4). |
+| ◌ٗ | U+0657 | Arabic Inverted Damma | blocking | 2 | d134:1 | 5 of 23 | Not rendered because the font has no glyph for it (5 fonts). Use a font that has it (see C1). |
+| ◌ۗ | U+06D7 | Arabic Small High Ligature Qaf With Lam With Alef Maksura | blocking | 3 | d008:1, d030:4, d038:1 | 5 of 23 | Not rendered because the font has no glyph for it (5 fonts). Use a font that has it (see C1). |
+| ◌ۡ | U+06E1 | Arabic Small High Dotless Head Of Khah | blocking | 1 | d252:1 | 5 of 23 | Not rendered because the font encodes this sign differently (5 fonts). Use a font that has it (see C1). |
+| ٦ | U+0666 | Arabic-Indic Digit Six | blocking | 1 | d020:1 | 4 of 23 | Not rendered because the glyph is empty (draws nothing) (4 fonts). Use a font that has it (see C1). |
+| ٧ | U+0667 | Arabic-Indic Digit Seven | blocking | 1 | d020:1 | 4 of 23 | Not rendered because the glyph is empty (draws nothing) (4 fonts). Use a font that has it (see C1). |
+| ◌ۖ | U+06D6 | Arabic Small High Ligature Sad With Lam With Alef Maksura | blocking | 22 | d002:1, d002:2, d003:1, d004:1, d005:1, d011:1 … +11 | 4 of 23 | Not rendered because the font has no glyph for it (4 fonts). Use a font that has it (see C1). |
+| ◌ۚ | U+06DA | Arabic Small High Jeem | blocking | 12 | d007:1, d009:1, d010:1, d011:2, d011:3, d026:1 … +3 | 4 of 23 | Not rendered because the font has no glyph for it (4 fonts). Use a font that has it (see C1). |
+| ٱ | U+0671 | Arabic Letter Alef Wasla | blocking | 1 | d252:1 | 3 of 23 | Not rendered because the font encodes this sign differently (3 fonts). Use a font that has it (see C1). |
+| ، | U+060C | Arabic Comma | blocking | 249 | d013:1, d014:1, d018:1, d019:1, d020:1, d056:1 … +46 | 2 of 23 | Not rendered because the font has no glyph for it (2 fonts). Use a font that has it (see C1). |
+| ؟ | U+061F | Arabic Question Mark | blocking | 2 | d159:1 | 2 of 23 | Not rendered because the font has no glyph for it (2 fonts). Use a font that has it (see C1). |
+| آ | U+0622 | Arabic Letter Alef With Madda Above | blocking | 62 | d009:1, d013:1, d024:1, d028:1, d030:3, d030:4 … +39 | 1 of 23 | Not rendered because the font has no glyph for it (1 font). Use a font that has it (see C1). |
+| ◌ٰ | U+0670 | Arabic Letter Superscript Alef | blocking | 30 | d001:2, d002:1, d004:1, d006:1, d008:1, d010:1 … +16 | 1 of 23 | Not rendered because the font has no glyph for it (1 font). Use a font that has it (see C1). |
+| ⦗ | U+2997 | Left Black Tortoise Shell Bracket | fallback | 1 | d020:1 | 23 of 23 | Not rendered by any of the 23 fonts: none has a glyph for it. Replace or remove it in the text, or add a font that has it. |
+| ⦘ | U+2998 | Right Black Tortoise Shell Bracket | fallback | 1 | d020:1 | 23 of 23 | Not rendered by any of the 23 fonts: none has a glyph for it. Replace or remove it in the text, or add a font that has it. |
+| T | U+0054 | Latin Capital Letter T | fallback | 3 | d059:1, d059:2, d059:3 | 13 of 23 | Not rendered because the font has no glyph for it (13 fonts). The browser falls back to another font; add a fallback font (see C4). |
+| e | U+0065 | Latin Small Letter E | fallback | 3 | d059:1, d059:2, d059:3 | 13 of 23 | Not rendered because the font has no glyph for it (13 fonts). The browser falls back to another font; add a fallback font (see C4). |
+| i | U+0069 | Latin Small Letter I | fallback | 3 | d059:1, d059:2, d059:3 | 13 of 23 | Not rendered because the font has no glyph for it (13 fonts). The browser falls back to another font; add a fallback font (see C4). |
+| m | U+006D | Latin Small Letter M | fallback | 3 | d059:1, d059:2, d059:3 | 13 of 23 | Not rendered because the font has no glyph for it (13 fonts). The browser falls back to another font; add a fallback font (see C4). |
+| s | U+0073 | Latin Small Letter S | fallback | 3 | d059:1, d059:2, d059:3 | 13 of 23 | Not rendered because the font has no glyph for it (13 fonts). The browser falls back to another font; add a fallback font (see C4). |
+| * | U+002A | Asterisk | fallback | 2 | d268:1 | 11 of 23 | Not rendered because the font has no glyph for it (11 fonts). The browser falls back to another font; add a fallback font (see C4). |
+| ( | U+0028 | Left Parenthesis | fallback | 3 | d059:1, d059:2, d059:3 | 10 of 23 | Not rendered because the glyph is empty (draws nothing) (3 fonts); the font has no glyph for it (7 fonts). The browser falls back to another font; add a fallback font (see C4). |
+| ) | U+0029 | Right Parenthesis | fallback | 3 | d059:1, d059:2, d059:3 | 10 of 23 | Not rendered because the glyph is empty (draws nothing) (3 fonts); the font has no glyph for it (7 fonts). The browser falls back to another font; add a fallback font (see C4). |
+| , | U+002C | Comma | fallback | 4 | d179:1 | 10 of 23 | Not rendered because the font has no glyph for it (10 fonts). The browser falls back to another font; add a fallback font (see C4). |
+| . | U+002E | Full Stop | fallback | 12 | d012:1, d155:1, d193:1, d260:2, d260:3, d263:1 … +1 | 10 of 23 | Not rendered because the font has no glyph for it (10 fonts). The browser falls back to another font; add a fallback font (see C4). |
+| 3 | U+0033 | Digit Three | fallback | 3 | d059:1, d059:2, d059:3 | 7 of 23 | Not rendered because the font has no glyph for it (7 fonts). The browser falls back to another font; add a fallback font (see C4). |
+
+Which font fails on which character (red × = not rendered, green ✓ = rendered). Hover a column head for the font name.
+
+| Character | #1 | #2 | #3 | #4 | #5 | #6 | #7 | #8 | #9 | #10 | #11 | #12 | #13 | #14 | #15 | #16 | #17 | #18 | #19 | #20 | #21 | #22 | #23 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ◌ٗ U+0657 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | × |
+| ◌ۗ U+06D7 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × |
+| ◌ۡ U+06E1 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × |
+| ٦ U+0666 | ✓ | ✓ | ✓ | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | ✓ | ✓ | ✓ | ✓ |
+| ٧ U+0667 | ✓ | ✓ | ✓ | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | ✓ | ✓ | ✓ | ✓ |
+| ◌ۖ U+06D6 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × |
+| ◌ۚ U+06DA | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × |
+| ٱ U+0671 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × |
+| ، U+060C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | ✓ |
+| ؟ U+061F | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | ✓ |
+| آ U+0622 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| ◌ٰ U+0670 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × |
+| ⦗ U+2997 | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × |
+| ⦘ U+2998 | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × |
+| T U+0054 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × | × | × | × | × |
+| e U+0065 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × | × | × | × | × |
+| i U+0069 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × | × | × | × | × |
+| m U+006D | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × | × | × | × | × |
+| s U+0073 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × | × | × | × | × |
+| * U+002A | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | × | × | × | × | × | × | × | × | × | × |
+| ( U+0028 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × |
+| ) U+0029 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × |
+| , U+002C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × | × |
+| . U+002E | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × | × |
+| 3 U+0033 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | × | × | × | × |
+
+Columns are the font ranks of C1: #1 Amiri-Regular.ttf · #2 Scheherazade-Bold.ttf · #3 Scheherazade-Regular.ttf · #4 _PDMS_Saleem_QuranFont Regular.ttf · #5 AmiriQuran.ttf · #6 AmiriQuranColored.ttf · #7 Al Qalam Quran Majeed Web Regular.ttf · #8 Katibeh-Regular.ttf · #9 font-arabic2.woff2 · #10 MUHAMMADI QURANIC FONT.ttf · #11 NotoNaskhArabic-Regular.ttf · #12 KFGQPC Uthman Taha Naskh Regular.ttf · #13 UthmanTN1.otf · #14 UthmanicHafs_V22.ttf · #15 KFGQPC Uthmanic Script HAFS Regular.otf · #16 KFGQPCNastaleeq-Regular.ttf · #17 AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf · #18 font.ttf · #19 Indopak Nastaleeq.ttf · #20 me_quran_volt_newmet.ttf · #21 DigitalKhattV2.otf · #22 DigitalKhattIndoPak.otf · #23 KacstBook.ttf.
 
 Blocking = an Arabic letter, mark or sign: the text cannot be shown correctly in that font. Fallback = a Latin letter, digit, punctuation or symbol: the browser draws it with a different font, so the text is readable but the look changes. Support is judged from each font's character map (no decomposition or look-alike substitution); a mapped glyph that is empty counts as not rendered. The same facts per font, with the affected lines, are on each card in C1.
 
@@ -353,7 +411,7 @@ Blocking = an Arabic letter, mark or sign: the text cannot be shown correctly in
 
 **Answer:** 132 of 302 lines fail in at least one font (1 fail in all 23); the other 170 render completely in every font.
 
-| Line ID | Dua | Text | Characters at fault | Fonts that fail | Fonts that render it |
+| Line ID | Dua | Text (red = Arabic character some font cannot render, yellow = non-Arabic) | Characters at fault | Fonts that fail | Fonts that render it |
 |---|---|---|---|---|---|
 | d020:1 | d020 | الْحَمْدُ لِلَّهِ الَّذِي لَا يَنْسَى مَنْ ذَكَرَهُ، وَالْحَمْدُ ⦗٧٦⦘ لِلَّهِ الَّذِي لَا يَخِيبُ مَنْ دَعَاهُ، وَالْحَمْدُ لِلَّهِ الَّذِي مَنْ وَثِقَ بِهِ لَمْ يَكِلْهُ إِلَى غَيْرِهِ، وَالْحَمْدُ لِلَّهِ الَّذِي يَجْزِي بِالْإِحْسَانِ إِحْسَانًا، وَالْحَمْدُ لِلَّهِ الَّذِي يَجْزِي بِالصَّبِرِ نَجَاةً، وَالْحَمْدُ لِلَّهِ الَّذِي هُوَ يَكْشِفُ ضُرَّنَا بَعْدَ كَرْبِنَا، وَالْحَمْدُ لِلَّهِ الَّذِي هُوَ ثِقَتُنَا حِينَ يَسُوءُ ظَنُّنَّا بِأَعْمَالِنَا، وَالْحَمْدُ لِلَّهِ الَّذِي هُوَ رَجَاؤُنَا حِينَ تَنْقَطِعُ الْحِيَلُ عَنَّا | ، U+060C ٦ U+0666 ٧ U+0667 ⦗ U+2997 ⦘ U+2998 | 23 of 23 | 0 of 23 |
 | d059:1 | d059 | اللَّهُ أَكْبَرُ كَبِيرًا (3 Times) | ( U+0028 ) U+0029 3 U+0033 T U+0054 e U+0065 i U+0069 m U+006D s U+0073 | 13 of 23 | 10 of 23 |
@@ -487,6 +545,126 @@ Blocking = an Arabic letter, mark or sign: the text cannot be shown correctly in
 | d241:1 | d241 | آيِبُونَ تَائِبُونَ عَابِدُونَ لِرَبِّنَا حَامِدُونَ | آ U+0622 | 1 of 23 | 22 of 23 |
 | d242:1 | d242 | آيِبُونُ إِنْ شَاءَ اللَّهُ تَائِبُونَ عَابِدُونَ لِرَبِّنَا حَامِدُونَ | آ U+0622 | 1 of 23 | 22 of 23 |
 | d256:1 | d256 | اللَّهُمَّ رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ | آ U+0622 | 1 of 23 | 22 of 23 |
+
+| Dua | Lines | Lines that fail somewhere | Most fonts failing on one line |
+|---|---|---|---|
+| d030 | 4 | 4 | 6 of 23 |
+| d011 | 3 | 3 | 4 of 23 |
+| d059 | 4 | 3 | 13 of 23 |
+| d260 | 3 | 3 | 10 of 23 |
+| d002 | 2 | 2 | 4 of 23 |
+| d092 | 2 | 2 | 2 of 23 |
+| d118 | 2 | 2 | 2 of 23 |
+| d178 | 3 | 2 | 2 of 23 |
+| d203 | 2 | 2 | 2 of 23 |
+| d240 | 2 | 2 | 1 of 23 |
+| d001 | 3 | 1 | 1 of 23 |
+| d003 | 1 | 1 | 4 of 23 |
+| d004 | 1 | 1 | 4 of 23 |
+| d005 | 1 | 1 | 4 of 23 |
+| d006 | 1 | 1 | 1 of 23 |
+| d007 | 1 | 1 | 4 of 23 |
+| d008 | 1 | 1 | 5 of 23 |
+| d009 | 1 | 1 | 5 of 23 |
+| d010 | 1 | 1 | 4 of 23 |
+| d012 | 1 | 1 | 10 of 23 |
+| d013 | 1 | 1 | 3 of 23 |
+| d014 | 1 | 1 | 2 of 23 |
+| d018 | 1 | 1 | 2 of 23 |
+| d019 | 1 | 1 | 2 of 23 |
+| d020 | 1 | 1 | 23 of 23 |
+| d021 | 1 | 1 | 4 of 23 |
+| d022 | 1 | 1 | 4 of 23 |
+| d023 | 1 | 1 | 4 of 23 |
+| d024 | 1 | 1 | 1 of 23 |
+| d026 | 1 | 1 | 4 of 23 |
+| d027 | 1 | 1 | 4 of 23 |
+| d028 | 1 | 1 | 1 of 23 |
+| d031 | 1 | 1 | 1 of 23 |
+| d032 | 1 | 1 | 1 of 23 |
+| d038 | 1 | 1 | 5 of 23 |
+| d039 | 1 | 1 | 4 of 23 |
+| d042 | 1 | 1 | 1 of 23 |
+| d045 | 1 | 1 | 1 of 23 |
+| d046 | 1 | 1 | 1 of 23 |
+| d048 | 2 | 1 | 4 of 23 |
+| d051 | 1 | 1 | 4 of 23 |
+| d052 | 1 | 1 | 4 of 23 |
+| d053 | 1 | 1 | 1 of 23 |
+| d054 | 2 | 1 | 4 of 23 |
+| d055 | 1 | 1 | 4 of 23 |
+| d056 | 1 | 1 | 2 of 23 |
+| d058 | 1 | 1 | 1 of 23 |
+| d062 | 1 | 1 | 2 of 23 |
+| d066 | 1 | 1 | 1 of 23 |
+| d067 | 2 | 1 | 2 of 23 |
+| d070 | 1 | 1 | 1 of 23 |
+| d071 | 1 | 1 | 1 of 23 |
+| d076 | 1 | 1 | 2 of 23 |
+| d078 | 1 | 1 | 3 of 23 |
+| d079 | 1 | 1 | 3 of 23 |
+| d085 | 1 | 1 | 2 of 23 |
+| d090 | 1 | 1 | 1 of 23 |
+| d091 | 1 | 1 | 2 of 23 |
+| d093 | 1 | 1 | 2 of 23 |
+| d097 | 1 | 1 | 2 of 23 |
+| d110 | 1 | 1 | 1 of 23 |
+| d113 | 1 | 1 | 2 of 23 |
+| d119 | 1 | 1 | 2 of 23 |
+| d122 | 1 | 1 | 2 of 23 |
+| d123 | 1 | 1 | 2 of 23 |
+| d126 | 1 | 1 | 2 of 23 |
+| d133 | 1 | 1 | 2 of 23 |
+| d134 | 1 | 1 | 5 of 23 |
+| d137 | 1 | 1 | 2 of 23 |
+| d138 | 1 | 1 | 2 of 23 |
+| d139 | 1 | 1 | 2 of 23 |
+| d140 | 1 | 1 | 1 of 23 |
+| d141 | 1 | 1 | 1 of 23 |
+| d149 | 1 | 1 | 2 of 23 |
+| d153 | 1 | 1 | 2 of 23 |
+| d155 | 1 | 1 | 10 of 23 |
+| d156 | 1 | 1 | 3 of 23 |
+| d159 | 1 | 1 | 2 of 23 |
+| d162 | 1 | 1 | 1 of 23 |
+| d163 | 1 | 1 | 1 of 23 |
+| d165 | 1 | 1 | 2 of 23 |
+| d166 | 1 | 1 | 1 of 23 |
+| d167 | 1 | 1 | 2 of 23 |
+| d168 | 1 | 1 | 2 of 23 |
+| d179 | 1 | 1 | 10 of 23 |
+| d186 | 1 | 1 | 1 of 23 |
+| d189 | 1 | 1 | 1 of 23 |
+| d192 | 1 | 1 | 2 of 23 |
+| d193 | 1 | 1 | 10 of 23 |
+| d197 | 1 | 1 | 1 of 23 |
+| d201 | 2 | 1 | 1 of 23 |
+| d207 | 1 | 1 | 3 of 23 |
+| d208 | 1 | 1 | 2 of 23 |
+| d210 | 1 | 1 | 1 of 23 |
+| d211 | 1 | 1 | 1 of 23 |
+| d213 | 1 | 1 | 1 of 23 |
+| d214 | 1 | 1 | 3 of 23 |
+| d215 | 1 | 1 | 1 of 23 |
+| d216 | 1 | 1 | 1 of 23 |
+| d217 | 1 | 1 | 1 of 23 |
+| d219 | 1 | 1 | 1 of 23 |
+| d223 | 1 | 1 | 2 of 23 |
+| d225 | 1 | 1 | 1 of 23 |
+| d226 | 1 | 1 | 1 of 23 |
+| d228 | 1 | 1 | 3 of 23 |
+| d229 | 1 | 1 | 1 of 23 |
+| d233 | 1 | 1 | 3 of 23 |
+| d234 | 1 | 1 | 1 of 23 |
+| d239 | 1 | 1 | 1 of 23 |
+| d241 | 1 | 1 | 1 of 23 |
+| d242 | 1 | 1 | 1 of 23 |
+| d252 | 1 | 1 | 5 of 23 |
+| d256 | 1 | 1 | 1 of 23 |
+| d263 | 1 | 1 | 10 of 23 |
+| d264 | 1 | 1 | 10 of 23 |
+| d265 | 1 | 1 | 2 of 23 |
+| d268 | 1 | 1 | 11 of 23 |
 
 ## C4. Which fonts should I combine to cover all of my text?
 

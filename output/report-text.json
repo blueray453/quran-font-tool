@@ -143,28 +143,33 @@
           [
             "Line type",
             "Lines",
-            "Line IDs"
+            "Line IDs",
+            "First example (Uthmani signs violet, IndoPak signs magenta)"
           ],
           [
             [
               "Imlaei-like (standard Arabic with diacritics)",
               "290",
-              "(the majority)"
+              "(the majority)",
+              "d001:1: الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ"
             ],
             [
               "Uthmani-sign",
               "10",
-              "d001:2, d004:1, d010:1, d011:1, d011:2, d030:1, d031:1, d045:1, d203:2, d240:1"
+              "d001:2, d004:1, d010:1, d011:1, d011:2, d030:1, d031:1, d045:1, d203:2, d240:1",
+              "d001:2: الرَّحْمَـٰنِ الرَّحِيمِ"
             ],
             [
               "IndoPak-style",
               "1",
-              "d134:1"
+              "d134:1",
+              "d134:1:  حَقًّا وَّ ارْزُقْنَا اتِّبَاعَهٗ وَ اَرِنَا الْبَاطِلَ بَاطِلًا وَّ"
             ],
             [
               "mixed Uthmani/IndoPak signs",
               "1",
-              "d252:1"
+              "d252:1",
+              "d252:1: لِوَجۡهِ ٱللَّهِ"
             ]
           ]
         ],

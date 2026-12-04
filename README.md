@@ -39,6 +39,10 @@ IDs matter: every issue, failing character and failing line in the report is tra
 * **Text → T1**: everything wrong with the text, with severity and line IDs (Latin letters, ASCII punctuation, foreign symbols, orphan marks, mixed digits, non-canonical mark order, repeated lines …). Checks that found nothing are listed too.
 * **Fonts → F1**: file name vs internal name, name-table fields, table sizes, glyph count, checksum, and which files are the same font.
 
+## Colour key
+
+Red = not rendered / problem, yellow = warning or fallback, blue = note, green = fine, violet / magenta = Uthmani / IndoPak signs. The same colours are used on characters inside your text, in grids and in badges, so a red character in any tab is a character some font cannot draw.
+
 ## The score (C1)
 
 Nothing is dropped before scoring. Arabic letters, Arabic marks & signs and non-Arabic characters (Latin, digits, punctuation, symbols) each get their own coverage sub-score, weighted by how often your text uses them.

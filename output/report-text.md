@@ -19,6 +19,8 @@ About your text only. No fonts needed.
 | Tatweel U+0640 (stretching character) | note | 11 | 10 | d001:2, d004:1, d010:1, d011:1, d011:2, d030:1, d031:1, d045:1, d203:2, d240:1 | Common in Uthmani text; fonts treat it differently. |
 | Repeated lines: d093:1 = d138:1; d115:1 = d172:2; d205:1 = d206:1 | note | – | 6 | d093:1, d138:1, d115:1, d172:2, d205:1, d206:1 | The same text appears under different IDs. |
 
+Highlighted examples of each issue are in report.html.
+
 Checked and found nothing: Private-use characters, Arabic presentation forms (pre-joined letters), Persian/Urdu letters, Zero-width / bidi characters kept in the text, Lines with no diacritics while most lines have them, Double spaces, Direction marks / BOM removed before analysis, Leading or trailing spaces trimmed before analysis, Empty lines skipped.
 
 This report only lists problems. Your text is never changed.
@@ -27,12 +29,12 @@ This report only lists problems. Your text is never changed.
 
 **Answer:** Imlaei-style / standard Arabic (strong). Lines that differ from the rest: Uthmani-sign (10), IndoPak-style (1), mixed Uthmani/IndoPak signs (1); check them in C1.
 
-| Line type | Lines | Line IDs |
-|---|---|---|
-| Imlaei-like (standard Arabic with diacritics) | 290 | (the majority) |
-| Uthmani-sign | 10 | d001:2, d004:1, d010:1, d011:1, d011:2, d030:1, d031:1, d045:1, d203:2, d240:1 |
-| IndoPak-style | 1 | d134:1 |
-| mixed Uthmani/IndoPak signs | 1 | d252:1 |
+| Line type | Lines | Line IDs | First example (Uthmani signs violet, IndoPak signs magenta) |
+|---|---|---|---|
+| Imlaei-like (standard Arabic with diacritics) | 290 | (the majority) | d001:1: الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ |
+| Uthmani-sign | 10 | d001:2, d004:1, d010:1, d011:1, d011:2, d030:1, d031:1, d045:1, d203:2, d240:1 | d001:2: الرَّحْمَـٰنِ الرَّحِيمِ |
+| IndoPak-style | 1 | d134:1 | d134:1:  حَقًّا وَّ ارْزُقْنَا اتِّبَاعَهٗ وَ اَرِنَا الْبَاطِلَ بَاطِلًا وَّ |
+| mixed Uthmani/IndoPak signs | 1 | d252:1 | d252:1: لِوَجۡهِ ٱللَّهِ |
 
 | Signature character | Script it points to | Uses | Line IDs |
 |---|---|---|---|
