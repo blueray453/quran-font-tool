@@ -1,6 +1,6 @@
 # Fonts in this package
 
-Generated from the font files themselves with `python qtool.py list` / the `ship` questions. **No licence files came with these fonts**, so this table only shows what the fonts declare about themselves. Read each font's real licence before you redistribute this package, embed a font on a website, or publish a subset. Fonts marked *restricted*, *preview & print* or *editable* carry an embedding flag.
+Generated from the font files themselves with `python qtool.py list` / the Fonts tab (F1, F2). **No licence files came with these fonts**, so this table only shows what the fonts declare about themselves. Read each font's real licence before you redistribute this package, embed a font on a website, or publish a subset. Fonts marked *restricted*, *preview & print* or *editable* carry an embedding flag.
 
 23 fonts with Arabic letters, 1 skipped:
 - skipped: fontawesome-webfont.woff2 (no Arabic letters)
