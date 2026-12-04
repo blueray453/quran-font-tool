@@ -1,6 +1,6 @@
 {
   "meta": {
-    "summary": "302 text line(s) from input/arabic-lines.json (302 entries, group key 'dua'); 23 Arabic font(s) from fonts/. Skipped: fontawesome-webfont.woff2 (no Arabic letters).",
+    "summary": "302 text line(s) from input/arabic-lines.json (302 entries, group key 'dua'); 23 Arabic font(s) from fonts/. Skipped: fontawesome-webfont.woff2 (no Arabic letters). Reference Qur'an texts: imlaei-script-ayah-by-ayah (Imlaei) (6,236 verses).",
     "fonts": [
       "_PDMS_Saleem_QuranFont Regular.ttf",
       "Al Qalam Quran Majeed Web Regular.ttf",
@@ -26,7 +26,7 @@
       "UthmanicHafs_V22.ttf",
       "UthmanTN1.otf"
     ],
-    "version": "2.0.0",
+    "version": "2.1.0",
     "weights": {
       "letters": 30,
       "marks": 22,
@@ -42,7 +42,15 @@
       ],
       "used_package_default": true,
       "lines": 302,
-      "group_key": "dua"
+      "group_key": "dua",
+      "references": [
+        {
+          "label": "imlaei-script-ayah-by-ayah (Imlaei)",
+          "script": "imlaei",
+          "file": "/home/claude/qft/references/imlaei-script-ayah-by-ayah.json",
+          "verses": 6236
+        }
+      ]
     }
   },
   "section": "Fonts",
@@ -399,155 +407,251 @@
     {
       "id": "F2",
       "question": "Who made each font, and what do its licence and embedding flags allow?",
-      "answer": "7 of 23 fonts carry an embedding restriction flag; read each licence before shipping.",
+      "answer": "5 font(s) carry a licence that restricts modification (so no subsetting or editing), 7 carry an embedding restriction flag, and 2 have no licence text; read each licence before shipping.",
       "status": "attention",
       "details": [
         [
           "table",
           [
             "Font",
+            "Designer",
+            "Manufacturer / vendor",
+            "Created · modified · revision",
             "Embedding flags (OS/2 fsType)",
+            "Licence signal",
             "Licence / copyright text stored in the font",
-            "Licence URL"
+            "Licence / vendor URL"
           ],
           [
             [
               "_PDMS_Saleem_QuranFont Regular.ttf",
+              "Pakistan Data Management Services",
+              "Pakistan Data Management Services",
+              "2001-10-17 · 2007-11-03 · rev 2.0",
               "preview & print",
-              "PAKISTAN DATA MANAGEMENT SERVICES\r\n\r\nELECTRONIC END USER LICENSE AGREEMENT FOR PDMS Saleem Quran Font\r\n\r\nNOTICE TO USER:",
+              "read the licence",
+              "PAKISTAN DATA MANAGEMENT SERVICES\r\n\r\nELECTRONIC END USER LICENSE AGREEMENT FOR PDMS Saleem Quran Font\r\n\r\nNOTIC",
               "http://www.pakdata.com"
             ],
             [
               "Al Qalam Quran Majeed Web Regular.ttf",
+              "Abdul Majeed Khan",
+              "Gandhara Services",
+              "2001-10-17 · 2010-05-24 · rev 2.0",
               "preview & print",
+              "read the licence",
               "© Ghandhara © Credits: Abdul Majeed Khan, Arif Karim, Shakir-ul-Qadree, Jawad",
               "http://www.alqlm.org/fonts"
             ],
             [
               "AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf",
+              "—",
+              "QWBW",
+              "2001-10-17 · 2022-11-26 · rev 2.1",
               "installable (no restriction flag)",
-              "This font AlQuran-IndoPak-by-QuranWBW is made by Ayman Siddiqui and is based on Al Qalam Quran Majeed and Al Qalam Quran",
+              "read the licence",
+              "This font AlQuran-IndoPak-by-QuranWBW is made by Ayman Siddiqui and is based on Al Qalam Quran Majeed and Al Q",
               "quranwbw.com E-mail: quranwbw[at]gmail.com"
             ],
             [
               "Amiri-Regular.ttf",
+              "Khaled Hosny",
+              "Alif Type",
+              "2010-05-07 · rev 1.0",
               "installable (no restriction flag)",
-              "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: ht",
+              "open licence (SIL OFL)",
+              "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a ",
               "https://scripts.sil.org/OFL"
             ],
             [
               "AmiriQuran.ttf",
+              "Khaled Hosny",
+              "Alif Type",
+              "2010-05-07 · rev 1.0",
               "installable (no restriction flag)",
-              "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: ht",
+              "open licence (SIL OFL)",
+              "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a ",
               "https://scripts.sil.org/OFL"
             ],
             [
               "AmiriQuranColored.ttf",
+              "Khaled Hosny",
+              "Alif Type",
+              "2010-05-07 · rev 1.0",
               "installable (no restriction flag)",
-              "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: ht",
+              "open licence (SIL OFL)",
+              "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a ",
               "https://scripts.sil.org/OFL"
             ],
             [
               "DigitalKhattIndoPak.otf",
+              "—",
+              "DigitalKhatt",
+              "2025-12-03 · 2025-12-03 · rev 0.0",
               "editable",
-              "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: ht",
+              "open licence (SIL OFL)",
+              "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a ",
               "http://scripts.sil.org/OFL"
             ],
             [
               "DigitalKhattV2.otf",
+              "—",
+              "DigitalKhatt",
+              "2025-12-03 · 2025-12-03 · rev 0.0",
               "editable",
-              "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: ht",
+              "open licence (SIL OFL)",
+              "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a ",
               "http://scripts.sil.org/OFL"
             ],
             [
               "font-arabic2.woff2",
+              "Tim Holloway (Arabic) and Robert Slimbach (Latin)",
+              "Tiro Typeworks for Adobe Systems Incorporated.",
+              "2011-08-23 · 2012-02-11 · rev 2.006",
               "editable",
+              "read the licence",
               "Copyright 2000, 2002, 2004, 2011 Adobe Systems Incorporated. All Rights Reserved.",
               "http://www.adobe.com/type/legal.html"
             ],
             [
               "font.ttf",
+              "—",
+              "QWBW",
+              "2001-10-17 · 2022-11-26 · rev 2.1",
               "installable (no restriction flag)",
-              "This font AlQuran-IndoPak-by-QuranWBW is made by Ayman Siddiqui and is based on Al Qalam Quran Majeed and Al Qalam Quran",
+              "read the licence",
+              "This font AlQuran-IndoPak-by-QuranWBW is made by Ayman Siddiqui and is based on Al Qalam Quran Majeed and Al Q",
               "quranwbw.com E-mail: quranwbw[at]gmail.com"
             ],
             [
               "Indopak Nastaleeq.ttf",
+              "—",
+              "QWBW",
+              "2001-10-17 · 2022-11-26 · rev 2.1",
               "installable (no restriction flag)",
-              "This font AlQuran-IndoPak-by-QuranWBW is made by Ayman Siddiqui and is based on Al Qalam Quran Majeed and Al Qalam Quran",
+              "read the licence",
+              "This font AlQuran-IndoPak-by-QuranWBW is made by Ayman Siddiqui and is based on Al Qalam Quran Majeed and Al Q",
               "quranwbw.com E-mail: quranwbw[at]gmail.com"
             ],
             [
               "KacstBook.ttf",
+              "—",
+              "KACST",
+              "2009-08-30 · 2009-08-30 · rev 2.01",
               "installable (no restriction flag)",
+              "read the licence",
               "GPL",
               "http://www.gnu.org/copyleft/gpl.html"
             ],
             [
               "Katibeh-Regular.ttf",
+              "Arabic design by Kourosh Beigpour, Latin design by Eduardo Tunni, engineering by Lasse Fister",
+              "GRCR",
+              "2016-02-25 · 2016-02-26 · rev 1.0",
               "installable (no restriction flag)",
-              "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also a",
+              "open licence (SIL OFL)",
+              "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and",
               "http://scripts.sil.org/OFL"
             ],
             [
               "KFGQPC Uthman Taha Naskh Regular.ttf",
+              "Ashfaq Ahmad Niazi",
+              "IT Department",
+              "2012-04-18 · 2012-04-18 · rev 0.0",
               "installable (no restriction flag)",
-              "ELECTRONIC END-USER LICENSE AGREEMENT\r\n\r\nBy installing this Font You accept all the terms and conditions of this Agreeme",
-              "—"
+              "restricts modification",
+              "ELECTRONIC END-USER LICENSE AGREEMENT\r\n\r\nBy installing this Font You accept all the terms and conditions of th",
+              "http://fonts.qurancomplex.gov.sa"
             ],
             [
               "KFGQPC Uthmanic Script HAFS Regular.otf",
+              "Ashfaq Ahmad Niazi",
+              "IT Department",
+              "2011-06-04 · 2011-06-04 · rev 1.0",
               "installable (no restriction flag)",
-              "ELECTRONIC END-USER LICENSE AGREEMENT\r\n\r\nBy installing this Font You accept all the terms and conditions of this Agreeme",
-              "—"
+              "restricts modification",
+              "ELECTRONIC END-USER LICENSE AGREEMENT\r\n\r\nBy installing this Font You accept all the terms and conditions of th",
+              "http://fonts.qurancomplex.gov.sa"
             ],
             [
               "KFGQPCNastaleeq-Regular.ttf",
+              "Alif Lam Mim Tech. (Ashfaq A. Niazi)",
+              "King Fahd Glorious Quran Printing Complex",
+              "2018-03-14 · 2018-03-14 · rev 1.0",
               "installable (no restriction flag)",
-              "ELECTRONIC END-USER LICENSE AGREEMENT\r\n\r\nBy installing this Font You accept all the terms and conditions of this Agreeme",
-              "—"
+              "restricts modification",
+              "ELECTRONIC END-USER LICENSE AGREEMENT\r\n\r\nBy installing this Font You accept all the terms and conditions of th",
+              "http://fonts.qurancomplex.gov.sa/"
             ],
             [
               "me_quran_volt_newmet.ttf",
+              "—",
+              "PfEd",
+              "2005-03-23 · 2007-05-08 · rev 1.003",
               "preview & print",
+              "no licence text in the font",
               "Typeface and data © 2005, Meor Ridzuan. Free for non commercial use. Other use, contact meory@yahoo.com",
               "—"
             ],
             [
               "MUHAMMADI QURANIC FONT.ttf",
+              "—",
+              "MSFT",
+              "2001-03-21 · 2007-02-25 · rev 0.0",
               "restricted, preview & print",
+              "no licence text in the font",
               "Arabic glyphs © 1999-2000 Paul C. Nelson. Latin glyphs © 2000-2001 John Hudson.",
               "—"
             ],
             [
               "NotoNaskhArabic-Regular.ttf",
+              "Monotype Design Team, David Williams, Mohamad Dakak",
+              "Monotype Imaging Inc.",
+              "2020-12-16 · 2020-12-25 · rev 2.004",
               "installable (no restriction flag)",
-              "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: ht",
+              "open licence (SIL OFL)",
+              "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a ",
               "http://scripts.sil.org/OFL"
             ],
             [
               "Scheherazade-Bold.ttf",
+              "SIL International",
+              "SIL International",
+              "2015-08-20 · 2015-08-20 · rev 2.1",
               "installable (no restriction flag)",
-              "Copyright (c) 1994-2015, SIL International (http://www.sil.org/).\r\n\r\nThis Font Software is licensed under the SIL Open F",
+              "open licence (SIL OFL)",
+              "Copyright (c) 1994-2015, SIL International (http://www.sil.org/).\r\n\r\nThis Font Software is licensed under the ",
               "http://scripts.sil.org/OFL"
             ],
             [
               "Scheherazade-Regular.ttf",
+              "SIL International",
+              "SIL International",
+              "2015-08-20 · 2015-08-20 · rev 2.1",
               "installable (no restriction flag)",
-              "Copyright (c) 1994-2015, SIL International (http://www.sil.org/).\r\n\r\nThis Font Software is licensed under the SIL Open F",
+              "open licence (SIL OFL)",
+              "Copyright (c) 1994-2015, SIL International (http://www.sil.org/).\r\n\r\nThis Font Software is licensed under the ",
               "http://scripts.sil.org/OFL"
             ],
             [
               "UthmanicHafs_V22.ttf",
+              "King Fahd Glorious Quran Printing Complex",
+              "King Fahd Glorious Quran Printing Complex",
+              "2024-01-16 · 2024-01-16 · rev 2.0",
               "installable (no restriction flag)",
-              "ELECTRONIC END-USER LICENSE AGREEMENT\r\n\r\nBy installing this Font You accept all the terms and conditions of this Agreeme",
-              "—"
+              "restricts modification",
+              "ELECTRONIC END-USER LICENSE AGREEMENT\r\n\r\nBy installing this Font You accept all the terms and conditions of th",
+              "http://fonts.qurancomplex.gov.sa/"
             ],
             [
               "UthmanTN1.otf",
+              "Ashfaq Ahmad Niazi",
+              "IT Department",
+              "2012-04-18 · 2012-04-18 · rev 0.0",
               "installable (no restriction flag)",
-              "ELECTRONIC END-USER LICENSE AGREEMENT\r\n\r\nBy installing this Font You accept all the terms and conditions of this Agreeme",
-              "—"
+              "restricts modification",
+              "ELECTRONIC END-USER LICENSE AGREEMENT\r\n\r\nBy installing this Font You accept all the terms and conditions of th",
+              "http://fonts.qurancomplex.gov.sa"
             ]
           ]
         ]
@@ -555,8 +659,8 @@
     },
     {
       "id": "F3",
-      "question": "Which Quranic scripts is each font compatible with (Uthmani, Imlaei, IndoPak)?",
-      "answer": "Fully compatible fonts per script: Uthmani → 16 of 23 (most complete: Amiri-Regular.ttf); Imlaei → 19 of 23 (most complete: Amiri-Regular.ttf); IndoPak → 13 of 23 (most complete: Amiri-Regular.ttf).",
+      "question": "Which Quranic scripts is each font compatible with, and what kind of text does it expect?",
+      "answer": "Fully compatible fonts per script: Uthmani → 16 of 23 (most complete: Amiri-Regular.ttf); Imlaei → 19 of 23 (most complete: Amiri-Regular.ttf); IndoPak → 13 of 23 (most complete: Amiri-Regular.ttf). No page-glyph (QCF-style) font among them.",
       "status": "info",
       "details": [
         [
@@ -567,7 +671,8 @@
             "Imlaei",
             "IndoPak",
             "Signature characters the font lacks (hex code points)",
-            "Private-use glyphs"
+            "Encoding model",
+            "Name hints (style · product · riwayah)"
           ],
           [
             [
@@ -576,7 +681,8 @@
               "100% — compatible",
               "100% — compatible",
               "Uthmani: none; Imlaei: none; IndoPak: none",
-              "52"
+              "Unicode text",
+              "Nastaleeq · Naskh"
             ],
             [
               "Al Qalam Quran Majeed Web Regular.ttf",
@@ -584,7 +690,8 @@
               "100% — compatible",
               "100% — compatible",
               "Uthmani: 06E5; Imlaei: none; IndoPak: none",
-              "52"
+              "Unicode text",
+              "—"
             ],
             [
               "AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf",
@@ -592,7 +699,8 @@
               "100% — compatible",
               "100% — compatible",
               "Uthmani: none; Imlaei: none; IndoPak: none",
-              "435"
+              "Unicode text + 435 private-use glyphs",
+              "IndoPak"
             ],
             [
               "Amiri-Regular.ttf",
@@ -600,7 +708,8 @@
               "100% — compatible",
               "100% — compatible",
               "Uthmani: none; Imlaei: none; IndoPak: none",
-              "0"
+              "Unicode text",
+              "Naskh · Amiri"
             ],
             [
               "AmiriQuran.ttf",
@@ -608,7 +717,8 @@
               "100% — compatible",
               "75% — partial",
               "Uthmani: none; Imlaei: none; IndoPak: 0674 06A9 06C1 06BE 06D2",
-              "0"
+              "Unicode text",
+              "Naskh · Amiri"
             ],
             [
               "AmiriQuranColored.ttf",
@@ -616,7 +726,8 @@
               "100% — compatible",
               "75% — partial",
               "Uthmani: none; Imlaei: none; IndoPak: 0674 06A9 06C1 06BE 06D2",
-              "0"
+              "Unicode text; glyphs built by shaping",
+              "Naskh · Amiri"
             ],
             [
               "DigitalKhattIndoPak.otf",
@@ -624,7 +735,8 @@
               "96% — compatible",
               "55% — partial",
               "Uthmani: 06E5 06D7; Imlaei: 06D7; IndoPak: 06E1 06E4 0674 06A9 06CC 06C1 06BE 06D2 06D7",
-              "0"
+              "Unicode text; glyphs built by shaping",
+              "DigitalKhatt · IndoPak"
             ],
             [
               "DigitalKhattV2.otf",
@@ -632,7 +744,8 @@
               "100% — compatible",
               "50% — partial",
               "Uthmani: none; Imlaei: none; IndoPak: 0615 0656 0657 06E4 0674 06A9 06CC 06C1 06BE 06D2",
-              "0"
+              "Unicode text; glyphs built by shaping",
+              "DigitalKhatt"
             ],
             [
               "font-arabic2.woff2",
@@ -640,7 +753,8 @@
               "73% — partial",
               "55% — partial",
               "Uthmani: 06E5 06E6 06DF 06E2 06ED 06DE 06E9 06D6 06D7 06D8 06D9 06DA 06DB 06DC; Imlaei: 06D6 06D7 06D8 06D9 06DA 06DB 06DC; IndoPak: 06E1 06E4 06D6 06D7 06D8 06D9 06DA 06DB 06DC",
-              "0"
+              "Unicode text",
+              "Adobe"
             ],
             [
               "font.ttf",
@@ -648,7 +762,8 @@
               "100% — compatible",
               "100% — compatible",
               "Uthmani: none; Imlaei: none; IndoPak: none",
-              "435"
+              "Unicode text + 435 private-use glyphs",
+              "IndoPak"
             ],
             [
               "Indopak Nastaleeq.ttf",
@@ -656,7 +771,8 @@
               "100% — compatible",
               "100% — compatible",
               "Uthmani: none; Imlaei: none; IndoPak: none",
-              "435"
+              "Unicode text + 435 private-use glyphs",
+              "Nastaleeq · IndoPak"
             ],
             [
               "KacstBook.ttf",
@@ -664,7 +780,8 @@
               "69% — partial",
               "5% — not compatible",
               "Uthmani: 0671 0670 06E5 06E6 06DF 0653 06E2 06ED 06DE 06E9 06D6 06D7 06D8 06D9 06DA 06DB 06DC; Imlaei: 0670 06D6 06D7 06D8 06D9 06DA 06DB 06DC; IndoPak: 06E1 0615 0656 0657 06E4 0674 06A9 06CC 06C1 06BE 06D2 0670 06D6 06D7 06D8 06D9 06DA 06DB 06DC",
-              "0"
+              "Unicode text",
+              "—"
             ],
             [
               "Katibeh-Regular.ttf",
@@ -672,7 +789,8 @@
               "100% — compatible",
               "90% — mostly",
               "Uthmani: 06E5; Imlaei: none; IndoPak: 0657 0674",
-              "1"
+              "Unicode text",
+              "—"
             ],
             [
               "KFGQPC Uthman Taha Naskh Regular.ttf",
@@ -680,7 +798,8 @@
               "73% — partial",
               "35% — not compatible",
               "Uthmani: 0671 06E5 06E6 06DF 06E2 06ED 06DE 06E9 06D6 06D7 06D8 06D9 06DA 06DB 06DC; Imlaei: 06D6 06D7 06D8 06D9 06DA 06DB 06DC; IndoPak: 06E1 0615 0656 0657 06E4 0674 06D6 06D7 06D8 06D9 06DA 06DB 06DC",
-              "29"
+              "Unicode text",
+              "Naskh · KFGQPC/QPC"
             ],
             [
               "KFGQPC Uthmanic Script HAFS Regular.otf",
@@ -688,7 +807,8 @@
               "100% — compatible",
               "100% — compatible",
               "Uthmani: none; Imlaei: none; IndoPak: none",
-              "0"
+              "Unicode text",
+              "KFGQPC/QPC · Hafs"
             ],
             [
               "KFGQPCNastaleeq-Regular.ttf",
@@ -696,7 +816,8 @@
               "100% — compatible",
               "100% — compatible",
               "Uthmani: none; Imlaei: none; IndoPak: none",
-              "0"
+              "Unicode text",
+              "Nastaleeq · KFGQPC/QPC"
             ],
             [
               "me_quran_volt_newmet.ttf",
@@ -704,7 +825,8 @@
               "100% — compatible",
               "65% — partial",
               "Uthmani: none; Imlaei: none; IndoPak: 0615 0674 06A9 06CC 06C1 06BE 06D2",
-              "0"
+              "Unicode text",
+              "—"
             ],
             [
               "MUHAMMADI QURANIC FONT.ttf",
@@ -712,7 +834,8 @@
               "100% — compatible",
               "95% — compatible",
               "Uthmani: none; Imlaei: none; IndoPak: 0615",
-              "0"
+              "Unicode text",
+              "—"
             ],
             [
               "NotoNaskhArabic-Regular.ttf",
@@ -720,7 +843,8 @@
               "100% — compatible",
               "100% — compatible",
               "Uthmani: none; Imlaei: none; IndoPak: none",
-              "0"
+              "Unicode text",
+              "Naskh · Noto"
             ],
             [
               "Scheherazade-Bold.ttf",
@@ -728,7 +852,8 @@
               "100% — compatible",
               "100% — compatible",
               "Uthmani: none; Imlaei: none; IndoPak: none",
-              "2"
+              "Unicode text",
+              "Naskh · Scheherazade"
             ],
             [
               "Scheherazade-Regular.ttf",
@@ -736,7 +861,8 @@
               "100% — compatible",
               "100% — compatible",
               "Uthmani: none; Imlaei: none; IndoPak: none",
-              "2"
+              "Unicode text",
+              "Naskh · Scheherazade"
             ],
             [
               "UthmanicHafs_V22.ttf",
@@ -744,7 +870,8 @@
               "96% — compatible",
               "100% — compatible",
               "Uthmani: none; Imlaei: 0622; IndoPak: none",
-              "0"
+              "Unicode text",
+              "KFGQPC/QPC · Hafs"
             ],
             [
               "UthmanTN1.otf",
@@ -752,7 +879,8 @@
               "73% — partial",
               "35% — not compatible",
               "Uthmani: 0671 06E5 06E6 06DF 06E2 06ED 06DE 06E9 06D6 06D7 06D8 06D9 06DA 06DB 06DC; Imlaei: 06D6 06D7 06D8 06D9 06DA 06DB 06DC; IndoPak: 06E1 0615 0656 0657 06E4 0674 06D6 06D7 06D8 06D9 06DA 06DB 06DC",
-              "29"
+              "Unicode text",
+              "Naskh · KFGQPC/QPC"
             ]
           ]
         ]
@@ -761,7 +889,7 @@
     {
       "id": "F4",
       "question": "Does each font have the Qur'anic marks (waqf signs, saktah, ﷺ, ۞, ۩ …)?",
-      "answer": "6 font(s) have all 29 checklist marks. Red cells show the missing ones.",
+      "answer": "0 font(s) have all 65 checklist marks. Red cells show the missing ones.",
       "status": "info",
       "details": [
         [
@@ -773,74 +901,74 @@
           ],
           [
             [
+              "U+0615",
+              "small high tah",
+              "6 of 23"
+            ],
+            [
+              "U+0617",
+              "small high zain",
+              "9 of 23"
+            ],
+            [
+              "U+0618",
+              "small fatha",
+              "14 of 23"
+            ],
+            [
+              "U+0619",
+              "small damma",
+              "14 of 23"
+            ],
+            [
+              "U+061A",
+              "small kasra",
+              "14 of 23"
+            ],
+            [
               "U+06D6",
-              "waqf: continuation preferred ۖ",
+              "Madinah pause: continuation preferred",
               "4 of 23"
             ],
             [
               "U+06D7",
-              "waqf: stop preferred ۗ",
+              "Madinah pause: pause preferred",
               "5 of 23"
             ],
             [
               "U+06D8",
-              "waqf: compulsory stop ۘ",
+              "Madinah pause: compulsory",
               "4 of 23"
             ],
             [
               "U+06D9",
-              "waqf: no stop ۙ",
+              "Madinah pause: pause forbidden",
               "4 of 23"
             ],
             [
               "U+06DA",
-              "waqf: permissible stop ۚ",
+              "Madinah pause: permissible",
               "4 of 23"
             ],
             [
               "U+06DB",
-              "waqf: either stop ۛ",
+              "Madinah pause: either place",
               "4 of 23"
             ],
             [
               "U+06DC",
-              "saktah ۜ",
+              "saktah",
+              "4 of 23"
+            ],
+            [
+              "U+06DD",
+              "end of ayah",
               "4 of 23"
             ],
             [
               "U+06DE",
-              "rub el hizb ۞",
+              "rub el hizb",
               "4 of 23"
-            ],
-            [
-              "U+06E9",
-              "sajdah ۩",
-              "4 of 23"
-            ],
-            [
-              "U+FDFA",
-              "ﷺ",
-              "11 of 23"
-            ],
-            [
-              "U+FDFD",
-              "﷽",
-              "14 of 23"
-            ],
-            [
-              "U+0670",
-              "superscript alef",
-              "1 of 23"
-            ],
-            [
-              "U+0671",
-              "alef wasla ٱ",
-              "3 of 23"
-            ],
-            [
-              "U+0640",
-              "tatweel",
-              "0 of 23"
             ],
             [
               "U+06DF",
@@ -849,28 +977,28 @@
             ],
             [
               "U+06E0",
-              "small high upright zero",
+              "small high upright rectangular zero",
               "5 of 23"
             ],
             [
               "U+06E1",
-              "IndoPak sukun",
+              "small high dotless head of khah",
               "5 of 23"
             ],
             [
-              "U+0652",
-              "standard sukun",
-              "0 of 23"
-            ],
-            [
               "U+06E2",
-              "small high meem",
+              "small high meem isolated form",
               "4 of 23"
             ],
             [
-              "U+06ED",
-              "small low meem",
-              "4 of 23"
+              "U+06E3",
+              "small low seen",
+              "5 of 23"
+            ],
+            [
+              "U+06E4",
+              "small high madda",
+              "6 of 23"
             ],
             [
               "U+06E5",
@@ -883,9 +1011,184 @@
               "4 of 23"
             ],
             [
-              "U+06E4",
-              "small high madda",
+              "U+06E7",
+              "small high yeh",
+              "5 of 23"
+            ],
+            [
+              "U+06E8",
+              "small high noon",
+              "4 of 23"
+            ],
+            [
+              "U+06E9",
+              "sajdah",
+              "4 of 23"
+            ],
+            [
+              "U+06EA",
+              "empty centre low stop",
               "6 of 23"
+            ],
+            [
+              "U+06EB",
+              "empty centre high stop",
+              "6 of 23"
+            ],
+            [
+              "U+06EC",
+              "rounded high stop with filled centre",
+              "5 of 23"
+            ],
+            [
+              "U+06ED",
+              "small low meem",
+              "4 of 23"
+            ],
+            [
+              "U+08CC",
+              "small high word sah",
+              "23 of 23"
+            ],
+            [
+              "U+08CD",
+              "small high zah",
+              "23 of 23"
+            ],
+            [
+              "U+08CE",
+              "large round dot above",
+              "23 of 23"
+            ],
+            [
+              "U+08CF",
+              "large round dot below",
+              "23 of 23"
+            ],
+            [
+              "U+08D0",
+              "sukun below",
+              "23 of 23"
+            ],
+            [
+              "U+08D3",
+              "small low waw",
+              "23 of 23"
+            ],
+            [
+              "U+08D4",
+              "small high word ar-rub",
+              "23 of 23"
+            ],
+            [
+              "U+08D5",
+              "small high sad",
+              "22 of 23"
+            ],
+            [
+              "U+08D6",
+              "small high ain",
+              "22 of 23"
+            ],
+            [
+              "U+08D7",
+              "small high qaf",
+              "22 of 23"
+            ],
+            [
+              "U+08D8",
+              "small high noon with kasra",
+              "23 of 23"
+            ],
+            [
+              "U+08D9",
+              "small low noon with kasra",
+              "22 of 23"
+            ],
+            [
+              "U+08DA",
+              "small high word ath-thalatha",
+              "23 of 23"
+            ],
+            [
+              "U+08DB",
+              "small high word as-sajda",
+              "22 of 23"
+            ],
+            [
+              "U+08DC",
+              "small high word an-nisf",
+              "23 of 23"
+            ],
+            [
+              "U+08DD",
+              "small high word sakta",
+              "22 of 23"
+            ],
+            [
+              "U+08DE",
+              "small high word qif",
+              "22 of 23"
+            ],
+            [
+              "U+08DF",
+              "small high word waqfa",
+              "22 of 23"
+            ],
+            [
+              "U+08E0",
+              "small high footnote marker",
+              "23 of 23"
+            ],
+            [
+              "U+08E1",
+              "small high sign safha",
+              "23 of 23"
+            ],
+            [
+              "U+08E2",
+              "disputed end of ayah",
+              "22 of 23"
+            ],
+            [
+              "U+08F0",
+              "open fathatan",
+              "14 of 23"
+            ],
+            [
+              "U+08F1",
+              "open dammatan",
+              "14 of 23"
+            ],
+            [
+              "U+08F2",
+              "open kasratan",
+              "14 of 23"
+            ],
+            [
+              "U+08F3",
+              "small high waw",
+              "15 of 23"
+            ],
+            [
+              "U+0670",
+              "superscript alef",
+              "1 of 23"
+            ],
+            [
+              "U+0671",
+              "alef wasla",
+              "3 of 23"
+            ],
+            [
+              "U+0640",
+              "tatweel",
+              "0 of 23"
+            ],
+            [
+              "U+0652",
+              "sukun",
+              "0 of 23"
             ],
             [
               "U+0653",
@@ -908,14 +1211,19 @@
               "5 of 23"
             ],
             [
-              "U+0615",
-              "small high tah",
-              "6 of 23"
-            ],
-            [
               "U+0674",
               "high hamza",
               "9 of 23"
+            ],
+            [
+              "U+FDFA",
+              "ligature sallallahou alayhe wasallam",
+              "11 of 23"
+            ],
+            [
+              "U+FDFD",
+              "ligature bismillah ar-rahman ar-raheem",
+              "14 of 23"
             ]
           ]
         ]
@@ -1193,6 +1501,331 @@
               "yes",
               "no",
               "good"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "F6",
+      "question": "How is each font built (outlines, colour, variable axes, cmap tables, shaping-only glyphs)?",
+      "answer": "1 colour font(s) (AmiriQuranColored.ttf), 0 variable font(s), 0 without a Windows Unicode cmap; 5 font(s) whose OS/2 Unicode-range bits disagree with their character map.",
+      "status": "attention",
+      "details": [
+        [
+          "table",
+          [
+            "Font",
+            "Outlines",
+            "Container",
+            "Weight / width",
+            "cmap tables (platform, encoding, format)",
+            "Windows Unicode cmap",
+            "Colour tables",
+            "Variable axes",
+            "Glyphs: total / in cmap / shaping-only",
+            "OS/2 declares Arabic",
+            "Declared ranges with no characters"
+          ],
+          [
+            [
+              "_PDMS_Saleem_QuranFont Regular.ttf",
+              "glyf",
+              "plain sfnt",
+              "Regular / Normal",
+              "(0,0,f4) (1,0,f6) (3,1,f4)",
+              "yes",
+              "none",
+              "none",
+              "737 / 594 / 19%",
+              "yes",
+              "NKo"
+            ],
+            [
+              "Al Qalam Quran Majeed Web Regular.ttf",
+              "glyf",
+              "plain sfnt",
+              "Regular / Normal",
+              "(0,0,f4) (1,0,f6) (3,1,f4)",
+              "yes",
+              "none",
+              "none",
+              "2,188 / 612 / 72%",
+              "yes",
+              "NKo"
+            ],
+            [
+              "AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf",
+              "glyf",
+              "plain sfnt",
+              "Regular / Normal",
+              "(0,3,f4) (3,1,f4)",
+              "yes",
+              "none",
+              "none",
+              "992 / 829 / 16%",
+              "yes",
+              "—"
+            ],
+            [
+              "Amiri-Regular.ttf",
+              "glyf",
+              "plain sfnt",
+              "Regular / Normal",
+              "(0,3,f4) (0,4,f12) (3,1,f4) (3,10,f12)",
+              "yes",
+              "none",
+              "none",
+              "6,710 / 1,622 / 75%",
+              "yes",
+              "Non-Plane 0 *"
+            ],
+            [
+              "AmiriQuran.ttf",
+              "glyf",
+              "plain sfnt",
+              "Regular / Normal",
+              "(0,3,f4) (3,1,f4)",
+              "yes",
+              "none",
+              "none",
+              "1,446 / 266 / 81%",
+              "yes",
+              "—"
+            ],
+            [
+              "AmiriQuranColored.ttf",
+              "glyf",
+              "plain sfnt",
+              "Regular / Normal",
+              "(0,3,f4) (3,1,f4)",
+              "yes",
+              "COLR CPAL",
+              "none",
+              "1,981 / 266 / 86%",
+              "yes",
+              "—"
+            ],
+            [
+              "DigitalKhattIndoPak.otf",
+              "CFF2",
+              "plain sfnt",
+              "Regular / Normal",
+              "(0,3,f4) (3,1,f4)",
+              "yes",
+              "none",
+              "none",
+              "1,141 / 96 / 91%",
+              "yes",
+              "—"
+            ],
+            [
+              "DigitalKhattV2.otf",
+              "CFF2",
+              "plain sfnt",
+              "Regular / Normal",
+              "(0,3,f4) (3,1,f4)",
+              "yes",
+              "none",
+              "none",
+              "1,219 / 90 / 92%",
+              "yes",
+              "—"
+            ],
+            [
+              "font-arabic2.woff2",
+              "glyf",
+              "woff2",
+              "Regular / Normal",
+              "(0,3,f4) (1,0,f6) (3,1,f4)",
+              "yes",
+              "none",
+              "none",
+              "1,510 / 802 / 46%",
+              "yes",
+              "—"
+            ],
+            [
+              "font.ttf",
+              "glyf",
+              "plain sfnt",
+              "Regular / Normal",
+              "(0,3,f4) (3,1,f4)",
+              "yes",
+              "none",
+              "none",
+              "992 / 829 / 16%",
+              "yes",
+              "—"
+            ],
+            [
+              "Indopak Nastaleeq.ttf",
+              "glyf",
+              "plain sfnt",
+              "Regular / Normal",
+              "(0,3,f4) (3,1,f4)",
+              "yes",
+              "none",
+              "none",
+              "992 / 829 / 16%",
+              "yes",
+              "—"
+            ],
+            [
+              "KacstBook.ttf",
+              "glyf",
+              "plain sfnt",
+              "Medium / Normal",
+              "(0,3,f4) (1,0,f0) (3,1,f4)",
+              "yes",
+              "none",
+              "none",
+              "206 / 203 / 1%",
+              "yes",
+              "—"
+            ],
+            [
+              "Katibeh-Regular.ttf",
+              "glyf",
+              "plain sfnt",
+              "Regular / Normal",
+              "(0,3,f4) (3,1,f4)",
+              "yes",
+              "none",
+              "none",
+              "1,188 / 982 / 17%",
+              "yes",
+              "—"
+            ],
+            [
+              "KFGQPC Uthman Taha Naskh Regular.ttf",
+              "glyf",
+              "plain sfnt",
+              "Regular / Normal",
+              "(0,3,f4) (1,0,f6) (3,1,f4)",
+              "yes",
+              "none",
+              "none",
+              "637 / 293 / 54%",
+              "yes",
+              "—"
+            ],
+            [
+              "KFGQPC Uthmanic Script HAFS Regular.otf",
+              "glyf",
+              "plain sfnt",
+              "Regular / Normal",
+              "(0,3,f4) (1,0,f6) (3,1,f4)",
+              "yes",
+              "none",
+              "none",
+              "1,071 / 271 / 74%",
+              "yes",
+              "—"
+            ],
+            [
+              "KFGQPCNastaleeq-Regular.ttf",
+              "glyf",
+              "plain sfnt",
+              "Regular / Normal",
+              "(0,3,f4) (1,0,f0) (3,1,f4)",
+              "yes",
+              "none",
+              "none",
+              "1,214 / 411 / 66%",
+              "yes",
+              "—"
+            ],
+            [
+              "me_quran_volt_newmet.ttf",
+              "glyf",
+              "plain sfnt",
+              "Regular / Normal",
+              "(0,3,f4) (3,1,f4) (3,10,f12)",
+              "yes",
+              "none",
+              "none",
+              "564 / 275 / 51%",
+              "yes",
+              "NKo"
+            ],
+            [
+              "MUHAMMADI QURANIC FONT.ttf",
+              "glyf",
+              "plain sfnt",
+              "Regular / Normal",
+              "(1,0,f0) (3,1,f4)",
+              "yes",
+              "none",
+              "none",
+              "2,030 / 999 / 50%",
+              "yes",
+              "NKo"
+            ],
+            [
+              "NotoNaskhArabic-Regular.ttf",
+              "glyf",
+              "plain sfnt",
+              "Regular / Normal",
+              "(0,3,f4) (3,1,f4)",
+              "yes",
+              "none",
+              "none",
+              "1,602 / 1,042 / 34%",
+              "yes",
+              "—"
+            ],
+            [
+              "Scheherazade-Bold.ttf",
+              "glyf",
+              "plain sfnt",
+              "Bold / Normal",
+              "(0,3,f4) (1,0,f6) (3,1,f4)",
+              "yes",
+              "none",
+              "none",
+              "1,411 / 629 / 55%",
+              "yes",
+              "—"
+            ],
+            [
+              "Scheherazade-Regular.ttf",
+              "glyf",
+              "plain sfnt",
+              "Regular / Normal",
+              "(0,3,f4) (1,0,f6) (3,1,f4)",
+              "yes",
+              "none",
+              "none",
+              "1,411 / 629 / 55%",
+              "yes",
+              "—"
+            ],
+            [
+              "UthmanicHafs_V22.ttf",
+              "glyf",
+              "plain sfnt",
+              "Regular / Normal",
+              "(0,3,f4) (1,0,f6) (3,1,f4)",
+              "yes",
+              "none",
+              "none",
+              "1,572 / 607 / 61%",
+              "yes",
+              "—"
+            ],
+            [
+              "UthmanTN1.otf",
+              "glyf",
+              "plain sfnt",
+              "Regular / Normal",
+              "(0,3,f4) (1,0,f6) (3,1,f4)",
+              "yes",
+              "none",
+              "none",
+              "637 / 293 / 54%",
+              "yes",
+              "—"
             ]
           ]
         ]
