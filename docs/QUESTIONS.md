@@ -7,7 +7,7 @@ Each entry says what the question is for, how the answer is computed, how to rea
 | Can the font show my text? | 1, 2, 3, 4, 5 |
 | Will it render correctly? | 7, 8, 10 |
 | What does it look like? | 11, 12 |
-| Can I use/ship the font? | 16, 17, 18, 20, 21 |
+| Can I use/ship the font? | 16, 17, 18, 20, 21, 25 |
 | What is in my text? | 22, 23, 24 |
 
 Whitespace and invisible format characters (spaces, zero-width and direction marks) are never counted as required glyphs.
@@ -15,13 +15,13 @@ Whitespace and invisible format characters (spaces, zero-width and direction mar
 ## Coverage
 
 **Q1. Does each font cover my text, and which characters or lines break?** *(needs text)*
-Compares every character of your text with the font's character map. Shows per font: share of character uses covered, lines fully covered, and the most-used missing characters. Rating: *Full* (nothing missing), *Full (via decomposition)* (missing characters can be built from parts, see Q3), *Near-full* (at least 99% of lines OK), *Partial* (at least 50%), *Poor*. Limit: a character in the map can still be drawn badly (see Q8, Q11).
+Compares every character of your text with the font's character map. Shows per font: share of character uses covered, lines fully covered, and the most-used missing characters. Missing characters that the font could assemble from its parts are marked **†** — they still count as missing. Rating: *Full* (every code point present — nothing missing), *Near-full* (at least 99% of lines OK), *Partial* (at least 50%), *Poor*. Coverage requires the actual code point; a character built by decomposition does not count (Q3). Limit: a character in the map can still be drawn badly (see Q8, Q11).
 
 **Q2. Which fonts are best for my text, in order?** *(needs text)*
 Ranks fonts by: lines fully covered, fewest missing character uses, fewest glyph problems (Q8), fit with the script detected in Q23, then fewest private-use glyphs. Many fonts often tie on coverage; the answer says so. Use Q11 to choose by look.
 
-**Q3. Which missing characters can a font still build from parts?** *(needs text)*
-For a missing character, checks whether its Unicode decomposition is available (for example آ = ا + ٓ). It then renders only if the font positions the combining mark correctly, so check Q11.
+**Q3. Which missing characters can a font still build from parts (decomposition)?** *(needs text)*
+For a missing character, checks whether its Unicode decomposition is available (for example آ = ا + ٓ). These characters are treated as **missing**, not covered: the font must map the real code point to work. The list only explains why the character fails and what a replacement font needs; relying on decomposition means the engine substitutes parts and positions the combining mark itself, which Qur'anic fonts are not designed for.
 
 **Q4. Which fonts should I combine to cover all of my text?** *(needs text)*
 Takes the top-ranked font (or `--primary`) and adds fallback fonts, one at a time, choosing the font that supplies the most still-missing character uses. Lists what each font supplies and which characters **no** font has. Limit: it picks by coverage only; it does not judge whether two fonts look good together.
@@ -60,10 +60,10 @@ Scores each font by the share of that script's typical characters it maps. It sa
 Finds identical files (same checksum) and the same font stored twice (same name, version, glyph count and character count).
 
 **Q20. What CSS do I put on my page?** *(needs text)*
-Writes `output/fonts.css`: an `@font-face` for the primary font and one per fallback limited with `unicode-range` to the characters it supplies, plus a `.quran` class. File names with spaces are URL-encoded; change the prefix with `--css-path`.
+Writes `output/fonts.css`: an `@font-face` for the primary font and one per fallback, **each with its `unicode-range` value** — the primary gets everything it maps, each fallback only the characters it supplies — plus a `.quran` class. File names with spaces are URL-encoded; change the prefix with `--css-path`.
 
 **Q21. Can I make the font files smaller?** *(needs text; runs only with `--subset`)*
-Creates `.woff2` files that keep only the characters of your text, space, no-break space, the parts of decomposable characters and anything in `--keep`, with all OpenType features. Skips fonts whose flags forbid subsetting. Some licences require renaming a modified font.
+Creates `.woff2` files that keep only the characters of your text, space, no-break space, the parts of decomposable characters and anything in `--keep`, with all OpenType features. The table shows before/after sizes and the `unicode-range` value to put in the `@font-face` for each subset file. Skips fonts whose flags forbid subsetting. Some licences require renaming a modified font.
 
 ## Understanding the text
 
@@ -75,3 +75,8 @@ Looks for characters typical of each script line by line (alef wasla ٱ, tatweel
 
 **Q24. Are there unusual characters or encoding problems?** *(needs text)*
 Counts: lines that change under Unicode NFC (marks in a different order), tatweel, zero-width/direction characters, private-use characters, Arabic presentation forms, Persian/Urdu letters, mixed digit styles, Latin letters, marks with no letter before them (separate waqf signs are not counted) and double spaces. It reports "needs attention" for private-use characters, presentation forms, orphan marks or invisible characters.
+
+## Unicode-range values
+
+**Q25. What is the `unicode-range` value to put for each font?**
+The ready-to-paste value for every font, two versions each: *your text only* (the short value limiting the font to the characters your text uses, plus space and no-break space — what you want for a fallback face) and *whole font* (everything the font maps — use it when the font may see any text). Also printed as a copy-paste code block in the report.

@@ -16,7 +16,7 @@ It reads **all fonts in the `fonts/` folder** and **all text in the `input/` fol
    - Windows: double-click `run.bat` (or `python qtool.py`)
 4. Open `output/report.html` in a browser.
 
-The package ships with 24 font files (23 have Arabic letters; the other is an icon font that is skipped) and a small sample text (`input/sample.txt`: Surah Al-Fatiha and a hadith, typed from memory; verify against your own source). A sample report is already in `output/`, and it is overwritten on every run.
+The package ships with 24 font files (23 have Arabic letters; the other is an icon font that is skipped) and a sample text (`input/sample.txt`: Surah Al-Fatiha plus three verified hadith — Sahih al-Bukhari 1 and Sahih Muslim 101 from sunnah.com, and the hadith of Abu Malik al-Ash'ari from Sahih Muslim on Maktabat Shamela; see `input/SOURCES.md` for the exact pages). A sample report is already in `output/`, and it is overwritten on every run.
 
 ## Folder layout
 
@@ -72,7 +72,7 @@ Windows tip: if piped Arabic looks wrong in PowerShell, save the text to a UTF-8
 | `check` | 1 coverage, 3 decomposition, 5 Qur'anic marks, 7 shaping, 8 glyph health, 10 encoding |
 | `pick` | 2 best fonts, 4 font combination |
 | `show` | 11 how the text looks, 12 how the pause signs look |
-| `ship` | 16 licence/embedding flags, 17 script characters, 18 duplicates, 20 CSS, 21 subset fonts |
+| `ship` | 16 licence/embedding flags, 17 script characters, 18 duplicates, 20 CSS, 21 subset fonts, 25 unicode-range values |
 | `text` | 22 character inventory, 23 which script, 24 unusual characters |
 | `list` | print the fonts found, then stop |
 
@@ -104,8 +104,8 @@ Question numbers never change, so `--only 1,4,23` always means the same thing. D
 | `report.html` | the question-and-answer report with rendered specimens (fonts embedded, works offline) |
 | `report.md` | the same answers and tables as Markdown (no specimens) |
 | `report.json` | the answers and tables as data |
-| `fonts.css` | `@font-face` rules for the chosen primary font and fallbacks (Q20) |
-| `fonts/` | subset `.woff2` files, only with `--subset` |
+| `fonts.css` | `@font-face` rules for the chosen primary font and fallbacks — every face carries its `unicode-range` value (Q20); the values for all fonts are in Q25 |
+| `fonts/` | subset `.woff2` files, only with `--subset` (their unicode-range is in Q21) |
 
 ## Common jobs
 
@@ -132,4 +132,4 @@ Question numbers never change, so `--only 1,4,23` always means the same thing. D
 - Embedding and licence flags are hints, not legal advice. **No licence files came with the bundled fonts**; see `docs/FONTS.md` and check each licence before you redistribute the package or publish a font.
 - Not included (optional ideas): mark-collision detection, PNG specimens without font fallback, visual font diff, three-script text comparison.
 
-Version 1.0.0
+Version 1.1.0

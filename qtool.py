@@ -17,7 +17,7 @@ Commands (each runs a group of questions; `report` runs all):
   check  1 coverage, 3 decomposition, 5 Qur'anic marks, 7 shaping, 8 glyph health, 10 encoding
   pick   2 best fonts, 4 font combination for full coverage
   show   11 how the text looks, 12 how the pause signs look      (HTML only)
-  ship   16 font licence/embedding, 17 script fit, 18 duplicates, 20 CSS, 21 subset fonts (--subset)
+  ship   16 font licence/embedding, 17 script fit, 18 duplicates, 20 CSS, 21 subset fonts (--subset), 25 unicode-range values
   text   22 character inventory, 23 which script is this text, 24 unusual characters
 
 Defaults (relative to this file, so it works from any folder):
@@ -32,7 +32,7 @@ import argparse, base64, collections, hashlib, html, json, re, sys, unicodedata 
 from pathlib import Path
 from urllib.parse import quote
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 SCRIPT_DIR = Path(__file__).resolve().parent
 
 try:
@@ -44,7 +44,7 @@ except ImportError:
 FONT_EXT = {".ttf": ("font/ttf", "truetype"), ".otf": ("font/otf", "opentype"),
             ".woff": ("font/woff", "woff"), ".woff2": ("font/woff2", "woff2")}
 GROUPS = {"check": [1, 3, 5, 7, 8, 10], "pick": [2, 4], "show": [11, 12],
-          "ship": [16, 17, 18, 20, 21], "text": [22, 23, 24]}
+          "ship": [16, 17, 18, 20, 21, 25], "text": [22, 23, 24]}
 
 # ----------------------------------------------------------------------------- characters
 cp = lambda c: f"U+{ord(c):04X}"
@@ -226,14 +226,14 @@ class Ctx:
             for f in s.fonts:
                 cm = f["cmap"]
                 miss = {c: n for c, n in s.needed.items() if ord(c) not in cm}
+                # A character the font could only assemble from parts (decomposition) is
+                # still MISSING: the font must map the real code point to work (see Q3).
                 dec = {c: n for c, n in miss.items() if (lambda d: d != c and all(ord(x) in cm for x in d))(ud.normalize("NFD", c))}
-                truly = {c: n for c, n in miss.items() if c not in dec}
-                ok = sum(all(ord(c) in cm or c in dec or ignorable(c) for c in st) for st in sets)
+                ok = sum(all(ord(c) in cm or ignorable(c) for c in st) for st in sets)
                 tot = sum(s.needed.values()) or 1; frac = ok / (len(s.lines) or 1)
-                rating = ("Full" if not dec else "Full (via decomposition)") if not truly else \
-                         "Near-full" if frac >= 0.99 else "Partial" if frac >= 0.5 else "Poor"
-                res[f["file"]] = {"missing": truly, "decomp": dec, "lines_ok": ok, "rating": rating,
-                                  "pct": 100 * (tot - sum(truly.values())) / tot, "miss_occ": sum(truly.values())}
+                rating = "Full" if not miss else "Near-full" if frac >= 0.99 else "Partial" if frac >= 0.5 else "Poor"
+                res[f["file"]] = {"missing": miss, "decomp": dec, "lines_ok": ok, "rating": rating,
+                                  "pct": 100 * (tot - sum(miss.values())) / tot, "miss_occ": sum(miss.values())}
             s.cache["cov"] = res
         return s.cache["cov"]
 
@@ -272,7 +272,7 @@ class Ctx:
         return [] if s.a.embed == "none" else r if s.a.embed == "all" else r[:6]
 
 def ranges(chars):
-    cps = sorted({ord(c) for c in chars})
+    cps = sorted({ord(c) if isinstance(c, str) else int(c) for c in chars})
     if not cps: return ""
     out, a = [], cps[0]; b = a
     for c in cps[1:]:
@@ -292,11 +292,14 @@ def q1(c):
     cov, rows = c.coverage(), []
     for f in c.ranked():
         v = cov[f["file"]]
-        miss = "  ".join(f"{ch} {cp(ch)}×{n}" for ch, n in sorted(v["missing"].items(), key=lambda x: -x[1])[:6])
+        dec = v["decomp"]
+        miss = "  ".join(f"{ch} {cp(ch)}×{n}{'†' if ch in dec else ''}" for ch, n in sorted(v["missing"].items(), key=lambda x: -x[1])[:6])
         rows.append([f["file"], v["rating"], f"{v['pct']:.2f}%", f"{v['lines_ok']:,}/{len(c.lines):,}", miss or "—"])
-    full = [f["file"] for f in c.fonts if cov[f["file"]]["rating"].startswith("Full")]
-    return (f"{len(full)} of {len(c.fonts)} fonts cover every line. " + (f"Fully covering: {', '.join(full[:6])}{' …' if len(full) > 6 else ''}." if full else "No single font covers everything."),
-            "ok" if full else "attention", [T(["Font", "Rating", "Characters covered", "Lines fully covered", "Missing characters (× uses)"], rows)])
+    full = [f["file"] for f in c.fonts if cov[f["file"]]["rating"] == "Full"]
+    return (f"{len(full)} of {len(c.fonts)} fonts cover every line. " + (f"Fully covering: {', '.join(full[:6])}{' …' if len(full) > 6 else ''}." if full else "No single font covers everything.") +
+            " Coverage requires the actual code point: a character that could only be assembled from parts still counts as missing (†, Q3).",
+            "ok" if full else "attention", [T(["Font", "Rating", "Characters covered", "Lines fully covered", "Missing characters (× uses, † = only its parts are in the font)"], rows),
+            P("† = the font lacks this character; a shaping engine could build it from parts the font has (Q3), but the font does not work for it by itself.")])
 
 @question(2, "Which fonts are best for my text, in order?")
 def q2(c):
@@ -318,9 +321,12 @@ def q3(c):
     for f in c.fonts:
         for ch, n in cov[f["file"]]["decomp"].items():
             d = ud.normalize("NFD", ch); rows.append([f["file"], f"{ch} {cp(ch)}", " + ".join(f"{x} {cp(x)}" for x in d), str(n)])
-    if not rows: return "No font needs decomposition for this text.", "ok", []
-    return (f"{len({r[0] for r in rows})} font(s) lack a character but have its parts.", "info",
-            [T(["Font", "Missing", "Built from", "Uses"], rows), P("This works only if the font positions the combining mark correctly: check it in Q11.")])
+    if not rows: return "No font lacks a character whose parts it has — nothing here would need decomposition.", "ok", []
+    return (f"{len({r[0] for r in rows})} font(s) lack a character but have its parts. These characters are MISSING (they count against coverage in Q1): "
+            f"the font does not work for them by itself. Relying on decomposition means the engine must substitute parts and position the combining mark itself — "
+            f"which Qur'anic fonts are not designed for. Replace the character in the text or pick a font that maps the real code point.", "attention",
+            [T(["Font", "Missing (counts as missing)", "Could be built from", "Uses"], rows),
+             P("The font should work without decomposition: these parts are listed only to explain why the character fails and what a substitute would need.")])
 
 @question(4, "Which fonts should I combine to cover all of my text?")
 def q4(c):
@@ -473,15 +479,19 @@ def css_for(c):
     for i, (f, got) in enumerate(chain):
         if c.a.subset: url, fmt = f"{c.a.css_path}{safe_stem(f)}.subset.woff2", "woff2"
         else: url, fmt = f"{c.a.css_path}{quote(f['file'])}", FONT_EXT[f["path"].suffix.lower()][1]
+        # Primary: unicode-range = everything the font maps (its full character map).
+        # Fallbacks: only the characters they supply on top of the primary (Q25 has the values).
+        ur = ranges(f["cmap"]) if got is None else ranges(got)
         out.append(f"@font-face {{\n  font-family: '{fam}';\n  src: url('{url}') format('{fmt}');\n" +
-                   (f"  unicode-range: {ranges(got)};\n" if got else "") + "  font-display: swap;\n}")
+                   (f"  unicode-range: {ur};\n" if ur else "") + "  font-display: swap;\n}")
     out.append(f".quran {{ font-family: '{fam}', serif; direction: rtl; }}")
     return "\n".join(out)
 
 @question(20, "What CSS do I put on my page to use the chosen fonts?")
 def q20(c):
     css = css_for(c); (Path(c.a.out) / "fonts.css").write_text(css + "\n", encoding="utf-8")
-    return ("CSS written to fonts.css (primary font plus fallbacks limited by unicode-range).", "ok", [CODE(css)])
+    return ("CSS written to fonts.css: every @font-face now carries its unicode-range value (primary = its full character map, "
+            "each fallback = only the characters it supplies). The per-font values for all fonts are in Q25.", "ok", [CODE(css)])
 
 @question(21, "Can I make the font files smaller by keeping only the characters I use?")
 def q21(c):
@@ -493,15 +503,37 @@ def q21(c):
     keep = {ord(ch) for ch in c.needed} | {0x20, 0xA0} | {ord(ch) for ch in c.a.keep}
     for ch in c.needed: keep |= {ord(x) for x in ud.normalize("NFD", ch)}
     for f, _ in chain:
-        if f["fstype"] and f["fstype"] & 0x100: rows.append([f["file"], f"{f['size']/1024:.0f} KB", "skipped", "font forbids subsetting"]); continue
+        kept = keep & f["cmap"]
+        ur = ranges(kept)
+        if f["fstype"] and f["fstype"] & 0x100: rows.append([f["file"], f"{f['size']/1024:.0f} KB", "skipped", "font forbids subsetting", "—"]); continue
         opts = subset.Options(); opts.layout_features = ["*"]; opts.notdef_outline = True; opts.name_IDs = ["*"]; opts.flavor = "woff2"
         try:
-            font = subset.load_font(str(f["path"]), opts); s = subset.Subsetter(opts); s.populate(unicodes=sorted(keep)); s.subset(font)
+            font = subset.load_font(str(f["path"]), opts); s = subset.Subsetter(opts); s.populate(unicodes=sorted(kept)); s.subset(font)
             dst = outdir / f"{safe_stem(f)}.subset.woff2"; subset.save_font(font, str(dst), opts); font.close()
-            rows.append([f["file"], f"{f['size']/1024:.0f} KB", f"{dst.stat().st_size/1024:.0f} KB", str(dst.relative_to(c.a.out))])
+            rows.append([f["file"], f"{f['size']/1024:.0f} KB", f"{dst.stat().st_size/1024:.0f} KB", str(dst.relative_to(c.a.out)), ur])
         except Exception as e:
-            rows.append([f["file"], f"{f['size']/1024:.0f} KB", "failed", str(e)[:80]])
-    return "Subset fonts written to the fonts folder.", "ok", [T(["Font", "Before", "After", "File / note"], rows), P("Some licences require renaming a modified font; check yours before publishing a subset.")]
+            rows.append([f["file"], f"{f['size']/1024:.0f} KB", "failed", str(e)[:80], ur])
+    return "Subset fonts written to the fonts folder. Use the same unicode-range value in your @font-face for the subset file (last column).", "ok", \
+        [T(["Font", "Before", "After", "File / note", "unicode-range for the subset"], rows),
+         P("Some licences require renaming a modified font; check yours before publishing a subset.")]
+
+@question(25, "What is the unicode-range value to put for each font?", needs_text=False)
+def q25(c):
+    rows, code = [], []
+    for f in sorted(c.fonts, key=lambda f: f["file"].lower()):
+        full_ur = ranges(f["cmap"])
+        text_ur = ranges({ord(ch) for ch in c.needed if ord(ch) in f["cmap"]} | {x for x in (0x20, 0xA0) if x in f["cmap"]}) if c.has_text() else "—"
+        rows.append([f["file"], str(len(full_ur.split(","))) if full_ur else "0", f"{sum(1 for cp_ in f['cmap']):,}", text_ur, full_ur])
+        if c.has_text():
+            code.append(f"/* {f['file']} — your text only ({len(text_ur.split(','))} ranges) */\nunicode-range: {text_ur};")
+    head = ("Copy-paste the value after `unicode-range:` in the @font-face of that font. "
+            "“Your text only” is the short value that limits the font to the characters your text uses (plus space and no-break space); "
+            "“whole font” is the full value covering everything the font maps — use it when the font may see any text.") if c.has_text() else \
+           ("Copy-paste the value after `unicode-range:` in the @font-face of that font. "
+            "This is the whole-font value (no text given, so no text-scoped value was computed).")
+    ans = (f"The unicode-range value for each of the {len(c.fonts)} fonts is in the last column (whole font) and, with text given, in the second-to-last column (your text only)." )
+    return ans, "info", [P(head), T(["Font", "Ranges", "Mapped code points", "unicode-range (your text only)", "unicode-range (whole font)"], rows)] + \
+        ([CODE("\n\n".join(code))] if code else [])
 
 @question(22, "Which characters does my text use, and how often?")
 def q22(c):
@@ -602,7 +634,17 @@ def print_fonts(fonts, skipped, folders):
     for x in skipped: print(f"  skipped: {x}")
 
 def read_stdin_lines():
-    try: return sys.stdin.buffer.read().decode("utf-8-sig", errors="replace").splitlines()
+    try:
+        import select, os, time
+        # Read piped text, but never hang: stop at EOF, after 0.2s of silence,
+        # or after 3s / 8 MB in total (guards against a stream that never ends).
+        fd = sys.stdin.buffer.fileno(); data = b""; start = time.monotonic()
+        while select.select([fd], [], [], 0.2)[0]:
+            chunk = os.read(fd, 1 << 16)
+            if not chunk: break
+            data += chunk
+            if len(data) > (8 << 20) or time.monotonic() - start > 3.0: break
+        return data.decode("utf-8-sig", errors="replace").splitlines()
     except Exception: return []
 
 def main():
