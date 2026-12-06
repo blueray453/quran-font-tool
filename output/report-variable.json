@@ -1,0 +1,155 @@
+{
+  "meta": {
+    "summary": "302 text line(s) from input/arabic-lines.json (302 entries, group key 'dua'); 24 Arabic font(s) from fonts/. Skipped: fontawesome-webfont.woff2 (no Arabic letters). Reference Qur'an texts: imlaei-script-ayah-by-ayah (Imlaei) (6,236 verses).",
+    "fonts": [
+      "_PDMS_Saleem_QuranFont Regular.ttf",
+      "Al Qalam Quran Majeed Web Regular.ttf",
+      "AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf",
+      "Amiri-Regular.ttf",
+      "AmiriQuran.ttf",
+      "AmiriQuranColored.ttf",
+      "DigitalKhattIndoPak.otf",
+      "DigitalKhattV2.otf",
+      "font-arabic2.woff2",
+      "font.ttf",
+      "Indopak Nastaleeq.ttf",
+      "KacstBook.ttf",
+      "Katibeh-Regular.ttf",
+      "KFGQPC Uthman Taha Naskh Regular.ttf",
+      "KFGQPC Uthmanic Script HAFS Regular.otf",
+      "KFGQPCNastaleeq-Regular.ttf",
+      "me_quran_volt_newmet.ttf",
+      "MUHAMMADI QURANIC FONT.ttf",
+      "NotoNaskhArabic-Regular.ttf",
+      "NotoSansArabic-VariableFont_wdth_wght.ttf",
+      "Scheherazade-Bold.ttf",
+      "Scheherazade-Regular.ttf",
+      "UthmanicHafs_V22.ttf",
+      "UthmanTN1.otf"
+    ],
+    "version": "2.2.0",
+    "weights": {
+      "letters": 30,
+      "marks": 22,
+      "other": 12,
+      "lines": 16,
+      "health": 5,
+      "shaping": 10,
+      "script": 5
+    },
+    "input": {
+      "sources": [
+        "input/arabic-lines.json (302 entries, group key 'dua')"
+      ],
+      "used_package_default": true,
+      "lines": 302,
+      "group_key": "dua",
+      "references": [
+        {
+          "label": "imlaei-script-ayah-by-ayah (Imlaei)",
+          "script": "imlaei",
+          "file": "/home/claude/qft/references/imlaei-script-ayah-by-ayah.json",
+          "verses": 6236
+        }
+      ]
+    }
+  },
+  "section": "Variable fonts",
+  "questions": [
+    {
+      "id": "V1",
+      "question": "What axes does each variable font have, and how does it look when I change them?",
+      "answer": "1 variable font(s): NotoSansArabic-VariableFont_wdth_wght.ttf (wght 100–900, wdth 62.5–100).",
+      "status": "info",
+      "details": [],
+      "data": [
+        {
+          "font": "NotoSansArabic-VariableFont_wdth_wght.ttf",
+          "axes": [
+            {
+              "tag": "wght",
+              "name": "Weight",
+              "min": 100.0,
+              "def": 400.0,
+              "max": 900.0,
+              "step": 1
+            },
+            {
+              "tag": "wdth",
+              "name": "Width",
+              "min": 62.5,
+              "def": 100.0,
+              "max": 100.0,
+              "step": 0.5
+            }
+          ],
+          "named_instances": [
+            {
+              "name": "Thin",
+              "coords": {
+                "wght": 100.0,
+                "wdth": 100.0
+              }
+            },
+            {
+              "name": "ExtraLight",
+              "coords": {
+                "wght": 200.0,
+                "wdth": 100.0
+              }
+            },
+            {
+              "name": "Light",
+              "coords": {
+                "wght": 300.0,
+                "wdth": 100.0
+              }
+            },
+            {
+              "name": "Regular",
+              "coords": {
+                "wght": 400.0,
+                "wdth": 100.0
+              }
+            },
+            {
+              "name": "Medium",
+              "coords": {
+                "wght": 500.0,
+                "wdth": 100.0
+              }
+            },
+            {
+              "name": "SemiBold",
+              "coords": {
+                "wght": 600.0,
+                "wdth": 100.0
+              }
+            },
+            {
+              "name": "Bold",
+              "coords": {
+                "wght": 700.0,
+                "wdth": 100.0
+              }
+            },
+            {
+              "name": "ExtraBold",
+              "coords": {
+                "wght": 800.0,
+                "wdth": 100.0
+              }
+            },
+            {
+              "name": "Black",
+              "coords": {
+                "wght": 900.0,
+                "wdth": 100.0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

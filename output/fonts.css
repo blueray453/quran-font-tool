@@ -7,763 +7,163 @@
   unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
 }
 
-/* #2 Harmattan-Bold.ttf */
+/* #2 NotoSansArabic-VariableFont_wdth_wght.ttf (variable font) */
 @font-face {
-  font-family: "Harmattan-Bold";
-  src: url("../fonts/Harmattan-Bold.ttf") format("truetype");
+  font-family: "NotoSansArabic-VariableFont_wdth_wght";
+  src: url("../fonts/NotoSansArabic-VariableFont_wdth_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-stretch: 62.5% 100%;
   unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
 }
 
-/* #3 Harmattan-Bold.woff */
-@font-face {
-  font-family: "Harmattan-Bold";
-  src: url("../fonts/Harmattan-Bold.woff") format("woff");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #4 Harmattan-Bold.woff2 */
-@font-face {
-  font-family: "Harmattan-Bold";
-  src: url("../fonts/Harmattan-Bold.woff2") format("woff2");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #5 Harmattan-Medium.ttf */
-@font-face {
-  font-family: "Harmattan-Medium";
-  src: url("../fonts/Harmattan-Medium.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #6 Harmattan-Medium.woff */
-@font-face {
-  font-family: "Harmattan-Medium";
-  src: url("../fonts/Harmattan-Medium.woff") format("woff");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #7 Harmattan-Medium.woff2 */
-@font-face {
-  font-family: "Harmattan-Medium";
-  src: url("../fonts/Harmattan-Medium.woff2") format("woff2");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #8 Harmattan-Regular.ttf */
-@font-face {
-  font-family: "Harmattan-Regular";
-  src: url("../fonts/Harmattan-Regular.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #9 Harmattan-Regular.woff */
-@font-face {
-  font-family: "Harmattan-Regular";
-  src: url("../fonts/Harmattan-Regular.woff") format("woff");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #10 Harmattan-Regular.woff2 */
-@font-face {
-  font-family: "Harmattan-Regular";
-  src: url("../fonts/Harmattan-Regular.woff2") format("woff2");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #11 Harmattan-SemiBold.ttf */
-@font-face {
-  font-family: "Harmattan-SemiBold";
-  src: url("../fonts/Harmattan-SemiBold.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #12 Harmattan-SemiBold.woff */
-@font-face {
-  font-family: "Harmattan-SemiBold";
-  src: url("../fonts/Harmattan-SemiBold.woff") format("woff");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #13 Harmattan-SemiBold.woff2 */
-@font-face {
-  font-family: "Harmattan-SemiBold";
-  src: url("../fonts/Harmattan-SemiBold.woff2") format("woff2");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #14 Lateef-Bold.ttf */
-@font-face {
-  font-family: "Lateef-Bold";
-  src: url("../fonts/Lateef-Bold.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #15 Lateef-Bold.woff */
-@font-face {
-  font-family: "Lateef-Bold";
-  src: url("../fonts/Lateef-Bold.woff") format("woff");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #16 Lateef-Bold.woff2 */
-@font-face {
-  font-family: "Lateef-Bold";
-  src: url("../fonts/Lateef-Bold.woff2") format("woff2");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #17 Lateef-ExtraBold.ttf */
-@font-face {
-  font-family: "Lateef-ExtraBold";
-  src: url("../fonts/Lateef-ExtraBold.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #18 Lateef-ExtraBold.woff */
-@font-face {
-  font-family: "Lateef-ExtraBold";
-  src: url("../fonts/Lateef-ExtraBold.woff") format("woff");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #19 Lateef-ExtraBold.woff2 */
-@font-face {
-  font-family: "Lateef-ExtraBold";
-  src: url("../fonts/Lateef-ExtraBold.woff2") format("woff2");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #20 Lateef-ExtraLight.ttf */
-@font-face {
-  font-family: "Lateef-ExtraLight";
-  src: url("../fonts/Lateef-ExtraLight.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #21 Lateef-ExtraLight.woff */
-@font-face {
-  font-family: "Lateef-ExtraLight";
-  src: url("../fonts/Lateef-ExtraLight.woff") format("woff");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #22 Lateef-ExtraLight.woff2 */
-@font-face {
-  font-family: "Lateef-ExtraLight";
-  src: url("../fonts/Lateef-ExtraLight.woff2") format("woff2");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #23 Lateef-Light.ttf */
-@font-face {
-  font-family: "Lateef-Light";
-  src: url("../fonts/Lateef-Light.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #24 Lateef-Light.woff */
-@font-face {
-  font-family: "Lateef-Light";
-  src: url("../fonts/Lateef-Light.woff") format("woff");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #25 Lateef-Light.woff2 */
-@font-face {
-  font-family: "Lateef-Light";
-  src: url("../fonts/Lateef-Light.woff2") format("woff2");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #26 Lateef-Medium.ttf */
-@font-face {
-  font-family: "Lateef-Medium";
-  src: url("../fonts/Lateef-Medium.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #27 Lateef-Medium.woff */
-@font-face {
-  font-family: "Lateef-Medium";
-  src: url("../fonts/Lateef-Medium.woff") format("woff");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #28 Lateef-Medium.woff2 */
-@font-face {
-  font-family: "Lateef-Medium";
-  src: url("../fonts/Lateef-Medium.woff2") format("woff2");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #29 Lateef-Regular.ttf */
-@font-face {
-  font-family: "Lateef-Regular";
-  src: url("../fonts/Lateef-Regular.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #30 Lateef-Regular.woff */
-@font-face {
-  font-family: "Lateef-Regular";
-  src: url("../fonts/Lateef-Regular.woff") format("woff");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #31 Lateef-Regular.woff2 */
-@font-face {
-  font-family: "Lateef-Regular";
-  src: url("../fonts/Lateef-Regular.woff2") format("woff2");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #32 Lateef-SemiBold.ttf */
-@font-face {
-  font-family: "Lateef-SemiBold";
-  src: url("../fonts/Lateef-SemiBold.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #33 Lateef-SemiBold.woff */
-@font-face {
-  font-family: "Lateef-SemiBold";
-  src: url("../fonts/Lateef-SemiBold.woff") format("woff");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #34 Lateef-SemiBold.woff2 */
-@font-face {
-  font-family: "Lateef-SemiBold";
-  src: url("../fonts/Lateef-SemiBold.woff2") format("woff2");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #35 NotoNaskhArabic-Bold.ttf */
-@font-face {
-  font-family: "NotoNaskhArabic-Bold";
-  src: url("../fonts/NotoNaskhArabic-Bold.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #36 NotoNaskhArabic-Medium.ttf */
-@font-face {
-  font-family: "NotoNaskhArabic-Medium";
-  src: url("../fonts/NotoNaskhArabic-Medium.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #37 NotoNaskhArabic-Regular.ttf */
-@font-face {
-  font-family: "NotoNaskhArabic-Regular";
-  src: url("../fonts/NotoNaskhArabic-Regular.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #38 NotoNaskhArabic-SemiBold.ttf */
-@font-face {
-  font-family: "NotoNaskhArabic-SemiBold";
-  src: url("../fonts/NotoNaskhArabic-SemiBold.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #39 NotoNaskhArabic-VariableFont_wght.ttf */
-@font-face {
-  font-family: "NotoNaskhArabic-VariableFont_wght";
-  src: url("../fonts/NotoNaskhArabic-VariableFont_wght.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #40 NotoSansArabic-Black.ttf */
-@font-face {
-  font-family: "NotoSansArabic-Black";
-  src: url("../fonts/NotoSansArabic-Black.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #41 NotoSansArabic-Bold.ttf */
-@font-face {
-  font-family: "NotoSansArabic-Bold";
-  src: url("../fonts/NotoSansArabic-Bold.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #42 NotoSansArabic-ExtraBold.ttf */
-@font-face {
-  font-family: "NotoSansArabic-ExtraBold";
-  src: url("../fonts/NotoSansArabic-ExtraBold.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #43 NotoSansArabic-ExtraLight.ttf */
-@font-face {
-  font-family: "NotoSansArabic-ExtraLight";
-  src: url("../fonts/NotoSansArabic-ExtraLight.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #44 NotoSansArabic-Light.ttf */
-@font-face {
-  font-family: "NotoSansArabic-Light";
-  src: url("../fonts/NotoSansArabic-Light.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #45 NotoSansArabic-Medium.ttf */
-@font-face {
-  font-family: "NotoSansArabic-Medium";
-  src: url("../fonts/NotoSansArabic-Medium.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #46 NotoSansArabic-Regular.ttf */
-@font-face {
-  font-family: "NotoSansArabic-Regular";
-  src: url("../fonts/NotoSansArabic-Regular.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #47 NotoSansArabic-SemiBold.ttf */
-@font-face {
-  font-family: "NotoSansArabic-SemiBold";
-  src: url("../fonts/NotoSansArabic-SemiBold.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #48 NotoSansArabic-Thin.ttf */
-@font-face {
-  font-family: "NotoSansArabic-Thin";
-  src: url("../fonts/NotoSansArabic-Thin.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #49 NotoSansArabic-VariableFont_wdth,wght.ttf */
-@font-face {
-  font-family: "NotoSansArabic-VariableFont_wdth,wght";
-  src: url("../fonts/NotoSansArabic-VariableFont_wdth,wght.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #50 NotoSansArabic_Condensed-Black.ttf */
-@font-face {
-  font-family: "NotoSansArabic_Condensed-Black";
-  src: url("../fonts/NotoSansArabic_Condensed-Black.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #51 NotoSansArabic_Condensed-Bold.ttf */
-@font-face {
-  font-family: "NotoSansArabic_Condensed-Bold";
-  src: url("../fonts/NotoSansArabic_Condensed-Bold.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #52 NotoSansArabic_Condensed-ExtraBold.ttf */
-@font-face {
-  font-family: "NotoSansArabic_Condensed-ExtraBold";
-  src: url("../fonts/NotoSansArabic_Condensed-ExtraBold.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #53 NotoSansArabic_Condensed-ExtraLight.ttf */
-@font-face {
-  font-family: "NotoSansArabic_Condensed-ExtraLight";
-  src: url("../fonts/NotoSansArabic_Condensed-ExtraLight.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #54 NotoSansArabic_Condensed-Light.ttf */
-@font-face {
-  font-family: "NotoSansArabic_Condensed-Light";
-  src: url("../fonts/NotoSansArabic_Condensed-Light.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #55 NotoSansArabic_Condensed-Medium.ttf */
-@font-face {
-  font-family: "NotoSansArabic_Condensed-Medium";
-  src: url("../fonts/NotoSansArabic_Condensed-Medium.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #56 NotoSansArabic_Condensed-Regular.ttf */
-@font-face {
-  font-family: "NotoSansArabic_Condensed-Regular";
-  src: url("../fonts/NotoSansArabic_Condensed-Regular.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #57 NotoSansArabic_Condensed-SemiBold.ttf */
-@font-face {
-  font-family: "NotoSansArabic_Condensed-SemiBold";
-  src: url("../fonts/NotoSansArabic_Condensed-SemiBold.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #58 NotoSansArabic_Condensed-Thin.ttf */
-@font-face {
-  font-family: "NotoSansArabic_Condensed-Thin";
-  src: url("../fonts/NotoSansArabic_Condensed-Thin.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #59 NotoSansArabic_ExtraCondensed-Black.ttf */
-@font-face {
-  font-family: "NotoSansArabic_ExtraCondensed-Black";
-  src: url("../fonts/NotoSansArabic_ExtraCondensed-Black.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #60 NotoSansArabic_ExtraCondensed-Bold.ttf */
-@font-face {
-  font-family: "NotoSansArabic_ExtraCondensed-Bold";
-  src: url("../fonts/NotoSansArabic_ExtraCondensed-Bold.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #61 NotoSansArabic_ExtraCondensed-ExtraBold.ttf */
-@font-face {
-  font-family: "NotoSansArabic_ExtraCondensed-ExtraBold";
-  src: url("../fonts/NotoSansArabic_ExtraCondensed-ExtraBold.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #62 NotoSansArabic_ExtraCondensed-ExtraLight.ttf */
-@font-face {
-  font-family: "NotoSansArabic_ExtraCondensed-ExtraLight";
-  src: url("../fonts/NotoSansArabic_ExtraCondensed-ExtraLight.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #63 NotoSansArabic_ExtraCondensed-Light.ttf */
-@font-face {
-  font-family: "NotoSansArabic_ExtraCondensed-Light";
-  src: url("../fonts/NotoSansArabic_ExtraCondensed-Light.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #64 NotoSansArabic_ExtraCondensed-Medium.ttf */
-@font-face {
-  font-family: "NotoSansArabic_ExtraCondensed-Medium";
-  src: url("../fonts/NotoSansArabic_ExtraCondensed-Medium.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #65 NotoSansArabic_ExtraCondensed-Regular.ttf */
-@font-face {
-  font-family: "NotoSansArabic_ExtraCondensed-Regular";
-  src: url("../fonts/NotoSansArabic_ExtraCondensed-Regular.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #66 NotoSansArabic_ExtraCondensed-SemiBold.ttf */
-@font-face {
-  font-family: "NotoSansArabic_ExtraCondensed-SemiBold";
-  src: url("../fonts/NotoSansArabic_ExtraCondensed-SemiBold.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #67 NotoSansArabic_ExtraCondensed-Thin.ttf */
-@font-face {
-  font-family: "NotoSansArabic_ExtraCondensed-Thin";
-  src: url("../fonts/NotoSansArabic_ExtraCondensed-Thin.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #68 NotoSansArabic_SemiCondensed-Black.ttf */
-@font-face {
-  font-family: "NotoSansArabic_SemiCondensed-Black";
-  src: url("../fonts/NotoSansArabic_SemiCondensed-Black.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #69 NotoSansArabic_SemiCondensed-Bold.ttf */
-@font-face {
-  font-family: "NotoSansArabic_SemiCondensed-Bold";
-  src: url("../fonts/NotoSansArabic_SemiCondensed-Bold.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #70 NotoSansArabic_SemiCondensed-ExtraBold.ttf */
-@font-face {
-  font-family: "NotoSansArabic_SemiCondensed-ExtraBold";
-  src: url("../fonts/NotoSansArabic_SemiCondensed-ExtraBold.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #71 NotoSansArabic_SemiCondensed-ExtraLight.ttf */
-@font-face {
-  font-family: "NotoSansArabic_SemiCondensed-ExtraLight";
-  src: url("../fonts/NotoSansArabic_SemiCondensed-ExtraLight.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #72 NotoSansArabic_SemiCondensed-Light.ttf */
-@font-face {
-  font-family: "NotoSansArabic_SemiCondensed-Light";
-  src: url("../fonts/NotoSansArabic_SemiCondensed-Light.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #73 NotoSansArabic_SemiCondensed-Medium.ttf */
-@font-face {
-  font-family: "NotoSansArabic_SemiCondensed-Medium";
-  src: url("../fonts/NotoSansArabic_SemiCondensed-Medium.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #74 NotoSansArabic_SemiCondensed-Regular.ttf */
-@font-face {
-  font-family: "NotoSansArabic_SemiCondensed-Regular";
-  src: url("../fonts/NotoSansArabic_SemiCondensed-Regular.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #75 NotoSansArabic_SemiCondensed-SemiBold.ttf */
-@font-face {
-  font-family: "NotoSansArabic_SemiCondensed-SemiBold";
-  src: url("../fonts/NotoSansArabic_SemiCondensed-SemiBold.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #76 NotoSansArabic_SemiCondensed-Thin.ttf */
-@font-face {
-  font-family: "NotoSansArabic_SemiCondensed-Thin";
-  src: url("../fonts/NotoSansArabic_SemiCondensed-Thin.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #77 Scheherazade-Bold.ttf */
+/* #3 Scheherazade-Bold.ttf */
 @font-face {
   font-family: "Scheherazade-Bold";
   src: url("../fonts/Scheherazade-Bold.ttf") format("truetype");
   unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
 }
 
-/* #78 Scheherazade-Regular.ttf */
+/* #4 Scheherazade-Regular.ttf */
 @font-face {
   font-family: "Scheherazade-Regular";
   src: url("../fonts/Scheherazade-Regular.ttf") format("truetype");
   unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
 }
 
-/* #79 ScheherazadeNew-Bold.ttf */
-@font-face {
-  font-family: "ScheherazadeNew-Bold";
-  src: url("../fonts/ScheherazadeNew-Bold.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #80 ScheherazadeNew-Bold.woff */
-@font-face {
-  font-family: "ScheherazadeNew-Bold";
-  src: url("../fonts/ScheherazadeNew-Bold.woff") format("woff");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #81 ScheherazadeNew-Bold.woff2 */
-@font-face {
-  font-family: "ScheherazadeNew-Bold";
-  src: url("../fonts/ScheherazadeNew-Bold.woff2") format("woff2");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #82 ScheherazadeNew-Medium.ttf */
-@font-face {
-  font-family: "ScheherazadeNew-Medium";
-  src: url("../fonts/ScheherazadeNew-Medium.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #83 ScheherazadeNew-Medium.woff */
-@font-face {
-  font-family: "ScheherazadeNew-Medium";
-  src: url("../fonts/ScheherazadeNew-Medium.woff") format("woff");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #84 ScheherazadeNew-Medium.woff2 */
-@font-face {
-  font-family: "ScheherazadeNew-Medium";
-  src: url("../fonts/ScheherazadeNew-Medium.woff2") format("woff2");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #85 ScheherazadeNew-Regular.ttf */
-@font-face {
-  font-family: "ScheherazadeNew-Regular";
-  src: url("../fonts/ScheherazadeNew-Regular.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #86 ScheherazadeNew-Regular.woff */
-@font-face {
-  font-family: "ScheherazadeNew-Regular";
-  src: url("../fonts/ScheherazadeNew-Regular.woff") format("woff");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #87 ScheherazadeNew-Regular.woff2 */
-@font-face {
-  font-family: "ScheherazadeNew-Regular";
-  src: url("../fonts/ScheherazadeNew-Regular.woff2") format("woff2");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #88 ScheherazadeNew-SemiBold.ttf */
-@font-face {
-  font-family: "ScheherazadeNew-SemiBold";
-  src: url("../fonts/ScheherazadeNew-SemiBold.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #89 ScheherazadeNew-SemiBold.woff */
-@font-face {
-  font-family: "ScheherazadeNew-SemiBold";
-  src: url("../fonts/ScheherazadeNew-SemiBold.woff") format("woff");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #90 ScheherazadeNew-SemiBold.woff2 */
-@font-face {
-  font-family: "ScheherazadeNew-SemiBold";
-  src: url("../fonts/ScheherazadeNew-SemiBold.woff2") format("woff2");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #91 _PDMS_Saleem_QuranFont Regular.ttf */
+/* #5 _PDMS_Saleem_QuranFont Regular.ttf */
 @font-face {
   font-family: "_PDMS_Saleem_QuranFont Regular";
   src: url("../fonts/_PDMS_Saleem_QuranFont Regular.ttf") format("truetype");
   unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
 }
 
-/* #92 AmiriQuran-Regular.ttf */
-@font-face {
-  font-family: "AmiriQuran-Regular";
-  src: url("../fonts/AmiriQuran-Regular.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #93 AmiriQuran.ttf */
+/* #6 AmiriQuran.ttf */
 @font-face {
   font-family: "AmiriQuran";
   src: url("../fonts/AmiriQuran.ttf") format("truetype");
   unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
 }
 
-/* #94 AmiriQuranColored.ttf */
+/* #7 AmiriQuranColored.ttf */
 @font-face {
   font-family: "AmiriQuranColored";
   src: url("../fonts/AmiriQuranColored.ttf") format("truetype");
   unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
 }
 
-/* #95 Al Qalam Quran Majeed Web Regular.ttf */
+/* #8 Al Qalam Quran Majeed Web Regular.ttf */
 @font-face {
   font-family: "Al Qalam Quran Majeed Web Regular";
   src: url("../fonts/Al Qalam Quran Majeed Web Regular.ttf") format("truetype");
   unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
 }
 
-/* #96 Katibeh-Regular.ttf */
+/* #9 Katibeh-Regular.ttf */
 @font-face {
   font-family: "Katibeh-Regular";
   src: url("../fonts/Katibeh-Regular.ttf") format("truetype");
   unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
 }
 
-/* #97 font-arabic2.woff2 */
+/* #10 font-arabic2.woff2 */
 @font-face {
   font-family: "font-arabic2";
   src: url("../fonts/font-arabic2.woff2") format("woff2");
   unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671;
 }
 
-/* #98 MUHAMMADI QURANIC FONT.ttf */
+/* #11 MUHAMMADI QURANIC FONT.ttf */
 @font-face {
   font-family: "MUHAMMADI QURANIC FONT";
   src: url("../fonts/MUHAMMADI QURANIC FONT.ttf") format("truetype");
   unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+0054,U+0065,U+0069,U+006D,U+0073,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
 }
 
-/* #99 KFGQPC Uthman Taha Naskh Regular.ttf */
+/* #12 NotoNaskhArabic-Regular.ttf */
+@font-face {
+  font-family: "NotoNaskhArabic-Regular";
+  src: url("../fonts/NotoNaskhArabic-Regular.ttf") format("truetype");
+  unicode-range: U+0020,U+002C,U+002E,U+0033,U+00A0,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
+}
+
+/* #13 KFGQPC Uthman Taha Naskh Regular.ttf */
 @font-face {
   font-family: "KFGQPC Uthman Taha Naskh Regular";
   src: url("../fonts/KFGQPC Uthman Taha Naskh Regular.ttf") format("truetype");
   unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0666-0667,U+0670;
 }
 
-/* #100 UthmanTN1.otf */
+/* #14 UthmanTN1.otf */
 @font-face {
   font-family: "UthmanTN1";
   src: url("../fonts/UthmanTN1.otf") format("opentype");
   unicode-range: U+0020,U+0028-002A,U+002C,U+002E,U+0033,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0666-0667,U+0670;
 }
 
-/* #101 UthmanicHafs_V22.ttf */
+/* #15 UthmanicHafs_V22.ttf */
 @font-face {
   font-family: "UthmanicHafs_V22";
   src: url("../fonts/UthmanicHafs_V22.ttf") format("truetype");
   unicode-range: U+0020,U+0028-0029,U+0033,U+00A0,U+060C,U+061F,U+0621,U+0623-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
 }
 
-/* #102 KFGQPC Uthmanic Script HAFS Regular.otf */
+/* #16 KFGQPC Uthmanic Script HAFS Regular.otf */
 @font-face {
   font-family: "KFGQPC Uthmanic Script HAFS Regular";
   src: url("../fonts/KFGQPC Uthmanic Script HAFS Regular.otf") format("opentype");
   unicode-range: U+0020,U+0033,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
 }
 
-/* #103 KFGQPCNastaleeq-Regular.ttf */
+/* #17 KFGQPCNastaleeq-Regular.ttf */
 @font-face {
   font-family: "KFGQPCNastaleeq-Regular";
   src: url("../fonts/KFGQPCNastaleeq-Regular.ttf") format("truetype");
   unicode-range: U+0020,U+0033,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
 }
 
-/* #104 AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf */
+/* #18 AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf */
 @font-face {
   font-family: "AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL";
   src: url("../fonts/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf") format("truetype");
   unicode-range: U+0020,U+0028-0029,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
 }
 
-/* #105 font.ttf */
+/* #19 font.ttf */
 @font-face {
   font-family: "font";
   src: url("../fonts/font.ttf") format("truetype");
   unicode-range: U+0020,U+0028-0029,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
 }
 
-/* #106 Indopak Nastaleeq.ttf */
+/* #20 Indopak Nastaleeq.ttf */
 @font-face {
   font-family: "Indopak Nastaleeq";
   src: url("../fonts/Indopak Nastaleeq.ttf") format("truetype");
   unicode-range: U+0020,U+0028-0029,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
 }
 
-/* #107 me_quran_volt_newmet.ttf */
+/* #21 me_quran_volt_newmet.ttf */
 @font-face {
   font-family: "me_quran_volt_newmet";
   src: url("../fonts/me_quran_volt_newmet.ttf") format("truetype");
   unicode-range: U+0020,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
 }
 
-/* #108 DigitalKhattV2.otf */
+/* #22 DigitalKhattV2.otf */
 @font-face {
   font-family: "DigitalKhattV2";
   src: url("../fonts/DigitalKhattV2.otf") format("opentype");
   unicode-range: U+0020,U+0621-063A,U+0640-0652,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
 }
 
-/* #109 DigitalKhattIndoPak.otf */
+/* #23 DigitalKhattIndoPak.otf */
 @font-face {
   font-family: "DigitalKhattIndoPak";
   src: url("../fonts/DigitalKhattIndoPak.otf") format("opentype");
   unicode-range: U+0020,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6,U+06DA;
 }
 
-/* #110 KacstBook.ttf */
+/* #24 KacstBook.ttf */
 @font-face {
   font-family: "KacstBook";
   src: url("../fonts/KacstBook.ttf") format("truetype");

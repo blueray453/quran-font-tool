@@ -34,7 +34,7 @@ from __future__ import annotations
 import argparse, base64, collections, csv, difflib, hashlib, html, io, json, logging, re, sys, unicodedata as ud
 from datetime import datetime, timedelta
 from pathlib import Path
-__version__ = "2.1.0"
+__version__ = "2.2.0"
 SCRIPT_DIR = Path(__file__).resolve().parent
 logging.getLogger("fontTools").setLevel(logging.ERROR)   # silence font-subsetting chatter
 
@@ -54,8 +54,9 @@ FONT_EXT = {".ttf": ("font/ttf", "truetype"), ".otf": ("font/otf", "opentype"),
             ".woff": ("font/woff", "woff"), ".woff2": ("font/woff2", "woff2")}
 TABS = [("font", "Fonts", "About the font files only. No text needed."),
         ("text", "Text", "About your text only. No fonts needed."),
-        ("both", "Fonts × Text", "About the fonts and the text together.")]
-GROUPS = {"font": "font", "text": "text", "both": "both"}
+        ("both", "Fonts × Text", "About the fonts and the text together."),
+        ("variable", "Variable fonts", "Interactive: move the axes of each variable font, see the result and copy the CSS.")]
+GROUPS = {"font": "font", "text": "text", "both": "both", "variable": "variable"}
 GROUP_KEYS = ("group", "dua", "surah", "chapter", "category")
 
 # ----------------------------------------------------------------------------- characters
@@ -354,6 +355,8 @@ def load_fonts(paths):
                           "win_cmap": any(pl == 3 and en in (1, 10) for pl, en, _ in subs),
                           "colour": [t.strip() for t in ("COLR", "CPAL", "SVG ", "sbix", "CBDT", "CBLC") if t in f],
                           "axes": [(a.axisTag, a.minValue, a.defaultValue, a.maxValue) for a in f["fvar"].axes] if "fvar" in f else [],
+                          "axis_names": {a.axisTag: (nm.getDebugName(a.axisNameID) or a.axisTag) for a in f["fvar"].axes} if "fvar" in f else {},
+                          "instances": [{"name": nm.getDebugName(i.subfamilyNameID) or "?", "coords": dict(i.coordinates)} for i in f["fvar"].instances] if "fvar" in f else [],
                           "mapped_glyphs": len(glyphs_mapped), "declared": declared, "declared_empty": declared_empty, "arab_declared": 13 in bits,
                           "ar_count": sum(1 for c in cm if any(lo <= c <= hi for lo, hi in ARABIC_BLOCKS_RANGES)),
                           "hint_text": " ".join([p.stem, g(1), g(16), g(17), g(4), g(10)]).lower()})
@@ -415,14 +418,44 @@ def _tt(c, f):
         c.cache[key] = (tt, tt.getGlyphSet(), tt.getBestCmap() or {}, tt["hmtx"] if "hmtx" in tt else None)
     return c.cache[key]
 
-def _hb_shape(c, f, text):
-    """Shape text with HarfBuzz: (glyphs that draw something, whether .notdef appears); None if HarfBuzz is not installed."""
-    if hb is None: return None
+def _hb_handle(c, f):
     key = ("hb", f["file"])
     if key not in c.cache:
         tt, gs, _, _ = _tt(c, f)
-        c.cache[key] = (hb.Font(hb.Face(hb.Blob.from_file_path(str(f["path"])))), gs, tt.getGlyphOrder(), {})
-    font, gs, order, memo = c.cache[key]
+        if f["path"].suffix.lower() in (".woff", ".woff2"):       # HarfBuzz cannot read WOFF/WOFF2: give it plain font data
+            plain = TTFont(f["path"], recalcTimestamp=False); plain.flavor = None; buf = io.BytesIO(); plain.save(buf); blob = hb.Blob(buf.getvalue())
+        else: blob = hb.Blob.from_file_path(str(f["path"]))
+        c.cache[key] = (hb.Font(hb.Face(blob)), gs, tt.getGlyphOrder(), {})
+    return c.cache[key]
+
+def _bounds(c, f, gname):
+    memo = c.cache.setdefault(("gb", f["file"]), {})
+    if gname not in memo:
+        try: pen = BoundsPen(_tt(c, f)[1]); _tt(c, f)[1][gname].draw(pen); memo[gname] = pen.bounds
+        except Exception: memo[gname] = None
+    return memo[gname]
+
+def _hb_run(c, f, text):
+    """Shape text and measure it: total advance, highest and lowest ink in font units (mark positioning included). None without HarfBuzz."""
+    if hb is None: return None
+    font, gs, order, _ = _hb_handle(c, f); memo = c.cache.setdefault(("hbr", f["file"]), {})
+    if text in memo: return memo[text]
+    try:
+        buf = hb.Buffer(); buf.add_str(text); buf.guess_segment_properties(); buf.direction = "rtl"; buf.script = "Arab"; buf.language = "ar"
+        hb.shape(font, buf, {}); adv, top, low = 0, None, None
+        for info, pos in zip(buf.glyph_infos, buf.glyph_positions):
+            adv += pos.x_advance; b = _bounds(c, f, order[info.codepoint])
+            if b:
+                t_, l_ = b[3] + pos.y_offset, b[1] + pos.y_offset
+                top = t_ if top is None else max(top, t_); low = l_ if low is None else min(low, l_)
+        memo[text] = {"adv": adv, "top": top, "low": low}
+    except Exception: memo[text] = None
+    return memo[text]
+
+def _hb_shape(c, f, text):
+    """Shape text with HarfBuzz: (glyphs that draw something, whether .notdef appears); None if HarfBuzz is not installed."""
+    if hb is None: return None
+    font, gs, order, memo = _hb_handle(c, f)
     if text in memo: return memo[text]
     try:
         buf = hb.Buffer(); buf.add_str(text); buf.guess_segment_properties(); buf.direction = "rtl"; buf.script = "Arab"; buf.language = "ar"
@@ -466,6 +499,74 @@ def char_state(c, f, ch):
             elif not empty and kind(ch) == "letter" and hm and hm[name][0] == 0: res = ("zero", "")
     memo[ch] = res
     return res
+
+ARABIC_LETTERS = [chr(x) for x in range(0x0621, 0x064B) if x != 0x0640]
+
+def font_metrics(c, f):
+    """Vertical metrics, x-height / cap height, advance widths and Arabic extents, all in font units (divide by upem for em)."""
+    key = ("fm", f["file"])
+    if key in c.cache: return c.cache[key]
+    tt, gs, bcm, hm = _tt(c, f); upem = tt["head"].unitsPerEm; hh = tt["hhea"]; os2 = tt["OS/2"] if "OS/2" in tt else None
+    m = {"upem": upem, "hhea": (hh.ascent, hh.descent, hh.lineGap), "typo": None, "win": None, "use_typo": False, "xh": None, "cap": None,
+         "xh_measured": False, "cap_measured": False, "xavg": None}
+    if os2 is not None:
+        m.update(typo=(os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap), win=(os2.usWinAscent, os2.usWinDescent), use_typo=bool(os2.fsSelection & (1 << 7)),
+                 xh=getattr(os2, "sxHeight", 0) or None, cap=getattr(os2, "sCapHeight", 0) or None, xavg=os2.xAvgCharWidth)
+    def top_of(ch):
+        n = bcm.get(ord(ch)); b = _bounds(c, f, n) if n else None
+        return b[3] if b else None
+    if not m["xh"] and (v := top_of("x")): m["xh"], m["xh_measured"] = v, True
+    if not m["cap"] and (v := top_of("H")): m["cap"], m["cap_measured"] = v, True
+    adv, lows = {}, {}; alef = None
+    for ch in ARABIC_LETTERS:
+        if ord(ch) not in f["cmap"]: continue
+        r = _hb_run(c, f, ch)
+        if r: adv[ch] = r["adv"]; lows[ch] = r["low"]; alef = r["top"] if ch == "\u0627" else alef
+        else:
+            n = bcm.get(ord(ch)); b = _bounds(c, f, n) if n else None
+            if hm and n: adv[ch] = hm[n][0]
+            if b: lows[ch] = b[1]; alef = b[3] if ch == "\u0627" else alef
+    m["adv"] = adv; m["alef_top"] = alef
+    lows = {k: v for k, v in lows.items() if v is not None}
+    m["deepest"] = min(lows.items(), key=lambda kv: kv[1]) if lows else None
+    sp = bcm.get(0x20); m["space"] = hm[sp][0] if hm and sp else None
+    tr = _hb_run(c, f, "\u0640") if 0x640 in f["cmap"] else None; tn = bcm.get(0x640)
+    m["tatweel"] = tr["adv"] if tr else (hm[tn][0] if hm and tn else None)
+    c.cache[key] = m
+    return m
+
+def kerning_info(c, f):
+    """Built-in kerning: pairs in the legacy kern table and in GPOS pair adjustments (explicit pairs and class pairs expanded to glyph pairs)."""
+    key = ("kern", f["file"])
+    if key in c.cache: return c.cache[key]
+    tt = _tt(c, f)[0]; kern_pairs = explicit = expanded = 0; arab_kern = has_feature = False
+    if "kern" in tt:
+        for st in tt["kern"].kernTables: kern_pairs += len(getattr(st, "kernTable", None) or {})
+    if "GPOS" in tt:
+        g = tt["GPOS"].table
+        for lk in (g.LookupList.Lookup if g.LookupList else []):
+            for st in lk.SubTable:
+                typ = lk.LookupType
+                if typ == 9: typ, st = st.ExtensionLookupType, st.ExtSubTable
+                if typ != 2: continue
+                if st.Format == 1: explicit += sum(len(ps.PairValueRecord) for ps in st.PairSet)
+                elif st.Format == 2:
+                    cd1 = st.ClassDef1.classDefs if st.ClassDef1 else {}; cd2 = st.ClassDef2.classDefs if st.ClassDef2 else {}
+                    size1 = collections.Counter(cd1.values()); size2 = collections.Counter(cd2.values())
+                    size1[0] = max(len(st.Coverage.glyphs) - sum(v for k, v in size1.items() if k), 0)
+                    for i1, rec1 in enumerate(st.Class1Record):
+                        for i2, rec2 in enumerate(rec1.Class2Record):
+                            v = rec2.Value1
+                            if i2 and v is not None and any(getattr(v, a_, 0) for a_ in ("XAdvance", "XPlacement", "YPlacement", "YAdvance")): expanded += size1.get(i1, 0) * size2.get(i2, 0)
+        if g.FeatureList:
+            has_feature = any(r.FeatureTag == "kern" for r in g.FeatureList.FeatureRecord)
+            for r in (g.ScriptList.ScriptRecord if g.ScriptList else []):
+                if r.ScriptTag == "arab":
+                    ls = [r.Script.DefaultLangSys] + [x.LangSys for x in r.Script.LangSysRecord]
+                    idx = {i for l in ls if l for i in l.FeatureIndex}
+                    arab_kern = any(g.FeatureList.FeatureRecord[i].FeatureTag == "kern" for i in idx)
+    c.cache[key] = {"kern_table": kern_pairs, "gpos_explicit": explicit, "gpos_class": expanded, "arab_kern": arab_kern, "kern_feature": has_feature}
+    return c.cache[key]
 
 def font_health(c, f):
     """What c.needed looks like in this font: blank (not drawn), fixed / unverified (empty nominal glyph, drawn by shaping), zero width, decomposed."""
@@ -525,7 +626,6 @@ def _strip(t):
         out.append(ch)
     return "".join(out).translate(FOLD)
 
-def skel_light(t): return _strip(t).split()
 def skel_heavy(t): return [w for w in (re.sub("[اءويى]", "", w) for w in _strip(t).split()) if w]
 
 def word_diff(line, ref):
@@ -673,7 +773,7 @@ class Ctx:
     def __init__(s, args, fonts, skipped, rows, weights, gkey=None, corpora=None):
         s.a, s.fonts, s.skipped, s.rows, s.weights, s.gkey = args, fonts, skipped, rows, weights, gkey
         s.corpora = corpora or []
-        s.cache, s.face_css, s.fam = {}, [], {}
+        s.cache, s.face_css, s.fam, s.vfam = {}, [], {}, {}
         s.all_rows = rows
         s.rows = [r for r in rows if r["text"]]
         s.lines = [r["text"] for r in s.rows]; s.ids = [r["id"] for r in s.rows]; s.groups = [r["group"] for r in s.rows]
@@ -762,9 +862,7 @@ class Ctx:
             enc = [f"your text has {la} but this font only has {lb}" for a, b, la, lb in EQUIV if chr(a) in s.needed and a not in cm and b in cm]
             pua = sorted(ch for ch in s.needed if PUA_RE.match(ch))
             if pua and sum(ord(ch) in cm for ch in pua) < len(pua): enc.append(f"your text has {len(pua)} private-use code(s); this font maps {sum(ord(ch) in cm for ch in pua)}")
-            frac_ok = 1 - len(bad_idx) / (len(s.lines) or 1)
-            rating = rating_of(frac_ok, bool(fail), bool(h["decomp"]))
-            res[f["file"]] = {"decomp": h["decomp"], "rating": rating, "fail": fail, "parts": parts, "score": score, "bad_idx": bad_idx, "blank": blank, "zero": zero, "space": sp,
+            res[f["file"]] = {"decomp": h["decomp"], "fail": fail, "parts": parts, "score": score, "bad_idx": bad_idx, "blank": blank, "zero": zero, "space": sp,
                               "nbsp": nb, "fixed": h["fixed"], "unverified": h["unverified"], "shaping": sh, "fit": fit, "fit_detail": fit_detail, "enc": enc, "tot": tot, "ok": ok}
         s.cache["an"] = res
         return res
@@ -854,16 +952,16 @@ def f2(c):
     for f in sorted(c.fonts, key=lambda f: f["file"].lower()):
         lab = embed_label(f["fstype"]); free = lab.startswith("installable")
         sig, cls = licence_signal(f); restricted += cls == "bad"; norecord += sig.startswith("no licence")
-        when = " · ".join(x for x in (f["created"], f["modified"], f"rev {f['revision']}") if x)
+        when = " · ".join(x for x in (f["created"], f["modified"]) if x)
         rows.append([f["file"], f["designer"] or "—", f["manufacturer"] or f["vendor_id"] or "—", when or "—",
                      badge(lab, "ok" if free else "bad" if "restricted" in lab else "warn"), badge(sig, cls),
                      (f["license"] or f["copyright"])[:110] or "—", (f["license_url"] or f["vendor_url"])[:60] or "—"])
     risky = sum(1 for f in c.fonts if not embed_label(f["fstype"]).startswith("installable"))
     return (f"{restricted} font(s) carry a licence that restricts modification (so no subsetting or editing), {risky} carry an embedding restriction flag, and {norecord} have no licence text; read each licence before shipping.",
             "attention" if restricted or risky or norecord else "ok",
-            [T(["Font", "Designer", "Manufacturer / vendor", "Created · modified · revision", "Embedding flags (OS/2 fsType)", "Licence signal", "Licence / copyright text stored in the font", "Licence / vendor URL"], rows),
+            [T(["Font", "Designer", "Manufacturer / vendor", "Created · modified", "Embedding flags (OS/2 fsType)", "Licence signal", "Licence / copyright text stored in the font", "Licence / vendor URL"], rows),
              P("The flags and the licence signal are hints, not legal advice. “Restricts modification” is read from the licence text stored in the font (words such as prohibits modification, alteration, reverse engineering); "
-               "SIL OFL fonts are marked open. Dates and revision help tell two files with the same name apart.")])
+               "SIL OFL fonts are marked open. Dates help tell two files with the same name apart (the version string is in F1).")])
 
 @question("F3", "font", "Which Quranic scripts is each font compatible with, and what kind of text does it expect?", needs_text=False)
 def f3(c):
@@ -903,19 +1001,19 @@ def f4(c):
             [grid, T(["Code", "Mark", "Fonts that lack it"], leg),
              P("Green ✓ = the font maps the mark, red × = it does not. Hover a column head for its code point and name. Which of these marks your text actually uses, and which fonts fail on them, is in C1 and C2.")])
 
-@question("F5", "font", "Will Arabic shaping and mark positioning work (OpenType features), and how tall is a line?", needs_text=False)
+@question("F5", "font", "Will Arabic shaping and mark positioning work (OpenType features)?", needs_text=False)
 def f5(c):
     rows, bad = [], []
     for f in sorted(c.fonts, key=lambda f: f["file"].lower()):
         sh = shaping(f); nb = 0xA0 in f["cmap"]
         if sh["verdict"] != "good" or not nb or 0x20 not in f["cmap"]: bad.append(f["file"])
         rows.append([f["file"], yesno(sh["arab"], "bad"), " ".join(sh["join"]) or "none", " ".join(sh["mark"]) or "none", yesno(sh["mkmk"]),
-                     f"{f['line_h']:.2f} em" if f["line_h"] else "—", yesno(0x20 in f["cmap"], "bad"), yesno(nb), sh["verdict"]])
+                     yesno(0x20 in f["cmap"], "bad"), yesno(nb), sh["verdict"]])
     return (f"{len(c.fonts) - len(bad)} of {len(c.fonts)} fonts have everything checked here." + (f" Missing something: {', '.join(bad)}." if bad else ""),
             "attention" if bad else "ok",
-            [T(["Font", "Arabic script tables", "Joining features", "Mark positioning", "Mark-to-mark", "Natural line height", "Space glyph", "No-break space glyph", "Verdict"], rows),
+            [T(["Font", "Arabic script tables", "Joining features", "Mark positioning", "Mark-to-mark", "Space glyph", "No-break space glyph", "Verdict"], rows),
              P("Features present do not guarantee good output; they show the font was built for Arabic shaping. Without mark-to-mark, stacked marks (shadda + vowel + small alef) may collide. "
-               "Line height is (ascent − descent + line gap) / em from the hhea table: a low value with tall marks can clip them. A missing no-break space makes browsers fall back to another font for that character.")])
+               "Line heights and the other vertical metrics are in F7. A missing no-break space makes browsers fall back to another font for that character.")])
 
 @question("F6", "font", "How is each font built (outlines, colour, variable axes, cmap tables, shaping-only glyphs)?", needs_text=False)
 def f6(c):
@@ -928,18 +1026,69 @@ def f6(c):
         if f["declared_empty"] or not f["arab_declared"]: mism.append(f["file"])
         rows.append([f["file"], f["outline"], f["flavor"], f"{f['weight']} / {f['width']}", " ".join(f"({a},{b},f{c_})" for a, b, c_ in f["cmap_subs"]),
                      yesno(f["win_cmap"], "bad"), badge(" ".join(f["colour"]), "info") if f["colour"] else "none",
-                     ", ".join(f"{t} {lo:g}–{hi:g}" for t, lo, _, hi in f["axes"]) or "none",
-                     f"{f['glyphs']:,} / {f['mapped_glyphs']:,} / {100 * only // max(f['glyphs'], 1)}%", yesno(f["arab_declared"]),
+                     badge("variable: " + ", ".join(t for t, *_ in f["axes"]), "info") if f["axes"] else "none",
+                     f"{only:,} ({100 * only // max(f['glyphs'], 1)}%)", yesno(f["arab_declared"]),
                      ", ".join(f["declared_empty"][:3]) or "—"])
     ans = (f"{len(colour)} colour font(s)" + (f" ({', '.join(colour)})" if colour else "") + f", {len(var)} variable font(s), "
            f"{len(win_missing)} without a Windows Unicode cmap" + (f" ({', '.join(win_missing)})" if win_missing else "") +
            f"; {len(mism)} font(s) whose OS/2 Unicode-range bits disagree with their character map.")
     return (ans, "attention" if win_missing or mism else "info",
-            [T(["Font", "Outlines", "Container", "Weight / width", "cmap tables (platform, encoding, format)", "Windows Unicode cmap", "Colour tables", "Variable axes",
-                "Glyphs: total / in cmap / shaping-only", "OS/2 declares Arabic", "Declared ranges with no characters"], rows),
+            [T(["Font", "Outlines", "Container", "Weight / width", "cmap tables (platform, encoding, format)", "Windows Unicode cmap", "Colour tables", "Variable",
+                "Shaping-only glyphs (not in cmap)", "OS/2 declares Arabic", "Declared ranges with no characters"], rows),
              P("Browsers need a Windows Unicode cmap (3,1) or (3,10). Colour tables (COLR/CPAL, SVG, bitmap) draw coloured signs only where the application supports them, and monochrome elsewhere. "
                "“Shaping-only” glyphs have no character of their own (ligatures, joined forms, mark variants): a font with a high share needs a real shaping engine, as DigitalKhatt does. "
+               "Axes, defaults and named instances of variable fonts, with live sliders, are in the Variable fonts tab. "
                "OS/2 Unicode-range bits are what the font claims; a claimed range with no mapped character, or Arabic not claimed at all, can mislead font selection.")])
+
+EM = lambda v, u: f"{v / u:.3f}"
+
+@question("F7", "font", "How tall is each font? (vertical metrics, x-height, cap height, line height and the Arabic extents)", needs_text=False)
+def f7(c):
+    rows, differ, measured, neither = [], [], [], []
+    for f in sorted(c.fonts, key=lambda f: f["file"].lower()):
+        m = font_metrics(c, f); u = m["upem"]; ha, hd, hg = m["hhea"]
+        lh = [(ha - hd + hg) / u, (m["typo"][0] - m["typo"][1] + m["typo"][2]) / u if m["typo"] else None, (m["win"][0] + m["win"][1]) / u if m["win"] else None]
+        vals = [v for v in lh if v is not None]; agree = max(vals) - min(vals) <= 0.05
+        if not agree: differ.append(f["file"])
+        xh = "—" if not m["xh"] else EM(m["xh"], u) + (" (measured)" if m["xh_measured"] else "")
+        cap = "—" if not m["cap"] else EM(m["cap"], u) + (" (measured)" if m["cap_measured"] else "")
+        if not m["xh"] and not m["cap"]: neither.append(f["file"])
+        if m["xh_measured"] or m["cap_measured"]: measured.append(f["file"])
+        trio = " / ".join("—" if v is None else f"{v:.2f}" for v in lh)
+        rows.append([f["file"], f"{u:,}", xh, cap, f"{ha / u:.2f} / {hd / u:.2f} / {hg / u:.2f}",
+                     "—" if not m["typo"] else f"{m['typo'][0] / u:.2f} / {m['typo'][1] / u:.2f} / {m['typo'][2] / u:.2f}",
+                     "—" if not m["win"] else f"{m['win'][0] / u:.2f} / {m['win'][1] / u:.2f}", yesno(m["use_typo"]),
+                     Html(trio, f"<span class='{'okt' if agree else 'wt'}'>{trio}</span>"),
+                     "—" if m["alef_top"] is None else EM(m["alef_top"], u), "—" if not m["deepest"] else f"{m['deepest'][1] / u:.3f} ({m['deepest'][0]})"])
+    ans = (f"Line height differs between the hhea, typo and win metrics in {len(differ)} of {len(c.fonts)} fonts"
+           + (f" ({short_list(differ, 6)}): browsers and operating systems pick different sets, so the same font can space lines differently." if differ else ".")
+           + f" {len(measured)} font(s) have no x-height or cap height in OS/2 and were measured from the glyphs; {len(neither)} have neither (no Latin letters).")
+    return (ans, "attention" if differ else "ok",
+            [T(["Font", "Units per em", "x-height", "Cap height", "hhea ascender / descender / gap", "Typo ascender / descender / gap", "Win ascent / descent",
+                "Uses typo metrics", "Line height hhea / typo / win", "Alef height", "Deepest letter below baseline"], rows),
+             P("All values are in em (font units ÷ units per em). x-height and cap height come from OS/2 (sxHeight, sCapHeight); where they are missing they are measured from the glyphs x and H, and “—” means the font has no Latin letters. "
+               "Arabic has no x-height: the alef height is the analogue of the cap height, and the deepest letter (measured after shaping) shows how far letters hang below the baseline. "
+               "Line height = ascender − descender + gap. Browsers use hhea (macOS, Linux), or typo when “Uses typo metrics” is set, or win (Windows); when the three differ the same font gets different line spacing on different systems. "
+               "How much line height your text really needs is in C7.")])
+
+@question("F8", "font", "How wide is each font, and does it kern? (advance widths and built-in kerning pairs)", needs_text=False)
+def f8(c):
+    rows, none_ar = [], []
+    for f in sorted(c.fonts, key=lambda f: f["file"].lower()):
+        m = font_metrics(c, f); k = kerning_info(c, f); u = m["upem"]; adv = m["adv"]
+        mean = sum(adv.values()) / len(adv) / u if adv else None
+        lo = min(adv.items(), key=lambda kv: kv[1]) if adv else None; hi = max(adv.items(), key=lambda kv: kv[1]) if adv else None
+        total = k["gpos_explicit"] + k["gpos_class"]
+        if not k["arab_kern"]: none_ar.append(f["file"])
+        rows.append([f["file"], EM(m["xavg"], u) if m["xavg"] else "—", f"{mean:.3f}" if mean else "—", f"{lo[1] / u:.3f} ({lo[0]})" if lo else "—", f"{hi[1] / u:.3f} ({hi[0]})" if hi else "—",
+                     EM(m["space"], u) if m["space"] is not None else "—", EM(m["tatweel"], u) if m["tatweel"] is not None else "—",
+                     f"{k['kern_table']:,}", f"{total:,}" + (f" ({k['gpos_explicit']:,} + {k['gpos_class']:,})" if total else ""), yesno(k["arab_kern"])])
+    return (f"{len(c.fonts) - len(none_ar)} of {len(c.fonts)} fonts have a kern feature for the Arabic script" + (f"; without: {short_list(none_ar, 8)}" if none_ar else "") + ".",
+            "info", [T(["Font", "OS/2 average char width", "Mean letter advance", "Narrowest letter", "Widest letter", "Space", "Tatweel", "kern table pairs",
+                        "GPOS pairs (explicit + class pairs expanded)", "Kerning for Arabic"], rows),
+                     P("Widths are in em. Letter advances are the isolated forms of the 36 basic Arabic letters measured after shaping (HarfBuzz; from the glyph table without it). "
+                       "Kerning pairs are counted in the legacy kern table and in GPOS pair-adjustment lookups (class-based pairs are expanded to glyph pairs). "
+                       "“Kerning for Arabic” says whether the kern feature is switched on for the Arabic script; most Arabic fonts do their spacing through joining and mark positioning instead, so “no” is common and not an error.")])
 
 # ============================================================================= TEXT TAB (no fonts needed)
 def ids_where(c, pred): return [c.ids[i] for i, l in enumerate(c.lines) if pred(l)]
@@ -1051,15 +1200,10 @@ def t2(c):
         return Html(f"{i}: {excerpt(t, sp)[0]}", f"<span class='lid'>{html.escape(i)}</span> <span class='ar'>{ctx_html(t, sp)}</span>")
     rows = [[LINE_LABEL[t], f"{len(ids):,}", "(the majority)" if t == dom and len(by) > 1 else fmt_ids(ids, 12), example(ids[0])]
             for t, ids in sorted(by.items(), key=lambda x: -len(x[1]))]
-    sig = collections.defaultdict(lambda: [0, []])
-    for ch, k in c.counter.items():
-        tag = "Uthmani sign" if ch in "\u0671\u0640\u06E5\u06E6\u06DF" else "IndoPak sign" if (ch in "\u06E1\u0615\u0656\u0657\u06E4کیہھے" or PUA_RE.match(ch)) else None
-        if tag: sig[(ch, tag)] = [k, c.char_ids[ch]]
-    sig_rows = [[f"{show_ch(ch)} {cp(ch)}", tag, f"{k:,}", fmt_ids(ids, 8)] for (ch, tag), (k, ids) in sorted(sig.items(), key=lambda x: -x[1][0])]
     minor = [LINE_LABEL[t] + f" ({len(ids)})" for t, ids in by.items() if t != dom and t in ("uthmani", "indopak", "mixed")]
     ans = f"{names[v]} ({conf})." + (f" Lines that differ from the rest: {', '.join(minor)}; check them in C1." if minor else "")
-    blocks = [T(["Line type", "Lines", "Line IDs", "First example (Uthmani signs violet, IndoPak signs magenta)"], rows), T(["Signature character", "Script it points to", "Uses", "Line IDs"], sig_rows or [["none found", "–", "0", "–"]]),
-              P("Many verses are spelled identically in Uthmani and Imlaei, so a single short line cannot be told apart; longer passages and reference matching are more reliable.")]
+    blocks = [T(["Line type", "Lines", "Line IDs", "First example (Uthmani signs violet, IndoPak signs magenta)"], rows),
+              P("Many verses are spelled identically in Uthmani and Imlaei, so a single short line cannot be told apart; longer passages and reference matching are more reliable. Which signs point to which script is listed per character in T3.")]
     if c.corpora:
         rm = c.ref_matches(); tiers = collections.Counter(m["tier"] for m in rm); rows_m = []
         for m in rm:
@@ -1201,7 +1345,6 @@ def c1(c):
         p = a["parts"]
         chip = lambda label, v: f"<span class='chip {'good' if v >= .95 else 'mid' if v >= .7 else 'low'}'>{label} {int(v * 100 + 1e-9)}%</span>"
         chips = "".join(chip(lab, p[b]) for b, lab in (("letters", "Arabic letters"), ("marks", "Arabic marks"), ("other", "non-Arabic")) if p[b] is not None)
-        chips = f"<span class='chip {'good' if a['rating'].startswith('Full') else 'low' if a['rating'] == 'Poor' else 'mid'}'>{html.escape(a['rating'])}</span>" + chips
         for cc in (c.corpus_cov() if c.has_refs() else []):
             rr = cc["rows"][f["file"]]["rating"]
             chips += f"<span class='chip {'good' if rr.startswith('Full') else 'low' if rr == 'Poor' else 'mid'}' title='Whole reference text: {html.escape(cc['corpus'].label)}'>Qur'an {html.escape(cc['corpus'].short)}: {html.escape(rr)}</span>"
@@ -1212,7 +1355,7 @@ def c1(c):
         bad_set = set(a["bad_idx"])
         strip = ("<div class='striplab'>Where it fails in your text: one tick per line in file order, red = the font cannot render that line completely</div><div class='strip'>"
                  + "".join(f"<i class='f' title='{html.escape(c.ids[i])}'></i>" if i in bad_set else "<i></i>" for i in range(len(c.lines))) + "</div>")
-        lb.append((rank, f["file"], score, cls, len(c.lines) - len(bad_set), len(a["fail"]), a["rating"]))
+        lb.append((rank, f["file"], score, cls, len(c.lines) - len(bad_set), len(a["fail"])))
         qa = font_qa(c, f, a)
         dl = "".join(f"<dt>{html.escape(q)}</dt><dd class='{st}'>" + ("<ul>" + "".join(f"<li>{ar_html(x)}</li>" for x in ans) + "</ul>" if len(ans) > 1 else ar_html(ans[0])) + "</dd>" for q, st, ans in qa)
         cards.append(f"<article class='fcard {cls}' id='fc-{rank}'><header><span class='rank'>#{rank}</span><span class='fname'>{html.escape(f['file'])}</span>"
@@ -1222,16 +1365,16 @@ def c1(c):
                   + (f"Sample lines: {', '.join(c.ids[i] for i, _ in picks)}\n\n" if picks else "\n")
                   + "\n".join(f"- **{q}** " + (" ".join(ans) if len(ans) == 1 else "\n  - " + "\n  - ".join(ans)) for q, _, ans in qa) + "\n")
         data.append({"rank": rank, "file": f["file"], "score": round(score, 2), "parts": {k: (None if v is None else round(v, 4)) for k, v in p.items()},
-                     "rating": a["rating"], "drawn_via_decomposition": a["decomp"], "lines_ok": len(c.lines) - len(a["bad_idx"]), "lines_failing": [c.ids[i] for i in a["bad_idx"]], "same_font_as": same or [],
+                     "drawn_via_decomposition": a["decomp"], "lines_ok": len(c.lines) - len(a["bad_idx"]), "lines_failing": [c.ids[i] for i in a["bad_idx"]], "same_font_as": same or [],
                      "not_rendered": [{"char": ch, "code": cp(ch), "name": cname(ch), "severity": severity(ch), "reason": why, "uses": c.needed[ch], "lines": c.char_ids[ch]} for ch, why in sorted(a["fail"].items(), key=lambda x: ord(x[0]))],
                      "encoding_issues": a["enc"], "answers": [{"question": q, "status": st, "answer": ans} for q, st, ans in qa]})
     wrows = [[WLABEL[k], str(v)] for k, v in c.weights.items()]
     board = ("<div class='lb'>" + "".join(
         f"<a class='lbrow' href='#fc-{r}'><span class='rank'>#{r}</span><span class='lbn'>{html.escape(n)}</span>"
         f"<span class='lbbar'><i class='{k}' style='width:{sc:.1f}%'></i></span><span class='lbs {k}'>{sc:.1f}</span>"
-        f"<span class='lbi'>{rt} · {lo:,}/{len(c.lines):,} lines · {nf} character(s) not rendered</span></a>" for r, n, sc, k, lo, nf, rt in lb) + "</div>")
-    board_md = "| # | Font | Score | Rating | Lines rendered | Characters not rendered |\n|---|---|---|---|---|---|\n" + "\n".join(
-        f"| {r} | {n} | {sc:.1f} | {rt} | {lo}/{len(c.lines)} | {nf} |" for r, n, sc, k, lo, nf, rt in lb)
+        f"<span class='lbi'>{lo:,}/{len(c.lines):,} lines · {nf} character(s) not rendered</span></a>" for r, n, sc, k, lo, nf in lb) + "</div>")
+    board_md = "| # | Font | Score | Lines rendered | Characters not rendered |\n|---|---|---|---|---|\n" + "\n".join(
+        f"| {r} | {n} | {sc:.1f} | {lo}/{len(c.lines)} | {nf} |" for r, n, sc, k, lo, nf in lb)
     full = sum(1 for f in c.fonts if not an[f["file"]]["fail"]); noblock = sum(1 for f in c.fonts if not any(severity(ch) == "blocking" for ch in an[f["file"]]["fail"]))
     top = ranked[:3]
     ans = (f"Best fit: {top[0]['file']} ({an[top[0]['file']]['score']:.1f}/100)" + (f", then {top[1]['file']} ({an[top[1]['file']]['score']:.1f})" if len(top) > 1 else "")
@@ -1320,7 +1463,8 @@ def c3(c):
             g = str(c.groups[i]); byg[g][0] += 1
             nbad = sum(1 for f in c.fonts if i in sets[f["file"]]); byg[g][1] += nbad > 0; byg[g][2] = max(byg[g][2], nbad)
         grows = [[g, f"{v[0]}", f"{v[1]}", f"{v[2]} of {N}"] for g, v in sorted(byg.items(), key=lambda x: (-x[1][1], x[0])) if v[1]]
-        blocks.append(T([c.gkey.capitalize(), "Lines", "Lines that fail somewhere", "Most fonts failing on one line"], grows))
+        if grows and len(rows) >= 2 * len(grows):     # worthwhile only if groups hold several failing lines (surahs, not one-line duas)
+            blocks.append(T([c.gkey.capitalize(), "Lines", "Lines that fail somewhere", "Most fonts failing on one line"], grows))
     return ans, "attention", blocks, data
 
 @question("C4", "both", "Which fonts should I combine to cover all of my text?")
@@ -1342,8 +1486,11 @@ def css_font_blocks(c, order, src_prefix, mode, gap, excl):
             cps = {ord(ch) for ch in c.needed if ord(ch) in f["cmap"]} | {x for x in (0x20, 0xA0) if x in f["cmap"]}
         else: cps = set(f["cmap"])
         fmt = FONT_EXT[f["path"].suffix.lower()][1]; fam = re.sub(r'["\\]', "", f["path"].stem)
+        ax = {t: (lo, hi) for t, lo, _, hi in f.get("axes", [])}; extra = ""
+        if "wght" in ax and ax["wght"][0] < ax["wght"][1]: extra += f"  font-weight: {ax['wght'][0]:g} {ax['wght'][1]:g};\n"
+        if "wdth" in ax and ax["wdth"][0] < ax["wdth"][1]: extra += f"  font-stretch: {ax['wdth'][0]:g}% {ax['wdth'][1]:g}%;\n"
         rules.append((f, ranges(cps, gap, excl), len(cps),
-                      f'/* #{rank} {f["file"]} */\n@font-face {{\n  font-family: "{fam}";\n  src: url("{src_prefix}{f["file"]}") format("{fmt}");\n  unicode-range: {ranges(cps, gap, excl)};\n}}'))
+                      f'/* #{rank} {f["file"]}{" (variable font)" if ax else ""} */\n@font-face {{\n  font-family: "{fam}";\n  src: url("{src_prefix}{f["file"]}") format("{fmt}");\n{extra}  unicode-range: {ranges(cps, gap, excl)};\n}}'))
     return rules
 
 @question("C5", "both", "What is the @font-face / unicode-range for each font?")
@@ -1351,10 +1498,9 @@ def c5(c):
     order = c.ranked(); a = c.a
     rules = css_font_blocks(c, order, a.css_src, a.css_range, a.merge_gap, a.exclude_pua)
     c.cache["css"] = "\n\n".join(r[3] for r in rules)
-    rows = [[f["file"], f"{n:,}", f"{len(f['cmap']):,}", ur[:90] + ("…" if len(ur) > 90 else "")] for f, ur, n, _ in rules]
     what = "your text only (plus space and no-break space)" if a.css_range == "text" and c.has_text() else "the whole font"
     return (f"Ready-to-paste @font-face rules for all {len(rules)} fonts, best first, are in fonts.css (unicode-range limited to {what}); the rule for the best font is shown below.", "info",
-            [T(["Font", "Code points in the range", "Code points in the whole font", "unicode-range (start)"], rows), CODE(rules[0][3]),
+            [CODE(rules[0][3]),
              P(f"Options: --css-range text|font (what the range covers), --merge-gap N (merge ranges separated by at most N code points, fewer but coarser ranges), --exclude-pua (drop private-use code points), "
                f"--css-src PREFIX (url prefix, now “{a.css_src}”). The same rules for every font are in fonts.css.")])
 
@@ -1421,6 +1567,162 @@ def c6(c):
     nofull = any(not any(R["rating"].startswith("Full") for R in cc["rows"].values()) for cc in c.corpus_cov())
     return "; ".join(heads) + ".", "attention" if nofull else "info", blocks, data
 
+@question("C7", "both", "How much space does each font need for my text? (line width and the line height its marks require)")
+def c7(c):
+    if hb is None: return "Skipped: measuring shaped text needs uharfbuzz (pip install uharfbuzz).", "skipped", []
+    rows, data, tight = [], [], []
+    for f in c.ranked():
+        m = font_metrics(c, f); u = m["upem"]; widths, chars, top, low = [], 0, (None, None), (None, None)
+        for i, l in enumerate(c.lines):
+            r = _hb_run(c, f, l)
+            if not r: continue
+            widths.append((r["adv"] / u, c.ids[i])); chars += sum(1 for ch in l if ud.category(ch)[0] not in "MC")
+            if r["top"] is not None and (top[0] is None or r["top"] > top[0]): top = (r["top"], c.ids[i])
+            if r["low"] is not None and (low[0] is None or r["low"] < low[0]): low = (r["low"], c.ids[i])
+        if not widths: continue
+        total = sum(w for w, _ in widths); widest = max(widths); ha, hd, hg = m["hhea"]; nat = (ha - hd + hg) / u
+        need = ((top[0] - low[0]) / u) if top[0] is not None and low[0] is not None else None
+        fits = need is None or nat >= need
+        if not fits: tight.append(f["file"])
+        rows.append([f["file"], f"{total / chars:.3f}", f"{total / len(widths):.1f}", f"{widest[0]:.1f} ({widest[1]})",
+                     "—" if top[0] is None else f"{top[0] / u:.3f} ({top[1]})", "—" if low[0] is None else f"{low[0] / u:.3f} ({low[1]})",
+                     "—" if need is None else f"{need:.2f}", f"{nat:.2f}", badge("fits", "ok") if fits else badge("too tight", "bad")])
+        data.append({"font": f["file"], "em_per_letter": round(total / chars, 4), "avg_line_em": round(total / len(widths), 2), "widest_line": widest[1],
+                     "tallest_ink_em": None if top[0] is None else round(top[0] / u, 3), "lowest_ink_em": None if low[0] is None else round(low[0] / u, 3),
+                     "safe_line_height_em": None if need is None else round(need, 3), "natural_line_height_em": round(nat, 3), "fits": fits})
+    by_w = sorted(data, key=lambda d: d["em_per_letter"])
+    ans = (f"Narrowest for your text: {by_w[0]['font']} ({by_w[0]['em_per_letter']:.2f} em per letter); widest: {by_w[-1]['font']} ({by_w[-1]['em_per_letter']:.2f})."
+           + (f" The font's natural line height is smaller than your text needs in {len(tight)} font(s) ({short_list(tight, 5)}): marks of neighbouring lines can overlap unless you set a larger line-height." if tight else " Every font's natural line height is enough for your text."))
+    return (ans, "attention" if tight else "info",
+            [T(["Font", "Width per letter (em, marks not counted)", "Average line width (em)", "Longest line (em, ID)", "Tallest ink above baseline (em, line)", "Lowest ink below baseline (em, line)",
+                "Line height your text needs (em)", "Natural line height (hhea, em)", "Natural line height enough?"], rows),
+             P("Every line of your text is shaped with each font (HarfBuzz, right-to-left Arabic), so joining, kerning and mark positioning are included. Widths are the total advance in em. "
+               "“Line height your text needs” = highest ink above the baseline − lowest ink below it, over all lines: with a smaller line-height, marks of one line can touch the next. "
+               "The natural line height is what browsers use for line-height: normal (hhea; see F7 for the other metric sets).")], data)
+
+# ============================================================================= VARIABLE FONTS TAB
+AXIS_FALLBACK = {"wght": "Weight", "wdth": "Width", "ital": "Italic", "slnt": "Slant", "opsz": "Optical size"}
+def axis_step(lo, hi):
+    span = hi - lo
+    return 1 if span >= 50 else 0.5 if span >= 20 else 0.1 if span >= 2 else 0.01
+
+def embed_variable(c, f):
+    """Embed the whole variable font (woff2) so the sliders work on any text; very large fonts are cut to Arabic, ASCII and your text."""
+    if f["file"] in c.vfam: return c.vfam[f["file"]]
+    fam = f"V{len(c.vfam)}"; c.vfam[f["file"]] = fam
+    try:
+        if f["size"] > 2_000_000:
+            o = ftsubset.Options(); o.layout_features = ["*"]; o.flavor = "woff2"; o.notdef_outline = True; o.name_IDs = [1, 2]
+            font = ftsubset.load_font(str(f["path"]), o); ss = ftsubset.Subsetter(o)
+            ss.populate(unicodes=set(range(0x20, 0x7F)) | {x for lo, hi in ARABIC_BLOCKS_RANGES for x in range(lo, hi + 1)} | {ord(ch) for ch in c.needed})
+            ss.subset(font); buf = io.BytesIO(); ftsubset.save_font(font, buf, o)
+        else:
+            tt = TTFont(f["path"], recalcTimestamp=False); tt.flavor = "woff2"; buf = io.BytesIO(); tt.save(buf)     # keep the font's own modified date: reproducible reports
+        data, mime, fmt = buf.getvalue(), "font/woff2", "woff2"
+    except Exception:
+        data = f["path"].read_bytes(); mime, fmt = FONT_EXT[f["path"].suffix.lower()]
+    ax = {t: (lo, hi) for t, lo, _, hi in f["axes"]}; desc = ""
+    if "wght" in ax and ax["wght"][0] < ax["wght"][1]: desc += f"font-weight:{ax['wght'][0]:g} {ax['wght'][1]:g};"
+    if "wdth" in ax and ax["wdth"][0] < ax["wdth"][1]: desc += f"font-stretch:{ax['wdth'][0]:g}% {ax['wdth'][1]:g}%;"
+    c.face_css.append(f"@font-face{{font-family:'{fam}';src:url(data:{mime};base64,{base64.b64encode(data).decode()}) format('{fmt}');{desc}}}")
+    return fam
+
+VF_JS = r"""
+(function(){
+const D=JSON.parse(document.getElementById('vfdata').textContent), root=document.getElementById('vfroot');
+const fmt=v=>String(Math.round(v*100)/100), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PROP={wght:'font-weight',wdth:'font-stretch'};
+const settings=(f,v)=>f.axes.map(a=>'"'+a.tag+'" '+fmt(v[a.tag])).join(', ');
+function cssText(f,v,low){
+  const ax={}; f.axes.forEach(a=>ax[a.tag]=a);
+  const face=['  font-family: "'+f.family+'";','  src: url("'+f.src+'") format("'+f.fmt+'");'];
+  if(ax.wght&&ax.wght.min<ax.wght.max) face.push('  font-weight: '+fmt(ax.wght.min)+' '+fmt(ax.wght.max)+';');
+  if(ax.wdth&&ax.wdth.min<ax.wdth.max) face.push('  font-stretch: '+fmt(ax.wdth.min)+'% '+fmt(ax.wdth.max)+'%;');
+  const rule=['  font-family: "'+f.family+'";'], rest=[];
+  f.axes.forEach(a=>{
+    if(!low&&a.tag==='wght'&&a.min<a.max) rule.push('  font-weight: '+fmt(v.wght)+';');
+    else if(!low&&a.tag==='wdth'&&a.min<a.max) rule.push('  font-stretch: '+fmt(v.wdth)+'%;');
+    else rest.push('"'+a.tag+'" '+fmt(v[a.tag]));
+  });
+  if(rest.length) rule.push('  font-variation-settings: '+rest.join(', ')+';');
+  return '/* '+f.file+' (variable font) */\n@font-face {\n'+face.join('\n')+'\n}\n\n.sample {\n'+rule.join('\n')+'\n}';
+}
+async function copyText(t,btn){
+  try{ await navigator.clipboard.writeText(t); }
+  catch(e){ const x=document.createElement('textarea'); x.value=t; document.body.appendChild(x); x.select(); document.execCommand('copy'); x.remove(); }
+  const old=btn.textContent; btn.textContent='Copied ✓'; setTimeout(()=>btn.textContent=old,1500);
+}
+D.fonts.forEach(f=>{
+  const vals={}; f.axes.forEach(a=>vals[a.tag]=a.def); const low={v:false};
+  const el=document.createElement('article'); el.className='vf';
+  const rows=f.axes.map(a=>'<tr><td><b>'+esc(a.name)+'</b> <span class="muted">'+a.tag+'</span></td><td>'+fmt(a.min)+'</td><td>'+fmt(a.def)+'</td><td>'+fmt(a.max)+'</td>'+
+    '<td class="muted">'+(PROP[a.tag]||'font-variation-settings')+'</td><td class="vfctl"><input type="range" data-t="'+a.tag+'" min="'+a.min+'" max="'+a.max+'" step="'+a.step+'" value="'+a.def+'">'+
+    '<input type="number" data-n="'+a.tag+'" min="'+a.min+'" max="'+a.max+'" step="'+a.step+'" value="'+a.def+'"><button class="mini" data-r="'+a.tag+'">reset</button></td></tr>').join('');
+  el.innerHTML='<header><span class="fname">'+esc(f.file)+'</span><span class="muted">'+esc(f.meta)+'</span></header>'+
+    '<div class="scroll"><table><thead><tr><th>Axis</th><th>Min</th><th>Default</th><th>Max</th><th>CSS property</th><th>Move it</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+    '<div class="vfbar"><label>Sample <select class="vsel">'+D.lines.map((l,i)=>'<option value="'+i+'">'+esc(l.id)+'</option>').join('')+'</select></label>'+
+    '<label>Size <input class="vsize" type="range" min="16" max="120" value="44"></label><label>Line height <input class="vlh" type="range" min="1" max="3" step="0.05" value="'+f.natural+'"><span class="vlhv"></span></label>'+
+    '<button class="mini" data-nat="1" title="line-height: normal (hhea)">natural</button><label><input class="vlow" type="checkbox"> font-variation-settings for every axis</label>'+
+    '<button class="mini" data-all="1">reset all</button></div>'+
+    '<div class="vfprev ar" contenteditable="true" spellcheck="false" dir="rtl" style="font-family:\''+f.face+'\',serif"></div>'+
+    '<div class="vfcss"><pre></pre><button class="copy">Copy CSS</button></div>'+
+    (f.instances.length?'<div class="vfinh">Named instances (click one to set the sliders)</div><div class="vfstrip"></div>':'');
+  const prev=el.querySelector('.vfprev'), pre=el.querySelector('pre'), sel=el.querySelector('.vsel'), lhv=el.querySelector('.vlhv');
+  prev.textContent=D.lines[0].text;
+  function apply(){
+    prev.style.fontVariationSettings=settings(f,vals); prev.style.fontSize=el.querySelector('.vsize').value+'px'; prev.style.lineHeight=el.querySelector('.vlh').value;
+    lhv.textContent=el.querySelector('.vlh').value; pre.textContent=cssText(f,vals,low.v);
+    f.axes.forEach(a=>{el.querySelector('[data-t="'+a.tag+'"]').value=vals[a.tag]; el.querySelector('[data-n="'+a.tag+'"]').value=vals[a.tag];});
+  }
+  function setv(tag,v){const a=f.axes.find(x=>x.tag===tag); v=parseFloat(v); if(isNaN(v)) return; vals[tag]=Math.min(a.max,Math.max(a.min,v)); apply();}
+  el.querySelectorAll('input[data-t]').forEach(i=>i.addEventListener('input',()=>setv(i.dataset.t,i.value)));
+  el.querySelectorAll('input[data-n]').forEach(i=>i.addEventListener('change',()=>setv(i.dataset.n,i.value)));
+  el.querySelectorAll('button[data-r]').forEach(b=>b.addEventListener('click',()=>setv(b.dataset.r,f.axes.find(x=>x.tag===b.dataset.r).def)));
+  el.querySelector('[data-all]').addEventListener('click',()=>{f.axes.forEach(a=>vals[a.tag]=a.def);apply();});
+  el.querySelector('[data-nat]').addEventListener('click',()=>{el.querySelector('.vlh').value=f.natural;apply();});
+  el.querySelector('.vsize').addEventListener('input',apply); el.querySelector('.vlh').addEventListener('input',apply);
+  el.querySelector('.vlow').addEventListener('change',e=>{low.v=e.target.checked;apply();});
+  sel.addEventListener('change',()=>{prev.textContent=D.lines[sel.value].text;});
+  el.querySelector('.copy').addEventListener('click',e=>copyText(pre.textContent,e.target));
+  const strip=el.querySelector('.vfstrip');
+  if(strip) f.instances.forEach(inst=>{
+    const row=document.createElement('div'); row.className='vfi';
+    const label=inst.name+' · '+f.axes.map(a=>a.tag+' '+fmt(inst.coords[a.tag]!==undefined?inst.coords[a.tag]:a.def)).join(', ');
+    const iv={}; f.axes.forEach(a=>iv[a.tag]=inst.coords[a.tag]!==undefined?inst.coords[a.tag]:a.def);
+    row.innerHTML='<span class="vil">'+esc(label)+'</span><span class="ar vis" style="font-family:\''+f.face+'\',serif">'+esc(D.lines[0].text.slice(0,70))+'</span>';
+    row.querySelector('.vis').style.fontVariationSettings=settings(f,iv);
+    row.addEventListener('click',()=>{f.axes.forEach(a=>vals[a.tag]=iv[a.tag]);apply();}); strip.appendChild(row);
+  });
+  root.appendChild(el); apply();
+});
+})();
+"""
+
+@question("V1", "variable", "What axes does each variable font have, and how does it look when I change them?", needs_text=False)
+def v1(c):
+    vfs = [f for f in sorted(c.fonts, key=lambda f: f["file"].lower()) if f["axes"]]
+    if not vfs: return None
+    picks = [i for i, _ in c.common_samples()] if c.has_text() and c.a.samples > 0 else list(range(min(6, len(c.lines))))
+    lines = [{"id": c.ids[i], "text": c.lines[i]} for i in (picks or range(min(6, len(c.lines))))] or [{"id": "sample", "text": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"}]
+    payload, md, data = [], [], []
+    for f in vfs:
+        fam = embed_variable(c, f); m = font_metrics(c, f); u = m["upem"]; ha, hd, hg = m["hhea"]; fmt = FONT_EXT[f["path"].suffix.lower()][1]
+        axes = [{"tag": t, "name": f["axis_names"].get(t) or AXIS_FALLBACK.get(t, t), "min": lo, "def": d, "max": hi, "step": axis_step(lo, hi)} for t, lo, d, hi in f["axes"]]
+        payload.append({"face": fam, "family": re.sub(r'["\\\\]', "", f["path"].stem), "file": f["file"], "src": c.a.css_src + f["file"], "fmt": fmt, "axes": axes, "instances": f["instances"],
+                        "natural": round((ha - hd + hg) / u, 2), "meta": f"{f['family'] or f['full']} · {f['version'] or 'version unknown'} · {f['glyphs']:,} glyphs · {f['size'] / 1024:.0f} KB"})
+        md.append(f"### {f['file']}\n\n| Axis | Tag | Min | Default | Max |\n|---|---|---|---|---|\n" + "\n".join(f"| {a['name']} | {a['tag']} | {a['min']:g} | {a['def']:g} | {a['max']:g} |" for a in axes)
+                  + ("\n\nNamed instances: " + ", ".join(i["name"] for i in f["instances"]) if f["instances"] else "") + "\n")
+        data.append({"font": f["file"], "axes": axes, "named_instances": f["instances"]})
+    blob = json.dumps({"fonts": payload, "lines": lines}, ensure_ascii=False).replace("<", "\\u003c")
+    html_ = ("<p class='muted'>Move an axis to see the font change; click a named instance to jump to it; edit the sample text directly. “Copy CSS” copies the @font-face and the rule for the current values "
+             "(weight and width become font-weight and font-stretch, other axes font-variation-settings; tick the box to use font-variation-settings for every axis). "
+             "The font is embedded here, the copied CSS points to <code>" + html.escape(c.a.css_src) + "&lt;file&gt;</code> (change it with --css-src).</p>"
+             "<div id='vfroot'></div><script type='application/json' id='vfdata'>" + blob + "</script><script>" + VF_JS + "</script>")
+    return (f"{len(vfs)} variable font(s): " + "; ".join(f"{f['file']} ({', '.join(f'{t} {lo:g}–{hi:g}' for t, lo, _, hi in f['axes'])})" for f in vfs) + ".", "info",
+            [RAW(html_, "\n".join(md) + "\nThe interactive view (sliders, live preview, copy CSS) is in report.html.\n"),
+             P("Everything else in this report is measured on a variable font's default instance: which characters it covers does not change along its axes, but outline checks and the sample lines use the default weight and width.")], data)
+
+
 def run(ctx, ids):
     results = []
     for qid in ids:
@@ -1430,7 +1732,9 @@ def run(ctx, ids):
         if needs_text and not ctx.has_text():
             results.append({**base, "answer": "Skipped: this question needs text (--json, --text-file, --text, stdin or input/).", "status": "skipped", "blocks": [], "data": None}); continue
         try:
-            out = fn(ctx); ans, status, blocks = out[:3]; data = out[3] if len(out) > 3 else None
+            out = fn(ctx)
+            if out is None: continue                      # the question does not apply (for example no variable fonts)
+            ans, status, blocks = out[:3]; data = out[3] if len(out) > 3 else None
         except Exception as e:
             if __import__("os").environ.get("QTOOL_DEBUG"): raise
             ans, status, blocks, data = f"Failed: {e}", "error", [], None
@@ -1502,6 +1806,16 @@ background:var(--base03);padding:6px 12px;border-radius:8px;color:var(--base0)}.
 .lbs.good{color:var(--green)}.lbs.mid{color:var(--yellow)}.lbs.low{color:var(--red)}.lbi{font-size:12px;color:var(--base00)}
 .striplab{font-size:11.5px;color:var(--base00);margin-top:12px}.strip{display:flex;gap:1px;height:12px;margin-top:3px}
 .strip i{flex:1;background:var(--green);opacity:.35;border-radius:1px}.strip i.f{background:var(--red);opacity:1}
+.vf{background:var(--base03);border:1px solid #0b4452;border-top:4px solid var(--blue);border-radius:12px;padding:16px 18px;margin:18px 0}
+.vf header{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}.vfctl{white-space:nowrap}.vfctl input[type=range]{width:min(34vw,320px);vertical-align:middle;accent-color:var(--blue)}
+.vfctl input[type=number]{width:78px;background:var(--base02);color:var(--base2);border:1px solid var(--base01);border-radius:6px;padding:2px 6px;margin:0 6px}
+.mini,.copy{font:inherit;font-size:12px;background:var(--base02);color:var(--base1);border:1px solid var(--base01);border-radius:6px;padding:2px 10px;cursor:pointer}
+.mini:hover,.copy:hover{border-color:var(--cyan);color:var(--base2)}.copy{position:absolute;top:8px;right:8px;background:var(--blue);color:var(--base03);border:0;font-weight:700;padding:4px 14px}
+.vfbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:12px 0;font-size:13px;color:var(--base0)}.vfbar select{background:var(--base02);color:var(--base2);border:1px solid var(--base01);border-radius:6px;padding:2px 6px}
+.vfbar input[type=range]{accent-color:var(--blue);vertical-align:middle}.vfprev{background:var(--base02);border-radius:10px;padding:14px 20px;min-height:90px;color:var(--base2);outline:none;overflow-wrap:anywhere}
+.vfprev:focus{box-shadow:0 0 0 2px var(--blue)}.vfcss{position:relative;margin-top:12px}.vfcss pre{margin:0;padding-right:110px;max-height:300px}
+.vfinh{margin:14px 0 4px;color:var(--base1);font-size:13px;font-weight:700}.vfstrip{display:grid;gap:3px}.vfi{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:12px;align-items:center;background:var(--base02);border-radius:8px;padding:2px 12px;cursor:pointer}
+.vfi:hover{background:#0a3f4d}.vil{font-size:12px;color:var(--base0)}.vis{font-size:26px;color:var(--base2);line-height:1.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .key{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:12.5px;margin-top:10px;color:var(--base00)}.key .ar{font-size:15px;padding:0 6px}
 .tabs button .att{background:rgba(181,137,0,.22);color:var(--yellow);margin-left:4px}
 dl.qa{margin:12px 0 0;display:grid;gap:2px}dl.qa dt{color:var(--base1);font-weight:700;font-size:13px;margin-top:10px}
@@ -1562,19 +1876,22 @@ def write_csv(path, header, rows):
 def write_extras(results, ctx, out):
     """CSV files for spreadsheets and the CSS file; all derived from the same analysis as the report."""
     dups = ctx.same_font(); has = ctx.has_text(); an = ctx.analyses() if has else {}; ranked = ctx.ranked(); cc = ctx.corpus_cov() if ctx.has_refs() else []
-    head = ["rank", "font", "score", "rating", "lines_rendered", "lines_total", "arabic_letters_pct", "arabic_marks_pct", "non_arabic_pct", "arabic_chars_not_rendered",
+    head = ["rank", "font", "score", "lines_rendered", "lines_total", "arabic_letters_pct", "arabic_marks_pct", "non_arabic_pct", "arabic_chars_not_rendered",
             "non_arabic_chars_not_rendered", "script_fit_pct", "shaping", "encoding_model", "name_hints", "licence_signal", "embedding_flags", "designer", "manufacturer",
-            "created", "modified", "revision", "size_kb", "glyphs", "shaping_only_glyph_pct", "colour_tables", "same_font_as", "sha256_12"] + [f"qur'an_{x.short.lower()}_rating" for x in (k["corpus"] for k in cc)]
+            "created", "modified", "revision", "size_kb", "glyphs", "shaping_only_glyph_pct", "colour_tables", "variable_axes", "units_per_em", "x_height_em", "cap_height_em", "line_height_hhea_em", "alef_height_em", "gpos_kerning_pairs", "same_font_as", "sha256_12"] + [f"qur'an_{x.short.lower()}_rating" for x in (k["corpus"] for k in cc)]
     pct = lambda v: "" if v is None else f"{v * 100:.1f}"
     rows = []
     for i, f in enumerate(ranked, 1):
-        a = an.get(f["file"]); sh = shaping(f)
-        rows.append([i if has else "", f["file"], f"{a['score']:.2f}" if a else "", a["rating"] if a else "", (len(ctx.lines) - len(a["bad_idx"])) if a else "", len(ctx.lines) if a else "",
+        a = an.get(f["file"]); sh = shaping(f); met = font_metrics(ctx, f)
+        rows.append([i if has else "", f["file"], f"{a['score']:.2f}" if a else "", (len(ctx.lines) - len(a["bad_idx"])) if a else "", len(ctx.lines) if a else "",
                      pct(a["parts"]["letters"]) if a else "", pct(a["parts"]["marks"]) if a else "", pct(a["parts"]["other"]) if a else "",
                      " ".join(f"{cp(ch)}" for ch in a["fail"] if bucket(ch) != "other") if a else "", " ".join(f"{cp(ch)}" for ch in a["fail"] if bucket(ch) == "other") if a else "",
                      f"{a['fit'] * 100:.1f}" if a else "", sh["verdict"], encoding_model(f), " · ".join(name_hints(f)), licence_signal(f)[0], embed_label(f["fstype"]), f["designer"],
                      f["manufacturer"], f["created"], f["modified"], f["revision"], f"{f['size'] / 1024:.0f}", f["glyphs"], 100 * (f["glyphs"] - f["mapped_glyphs"]) // max(f["glyphs"], 1),
-                     " ".join(f["colour"]), "; ".join(dups.get(f["file"], [])), f["sha"]] + [k["rows"][f["file"]]["rating"] for k in cc])
+                     " ".join(f["colour"]), "; ".join(f"{t} {lo:g}-{hi:g}" for t, lo, _, hi in f["axes"]),
+                     met["upem"], f"{met['xh'] / met['upem']:.3f}" if met["xh"] else "", f"{met['cap'] / met['upem']:.3f}" if met["cap"] else "",
+                     f"{(met['hhea'][0] - met['hhea'][1] + met['hhea'][2]) / met['upem']:.3f}", f"{met['alef_top'] / met['upem']:.3f}" if met["alef_top"] else "",
+                     kerning_info(ctx, f)["gpos_explicit"] + kerning_info(ctx, f)["gpos_class"], "; ".join(dups.get(f["file"], [])), f["sha"]] + [k["rows"][f["file"]]["rating"] for k in cc])
     write_csv(out / "fonts.csv", head, rows)
     if has:
         rows = []

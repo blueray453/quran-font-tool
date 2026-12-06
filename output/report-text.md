@@ -2,7 +2,7 @@
 
 About your text only. No fonts needed.
 
-302 text line(s) from input/arabic-lines.json (302 entries, group key 'dua'); 110 Arabic font(s) from fonts/. Skipped: fontawesome-webfont.woff2 (no Arabic letters). Reference Qur'an texts: imlaei-script-ayah-by-ayah (Imlaei) (6,236 verses).
+302 text line(s) from input/arabic-lines.json (302 entries, group key 'dua'); 24 Arabic font(s) from fonts/. Skipped: fontawesome-webfont.woff2 (no Arabic letters). Reference Qur'an texts: imlaei-script-ayah-by-ayah (Imlaei) (6,236 verses).
 
 ## T1. What is wrong with my text? (every issue, with the line IDs)
 
@@ -37,14 +37,7 @@ This report only lists problems. Your text is never changed.
 | IndoPak-style | 1 | d134:1 | d134:1:  حَقًّا وَّ ارْزُقْنَا اتِّبَاعَهٗ وَ اَرِنَا الْبَاطِلَ بَاطِلًا وَّ |
 | mixed Uthmani/IndoPak signs | 1 | d252:1 | d252:1: لِوَجۡهِ ٱللَّهِ |
 
-| Signature character | Script it points to | Uses | Line IDs |
-|---|---|---|---|
-| ◌ـ U+0640 | Uthmani sign | 11 | d001:2, d004:1, d010:1, d011:1, d011:2, d030:1, d031:1, d045:1 … +2 |
-| ◌ٗ U+0657 | IndoPak sign | 2 | d134:1 |
-| ◌ۡ U+06E1 | IndoPak sign | 1 | d252:1 |
-| ٱ U+0671 | Uthmani sign | 1 | d252:1 |
-
-Many verses are spelled identically in Uthmani and Imlaei, so a single short line cannot be told apart; longer passages and reference matching are more reliable.
+Many verses are spelled identically in Uthmani and Imlaei, so a single short line cannot be told apart; longer passages and reference matching are more reliable. Which signs point to which script is listed per character in T3.
 
 Lines identified as Qur'anic, matched against imlaei-script-ayah-by-ayah (Imlaei). In the last column your words are highlighted: red = different letters, blue = only marks or spelling differ.
 

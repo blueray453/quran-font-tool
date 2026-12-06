@@ -1,12 +1,13 @@
-# Quran font tool (`qtool`) 2.1
+# Quran font tool (`qtool`) 2.2
 
-One program that answers the practical questions about Arabic and Qur'anic **fonts**, your **text**, the **reference Qur'an texts**, and the three **together**. Every result is a **question followed by its answer**. The report has three tabs, and every check lives in exactly one of them:
+One program that answers the practical questions about Arabic and Qur'anic **fonts**, your **text**, the **reference Qur'an texts**, and the three **together**. Every result is a **question followed by its answer**. The report has four tabs, and every check lives in exactly one of them:
 
 | Tab | Ids | About | Needs |
 |---|---|---|---|
-| **Fonts** | F1–F6 | the font files: identity and duplicates, provenance and licence, script compatibility and encoding model, Qur'anic marks, shaping, technical format | fonts only |
+| **Fonts** | F1–F8 | the font files: identity and duplicates, provenance and licence, script compatibility and encoding model, Qur'anic marks, shaping, technical format, vertical metrics (x-height, cap height, ascender, descender, line gap, line height), advance widths and kerning | fonts only |
 | **Text** | T1–T4 | your text: what is wrong with it, which script and which verses, every Unicode point; the reference Qur'an texts and how their scripts differ | text (T1–T3) / reference texts (T4) |
-| **Fonts × Text** | C1–C6 | the fonts against your text: ranked list of **all** fonts, which characters/lines are not rendered, font combination, `@font-face`, and whole-Qur'an coverage per script | fonts + text (C1–C5) / + references (C6) |
+| **Fonts × Text** | C1–C7 | the fonts against your text: ranked list of **all** fonts, which characters/lines are not rendered, font combination, `@font-face`, whole-Qur'an coverage per script, and how much width and line height each font needs for your text | fonts + text (C1–C5, C7) / + references (C6) |
+| **Variable fonts** | V1 | interactive view of every variable font: axes with min / default / max, sliders, named instances, live preview, **Copy CSS** (the tab appears only when there is a variable font) | variable fonts |
 
 ## Quick start
 
@@ -15,7 +16,7 @@ One program that answers the practical questions about Arabic and Qur'anic **fon
 3. Run: `sh run.sh` / double-click `run.bat` / `python3 qtool.py`
 4. Open `output/report.html`.
 
-The package ships with 24 font files (23 have Arabic; the icon font is skipped), your `input/arabic-lines.json` (302 duas, group key `dua`) and `references/imlaei-script-ayah-by-ayah.json` (6,236 verses, Imlaei). The report in `output/` was made from them and is overwritten on every run.
+The package ships with 25 font files (24 have Arabic, one of them variable; the icon font is skipped), your `input/arabic-lines.json` (302 duas, group key `dua`) and `references/imlaei-script-ayah-by-ayah.json` (6,236 verses, Imlaei). The report in `output/` was made from them and is overwritten on every run.
 
 ## Giving it text
 
@@ -45,11 +46,11 @@ A reference is a JSON object `{"1:1": {"verse_key": "1:1", "text": "…"}, …}`
 * **identifies which of your lines are Qur'anic verses** (T2): exact, same consonants (marks or spelling differ), your line is part of a verse, your line quotes verses, or a near match with different letters (a possible typo), with the differing words highlighted;
 * flags deviations in **T1** (marks/spelling = note, different letters = warning);
 * describes the references and **compares scripts verse by verse** when you give two or more (T4, `verse_differences.csv`);
-* rates every font on the **whole Qur'an in each script** (C6, `quran_coverage.csv`) and shows a chip per script on every font card.
+* rates every font (Full / Full via decomposition / Near-full / Partial / Poor) on the **whole Qur'an in each script** (C6, `quran_coverage.csv`) and shows a chip per script on every font card.
 
 ## What you get
 
-* **C1** ranks *all* fonts with a transparent 0–100 score and a rating (Full / Full via decomposition / Near-full / Partial / Poor). Each card shows lines of your text in that font (characters it cannot draw are red), a failure strip, sub-scores and six answers.
+* **C1** ranks *all* fonts with a transparent 0–100 score. Each card shows lines of your text in that font (characters it cannot draw are red), a failure strip, sub-scores and six answers.
 * **C2 / C3**: the same facts from the character side (a character × font grid) and from the line side.
 * **T1**: everything wrong with the text, with severity, line IDs and the problems highlighted in context.
 * **F1**: file name vs internal name, name-table fields, table sizes, checksum, duplicates. **F2**: designer, manufacturer, dates, licence signal. **F6**: outlines, colour tables, variable axes, cmap tables, shaping-only glyphs, claimed vs actual Unicode ranges.
@@ -91,11 +92,13 @@ python qtool.py [report|font|text|both|list] [options]
   --fail               exit status 1 if the primary font cannot render every Arabic letter/mark of your text or every reference text
 ```
 
-`font` runs F1–F6, `text` T1–T4, `both` C1–C6, `report` all of them (a question that needs text or references is skipped with a message when there are none).
+`font` runs F1–F8, `text` T1–T4, `both` C1–C7, `variable` V1, `report` all of them (a question that needs text or references is skipped with a message when there are none).
 
 ## Notes and limits
 
+* **Metrics** (F7, F8, C7) are in em (font units ÷ units per em). Widths and the ink extents of your text are measured after shaping with HarfBuzz, so `uharfbuzz` is needed for C7 (without it C7 is skipped and F7/F8 fall back to the glyph table). HarfBuzz cannot read WOFF/WOFF2, so those fonts are converted to plain font data in memory first.
 * **Not rendered** is decided per character and per font, the same way everywhere (text, cards, whole-Qur'an coverage): the character must be in the font's cmap; a character without its own glyph but whose base + mark are present counts as drawn **via decomposition** (as browsers do; verified with HarfBuzz when installed); a glyph that is mapped but empty is shaped with HarfBuzz and only counts as a failure if shaping draws nothing either (DigitalKhatt builds its letters that way). Without `uharfbuzz`, decomposition is trusted from the Unicode data and empty joining letters are shown as "unverified" and not counted.
+* **Variable fonts** are analysed at their default instance (character coverage does not change along the axes). The **Variable fonts** tab shows each axis (min / default / max), sliders, the named instances and a live preview you can edit; **Copy CSS** copies the `@font-face` plus a rule for the current slider values (`wght` → `font-weight`, `wdth` → `font-stretch`, other axes → `font-variation-settings`; a checkbox switches every axis to `font-variation-settings`). `fonts.css` gets the same `font-weight` / `font-stretch` ranges, and `--subset` keeps the variation tables. The preview embeds the whole font (very large ones are cut to Arabic, ASCII and your text).
 * **Script compatibility (F3)** measures character support, not visual style; the name hints and encoding model help but are hints.
 * **Licence signals** (F2) are read from the licence text stored in the font and are not legal advice. `--subset` refuses fonts that restrict modification unless you force it.
 * **Sample lines** use a subset of each font holding only the characters of the shown lines (shaping tables kept), so `report.html` stays small.

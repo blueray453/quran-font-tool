@@ -1,15 +1,15 @@
 ﻿char,code_point,name,block,kind,counts_as,severity_if_missing,uses,lines,line_ids,used_for,check,fonts_not_rendering,fonts_via_decomposition
-(,U+0028,LEFT PARENTHESIS,Basic Latin,symbol/punctuation,"Non-Arabic (Latin, digits, punctuation, symbols)",fallback,3,3,d059:1 d059:2 d059:3,—,ASCII punctuation; Arabic text normally uses ، ؛ ؟,9,0
-),U+0029,RIGHT PARENTHESIS,Basic Latin,symbol/punctuation,"Non-Arabic (Latin, digits, punctuation, symbols)",fallback,3,3,d059:1 d059:2 d059:3,—,ASCII punctuation; Arabic text normally uses ، ؛ ؟,9,0
-*,U+002A,ASTERISK,Basic Latin,symbol/punctuation,"Non-Arabic (Latin, digits, punctuation, symbols)",fallback,2,1,d268:1,—,ASCII punctuation; Arabic text normally uses ، ؛ ؟,10,0
+(,U+0028,LEFT PARENTHESIS,Basic Latin,symbol/punctuation,"Non-Arabic (Latin, digits, punctuation, symbols)",fallback,3,3,d059:1 d059:2 d059:3,—,ASCII punctuation; Arabic text normally uses ، ؛ ؟,10,0
+),U+0029,RIGHT PARENTHESIS,Basic Latin,symbol/punctuation,"Non-Arabic (Latin, digits, punctuation, symbols)",fallback,3,3,d059:1 d059:2 d059:3,—,ASCII punctuation; Arabic text normally uses ، ؛ ؟,10,0
+*,U+002A,ASTERISK,Basic Latin,symbol/punctuation,"Non-Arabic (Latin, digits, punctuation, symbols)",fallback,2,1,d268:1,—,ASCII punctuation; Arabic text normally uses ، ؛ ؟,11,0
 ",",U+002C,COMMA,Basic Latin,symbol/punctuation,"Non-Arabic (Latin, digits, punctuation, symbols)",fallback,4,1,d179:1,—,ASCII punctuation; Arabic text normally uses ، ؛ ؟,10,0
 .,U+002E,FULL STOP,Basic Latin,symbol/punctuation,"Non-Arabic (Latin, digits, punctuation, symbols)",fallback,12,7,d012:1 d155:1 d193:1 d260:2 d260:3 d263:1 d264:1,—,ASCII punctuation; Arabic text normally uses ، ؛ ؟,10,0
 3,U+0033,DIGIT THREE,Basic Latin,digit,"Non-Arabic (Latin, digits, punctuation, symbols)",fallback,3,3,d059:1 d059:2 d059:3,—,"ASCII, not Arabic",7,0
-T,U+0054,LATIN CAPITAL LETTER T,Basic Latin,letter,"Non-Arabic (Latin, digits, punctuation, symbols)",fallback,3,3,d059:1 d059:2 d059:3,—,"ASCII, not Arabic",12,0
-e,U+0065,LATIN SMALL LETTER E,Basic Latin,letter,"Non-Arabic (Latin, digits, punctuation, symbols)",fallback,3,3,d059:1 d059:2 d059:3,—,"ASCII, not Arabic",12,0
-i,U+0069,LATIN SMALL LETTER I,Basic Latin,letter,"Non-Arabic (Latin, digits, punctuation, symbols)",fallback,3,3,d059:1 d059:2 d059:3,—,"ASCII, not Arabic",12,0
-m,U+006D,LATIN SMALL LETTER M,Basic Latin,letter,"Non-Arabic (Latin, digits, punctuation, symbols)",fallback,3,3,d059:1 d059:2 d059:3,—,"ASCII, not Arabic",12,0
-s,U+0073,LATIN SMALL LETTER S,Basic Latin,letter,"Non-Arabic (Latin, digits, punctuation, symbols)",fallback,3,3,d059:1 d059:2 d059:3,—,"ASCII, not Arabic",12,0
+T,U+0054,LATIN CAPITAL LETTER T,Basic Latin,letter,"Non-Arabic (Latin, digits, punctuation, symbols)",fallback,3,3,d059:1 d059:2 d059:3,—,"ASCII, not Arabic",13,0
+e,U+0065,LATIN SMALL LETTER E,Basic Latin,letter,"Non-Arabic (Latin, digits, punctuation, symbols)",fallback,3,3,d059:1 d059:2 d059:3,—,"ASCII, not Arabic",13,0
+i,U+0069,LATIN SMALL LETTER I,Basic Latin,letter,"Non-Arabic (Latin, digits, punctuation, symbols)",fallback,3,3,d059:1 d059:2 d059:3,—,"ASCII, not Arabic",13,0
+m,U+006D,LATIN SMALL LETTER M,Basic Latin,letter,"Non-Arabic (Latin, digits, punctuation, symbols)",fallback,3,3,d059:1 d059:2 d059:3,—,"ASCII, not Arabic",13,0
+s,U+0073,LATIN SMALL LETTER S,Basic Latin,letter,"Non-Arabic (Latin, digits, punctuation, symbols)",fallback,3,3,d059:1 d059:2 d059:3,—,"ASCII, not Arabic",13,0
 ،,U+060C,ARABIC COMMA,Arabic,symbol/punctuation,Arabic marks & signs,blocking,249,52,d013:1 d014:1 d018:1 d019:1 d020:1 d056:1 d062:1 d067:2 d076:1 d078:1 d079:1 d085:1 d091:1 d092:1 d092:2 d093:1 d097:1 d113:1 d118:1 d118:2 d119:1 d122:1 d123:1 d126:1 d133:1 d137:1 d138:1 d139:1 d149:1 d153:1 d155:1 d156:1 d159:1 d165:1 d167:1 d168:1 d178:1 d178:2 d192:1 d203:1 d203:2 d207:1 d208:1 d214:1 d223:1 d228:1 d233:1 d260:1 d260:2 d260:3 d263:1 d265:1,—,✓ standard Arabic code point,2,0
 ؟,U+061F,ARABIC QUESTION MARK,Arabic,symbol/punctuation,Arabic marks & signs,blocking,2,1,d159:1,—,✓ standard Arabic code point,2,0
 ء,U+0621,ARABIC LETTER HAMZA,Arabic,letter,Arabic letters,blocking,155,73,d002:1 d002:2 d004:1 d007:1 d010:1 d011:3 d013:1 d014:1 d018:1 d020:1 d038:1 d039:1 d048:2 d053:1 d055:1 d056:1 d065:1 d068:1 d069:1 d072:1 d081:1 d091:1 d095:1 d098:2 d099:1 d101:1 d107:2 d109:1 d111:1 d112:1 d116:1 d118:1 d118:2 d122:1 d124:1 d127:1 d131:1 d132:1 d136:1 d150:1 d151:1 d155:1 d156:1 d158:1 d162:1 d163:1 d166:1 d168:1 d179:1 d180:1 d182:1 d184:1 d185:1 d186:1 d187:1 d189:1 d207:1 d208:1 d211:1 d219:1 d225:1 d226:1 d231:1 d232:1 d234:1 d239:1 d242:1 d260:1 d260:2 d260:3 d261:1 d263:1 d268:1,—,✓ standard Arabic code point,0,0
@@ -66,5 +66,5 @@ s,U+0073,LATIN SMALL LETTER S,Basic Latin,letter,"Non-Arabic (Latin, digits, pun
 ۗ,U+06D7,ARABIC SMALL HIGH LIGATURE QAF WITH LAM WITH ALEF MAKSURA,Arabic,mark,Arabic marks & signs,blocking,3,3,d008:1 d030:4 d038:1,Madinah pause sign: pause preferred,✓ standard Arabic code point,5,0
 ۚ,U+06DA,ARABIC SMALL HIGH JEEM,Arabic,mark,Arabic marks & signs,blocking,12,9,d007:1 d009:1 d010:1 d011:2 d011:3 d026:1 d027:1 d030:3 d039:1,Madinah pause sign: permissible pause,✓ standard Arabic code point,4,0
 ۡ,U+06E1,ARABIC SMALL HIGH DOTLESS HEAD OF KHAH,Arabic,mark,Arabic marks & signs,blocking,1,1,d252:1,IndoPak sukun (small high dotless head of khah),✓ standard Arabic code point,5,0
-⦗,U+2997,LEFT BLACK TORTOISE SHELL BRACKET,Misc. Mathematical Symbols-B,symbol/punctuation,"Non-Arabic (Latin, digits, punctuation, symbols)",fallback,1,1,d020:1,—,outside the Arabic and ASCII blocks,110,0
-⦘,U+2998,RIGHT BLACK TORTOISE SHELL BRACKET,Misc. Mathematical Symbols-B,symbol/punctuation,"Non-Arabic (Latin, digits, punctuation, symbols)",fallback,1,1,d020:1,—,outside the Arabic and ASCII blocks,110,0
+⦗,U+2997,LEFT BLACK TORTOISE SHELL BRACKET,Misc. Mathematical Symbols-B,symbol/punctuation,"Non-Arabic (Latin, digits, punctuation, symbols)",fallback,1,1,d020:1,—,outside the Arabic and ASCII blocks,24,0
+⦘,U+2998,RIGHT BLACK TORTOISE SHELL BRACKET,Misc. Mathematical Symbols-B,symbol/punctuation,"Non-Arabic (Latin, digits, punctuation, symbols)",fallback,1,1,d020:1,—,outside the Arabic and ASCII blocks,24,0

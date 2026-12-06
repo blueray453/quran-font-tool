@@ -56,6 +56,11 @@ class Rendering(unittest.TestCase):
     def test_empty_nominal_glyph_is_not_a_failure(self):
         f = BY_NAME["DigitalKhattV2.otf"]; c = ctx(["بنت"])
         self.assertIn(q.char_state(c, f, "ب")[0], ("fixed", "unverified"))
+    @unittest.skipUnless("font-arabic2.woff2" in BY_NAME, "font missing")
+    def test_harfbuzz_can_read_woff2_fonts(self):
+        f = BY_NAME["font-arabic2.woff2"]; c = ctx(["بسم"], fonts=[f])
+        r = q._hb_run(c, f, "بسم"); self.assertIsNotNone(r)
+        self.assertGreater(r["adv"] / 2048, 0.3)                 # a real width, not an empty face
     def test_missing_character_fails(self):
         c = ctx(["⦗⦘"]); an = c.analyses()
         self.assertTrue(all("⦗" in a["fail"] for a in an.values()))
@@ -83,8 +88,43 @@ class FontFacts(unittest.TestCase):
     def test_unicode_range_merge_and_pua(self):
         self.assertEqual(q.ranges("ace"), "U+0061,U+0063,U+0065"); self.assertEqual(q.ranges("ace", gap=1), "U+0061-0065")
         self.assertEqual(q.ranges(["a", "\ue001"], exclude_pua=True), "U+0061")
+    def test_variable_font_gets_weight_and_stretch_ranges_in_css(self):
+        fake = {"path": Path("V.ttf"), "file": "V.ttf", "cmap": {0x41}, "axes": [("wght", 100.0, 400.0, 900.0), ("wdth", 100.0, 100.0, 100.0)]}
+        css = q.css_font_blocks(ctx([], fonts=[fake]), [fake], "../fonts/", "font", 0, False)[0][3]
+        self.assertIn("font-weight: 100 900;", css); self.assertNotIn("font-stretch", css)      # an axis with min == max is not a range
+        fake["axes"][1] = ("wdth", 62.5, 100.0, 100.0)
+        self.assertIn("font-stretch: 62.5% 100%;", q.css_font_blocks(ctx([], fonts=[fake]), [fake], "../fonts/", "font", 0, False)[0][3])
+    def test_static_font_css_has_no_variation_descriptors(self):
+        f = FONTS[0]; css = q.css_font_blocks(ctx([], fonts=[f]), [f], "../fonts/", "font", 0, False)[0][3]
+        self.assertNotIn("font-weight", css)
     def test_annotation_checklist_has_54_signs_plus_extras(self):
         self.assertEqual(len(q.ANNOTATIONS), 54); self.assertEqual(len(q.MARKS), 54 + len(q.EXTRA_MARKS))
+
+
+class MetricsAndVariable(unittest.TestCase):
+    @unittest.skipUnless("Amiri-Regular.ttf" in BY_NAME, "font missing")
+    def test_vertical_metrics_and_kerning(self):
+        f = BY_NAME["Amiri-Regular.ttf"]; c = ctx([], fonts=[f]); m = q.font_metrics(c, f); k = q.kerning_info(c, f)
+        self.assertEqual(m["upem"], 1000); self.assertEqual(m["xh"], 433); self.assertEqual(m["cap"], 646); self.assertFalse(m["xh_measured"])
+        self.assertEqual(m["hhea"], (1124, -634, 0)); self.assertTrue(m["use_typo"])
+        self.assertTrue(k["arab_kern"]); self.assertGreater(k["gpos_class"], 1000)
+    @unittest.skipUnless("KacstBook.ttf" in BY_NAME, "font missing")
+    def test_font_without_latin_has_no_x_height(self):
+        f = BY_NAME["KacstBook.ttf"]; m = q.font_metrics(ctx([], fonts=[f]), f); self.assertIsNone(m["xh"]); self.assertIsNone(m["cap"])
+    def test_axis_step_scales_with_the_range(self):
+        self.assertEqual(q.axis_step(100, 900), 1); self.assertEqual(q.axis_step(62.5, 100), 0.5); self.assertEqual(q.axis_step(0, 1), 0.01)
+    def test_variable_tab_is_absent_without_variable_fonts(self):
+        static = [f for f in FONTS if not f["axes"]][:3]; self.assertIsNone(q.v1(ctx(["ا"], fonts=static)))
+    @unittest.skipUnless("NotoSansArabic-VariableFont_wdth_wght.ttf" in BY_NAME, "variable font missing")
+    def test_variable_font_view_has_axes_instances_and_embedded_face(self):
+        f = BY_NAME["NotoSansArabic-VariableFont_wdth_wght.ttf"]; c = ctx(["الحمد لله"], fonts=[f]); c.a.css_src = "../fonts/"
+        ans, status, blocks, data = q.v1(c)
+        self.assertIn("wght 100–900", ans); self.assertEqual({a["tag"] for a in data[0]["axes"]}, {"wght", "wdth"}); self.assertEqual(len(data[0]["named_instances"]), 9)
+        self.assertTrue(any("font-weight:100 900;" in rule and "font-stretch:62.5% 100%" in rule for rule in c.face_css))
+        html_ = blocks[0][1]; self.assertIn("vfroot", html_); self.assertIn("Copy CSS", html_)
+    @unittest.skipUnless("NotoSansArabic-VariableFont_wdth_wght.ttf" in BY_NAME, "variable font missing")
+    def test_variable_axes_are_listed_in_font_facts(self):
+        f = BY_NAME["NotoSansArabic-VariableFont_wdth_wght.ttf"]; self.assertEqual([a[0] for a in f["axes"]], ["wght", "wdth"]); self.assertEqual(f["axis_names"]["wght"], "Weight")
 
 
 class TextIssues(unittest.TestCase):
