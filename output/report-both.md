@@ -2,40 +2,126 @@
 
 About the fonts and the text together.
 
-302 text line(s) from input/arabic-lines.json (302 entries, group key 'dua'); 24 Arabic font(s) from fonts/. Skipped: fontawesome-webfont.woff2 (no Arabic letters). Reference Qur'an texts: imlaei-script-ayah-by-ayah (Imlaei) (6,236 verses).
+302 text line(s) from input/arabic-lines.json (302 entries, group key 'dua'); 110 Arabic font(s) from fonts/. Skipped: fontawesome-webfont.woff2 (no Arabic letters). Reference Qur'an texts: imlaei-script-ayah-by-ayah (Imlaei) (6,236 verses).
 
 ## C1. Which fonts fit my text best? (all fonts, best first)
 
-**Answer:** Best fit: Amiri-Regular.ttf (99.4/100), then NotoSansArabic-VariableFont_wdth_wght.ttf (99.4) and Scheherazade-Bold.ttf (99.4). 13 of 24 fonts render every Arabic letter and mark of your text; 0 render every character, including the non-Arabic ones.
+**Answer:** Best fit: Amiri-Regular.ttf (99.4/100), then Harmattan-Bold.ttf (99.4) and Harmattan-Bold.woff (99.4). 99 of 110 fonts render every Arabic letter and mark of your text; 0 render every character, including the non-Arabic ones.
 
 All fonts are listed, best first. Every character counts toward the score; nothing is dropped before scoring.
 
 | # | Font | Score | Lines rendered | Characters not rendered |
 |---|---|---|---|---|
 | 1 | Amiri-Regular.ttf | 99.4 | 301/302 | 2 |
-| 2 | NotoSansArabic-VariableFont_wdth_wght.ttf | 99.4 | 301/302 | 2 |
-| 3 | Scheherazade-Bold.ttf | 99.4 | 301/302 | 2 |
-| 4 | Scheherazade-Regular.ttf | 99.4 | 301/302 | 2 |
-| 5 | _PDMS_Saleem_QuranFont Regular.ttf | 99.4 | 301/302 | 4 |
-| 6 | AmiriQuran.ttf | 99.4 | 301/302 | 2 |
-| 7 | AmiriQuranColored.ttf | 99.4 | 301/302 | 2 |
-| 8 | Al Qalam Quran Majeed Web Regular.ttf | 99.4 | 301/302 | 2 |
-| 9 | Katibeh-Regular.ttf | 99.3 | 300/302 | 3 |
-| 10 | font-arabic2.woff2 | 96.4 | 273/302 | 6 |
-| 11 | MUHAMMADI QURANIC FONT.ttf | 96.4 | 301/302 | 2 |
-| 12 | NotoNaskhArabic-Regular.ttf | 92.9 | 297/302 | 10 |
-| 13 | KFGQPC Uthman Taha Naskh Regular.ttf | 90.9 | 269/302 | 13 |
-| 14 | UthmanTN1.otf | 90.9 | 269/302 | 13 |
-| 15 | UthmanicHafs_V22.ttf | 89.6 | 289/302 | 10 |
-| 16 | KFGQPC Uthmanic Script HAFS Regular.otf | 86.9 | 289/302 | 12 |
-| 17 | KFGQPCNastaleeq-Regular.ttf | 86.9 | 289/302 | 12 |
-| 18 | AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf | 86.1 | 289/302 | 15 |
-| 19 | font.ttf | 86.1 | 289/302 | 15 |
-| 20 | Indopak Nastaleeq.ttf | 86.1 | 289/302 | 15 |
-| 21 | me_quran_volt_newmet.ttf | 86.1 | 289/302 | 13 |
-| 22 | DigitalKhattV2.otf | 83.2 | 241/302 | 16 |
-| 23 | DigitalKhattIndoPak.otf | 82.9 | 238/302 | 17 |
-| 24 | KacstBook.ttf | 79.3 | 250/302 | 20 |
+| 2 | Harmattan-Bold.ttf | 99.4 | 301/302 | 2 |
+| 3 | Harmattan-Bold.woff | 99.4 | 301/302 | 2 |
+| 4 | Harmattan-Bold.woff2 | 99.4 | 301/302 | 2 |
+| 5 | Harmattan-Medium.ttf | 99.4 | 301/302 | 2 |
+| 6 | Harmattan-Medium.woff | 99.4 | 301/302 | 2 |
+| 7 | Harmattan-Medium.woff2 | 99.4 | 301/302 | 2 |
+| 8 | Harmattan-Regular.ttf | 99.4 | 301/302 | 2 |
+| 9 | Harmattan-Regular.woff | 99.4 | 301/302 | 2 |
+| 10 | Harmattan-Regular.woff2 | 99.4 | 301/302 | 2 |
+| 11 | Harmattan-SemiBold.ttf | 99.4 | 301/302 | 2 |
+| 12 | Harmattan-SemiBold.woff | 99.4 | 301/302 | 2 |
+| 13 | Harmattan-SemiBold.woff2 | 99.4 | 301/302 | 2 |
+| 14 | Lateef-Bold.ttf | 99.4 | 301/302 | 2 |
+| 15 | Lateef-Bold.woff | 99.4 | 301/302 | 2 |
+| 16 | Lateef-Bold.woff2 | 99.4 | 301/302 | 2 |
+| 17 | Lateef-ExtraBold.ttf | 99.4 | 301/302 | 2 |
+| 18 | Lateef-ExtraBold.woff | 99.4 | 301/302 | 2 |
+| 19 | Lateef-ExtraBold.woff2 | 99.4 | 301/302 | 2 |
+| 20 | Lateef-ExtraLight.ttf | 99.4 | 301/302 | 2 |
+| 21 | Lateef-ExtraLight.woff | 99.4 | 301/302 | 2 |
+| 22 | Lateef-ExtraLight.woff2 | 99.4 | 301/302 | 2 |
+| 23 | Lateef-Light.ttf | 99.4 | 301/302 | 2 |
+| 24 | Lateef-Light.woff | 99.4 | 301/302 | 2 |
+| 25 | Lateef-Light.woff2 | 99.4 | 301/302 | 2 |
+| 26 | Lateef-Medium.ttf | 99.4 | 301/302 | 2 |
+| 27 | Lateef-Medium.woff | 99.4 | 301/302 | 2 |
+| 28 | Lateef-Medium.woff2 | 99.4 | 301/302 | 2 |
+| 29 | Lateef-Regular.ttf | 99.4 | 301/302 | 2 |
+| 30 | Lateef-Regular.woff | 99.4 | 301/302 | 2 |
+| 31 | Lateef-Regular.woff2 | 99.4 | 301/302 | 2 |
+| 32 | Lateef-SemiBold.ttf | 99.4 | 301/302 | 2 |
+| 33 | Lateef-SemiBold.woff | 99.4 | 301/302 | 2 |
+| 34 | Lateef-SemiBold.woff2 | 99.4 | 301/302 | 2 |
+| 35 | NotoNaskhArabic-Bold.ttf | 99.4 | 301/302 | 2 |
+| 36 | NotoNaskhArabic-Medium.ttf | 99.4 | 301/302 | 2 |
+| 37 | NotoNaskhArabic-Regular.ttf | 99.4 | 301/302 | 2 |
+| 38 | NotoNaskhArabic-SemiBold.ttf | 99.4 | 301/302 | 2 |
+| 39 | NotoNaskhArabic-VariableFont_wght.ttf | 99.4 | 301/302 | 2 |
+| 40 | NotoSansArabic-Black.ttf | 99.4 | 301/302 | 2 |
+| 41 | NotoSansArabic-Bold.ttf | 99.4 | 301/302 | 2 |
+| 42 | NotoSansArabic-ExtraBold.ttf | 99.4 | 301/302 | 2 |
+| 43 | NotoSansArabic-ExtraLight.ttf | 99.4 | 301/302 | 2 |
+| 44 | NotoSansArabic-Light.ttf | 99.4 | 301/302 | 2 |
+| 45 | NotoSansArabic-Medium.ttf | 99.4 | 301/302 | 2 |
+| 46 | NotoSansArabic-Regular.ttf | 99.4 | 301/302 | 2 |
+| 47 | NotoSansArabic-SemiBold.ttf | 99.4 | 301/302 | 2 |
+| 48 | NotoSansArabic-Thin.ttf | 99.4 | 301/302 | 2 |
+| 49 | NotoSansArabic-VariableFont_wdth,wght.ttf | 99.4 | 301/302 | 2 |
+| 50 | NotoSansArabic_Condensed-Black.ttf | 99.4 | 301/302 | 2 |
+| 51 | NotoSansArabic_Condensed-Bold.ttf | 99.4 | 301/302 | 2 |
+| 52 | NotoSansArabic_Condensed-ExtraBold.ttf | 99.4 | 301/302 | 2 |
+| 53 | NotoSansArabic_Condensed-ExtraLight.ttf | 99.4 | 301/302 | 2 |
+| 54 | NotoSansArabic_Condensed-Light.ttf | 99.4 | 301/302 | 2 |
+| 55 | NotoSansArabic_Condensed-Medium.ttf | 99.4 | 301/302 | 2 |
+| 56 | NotoSansArabic_Condensed-Regular.ttf | 99.4 | 301/302 | 2 |
+| 57 | NotoSansArabic_Condensed-SemiBold.ttf | 99.4 | 301/302 | 2 |
+| 58 | NotoSansArabic_Condensed-Thin.ttf | 99.4 | 301/302 | 2 |
+| 59 | NotoSansArabic_ExtraCondensed-Black.ttf | 99.4 | 301/302 | 2 |
+| 60 | NotoSansArabic_ExtraCondensed-Bold.ttf | 99.4 | 301/302 | 2 |
+| 61 | NotoSansArabic_ExtraCondensed-ExtraBold.ttf | 99.4 | 301/302 | 2 |
+| 62 | NotoSansArabic_ExtraCondensed-ExtraLight.ttf | 99.4 | 301/302 | 2 |
+| 63 | NotoSansArabic_ExtraCondensed-Light.ttf | 99.4 | 301/302 | 2 |
+| 64 | NotoSansArabic_ExtraCondensed-Medium.ttf | 99.4 | 301/302 | 2 |
+| 65 | NotoSansArabic_ExtraCondensed-Regular.ttf | 99.4 | 301/302 | 2 |
+| 66 | NotoSansArabic_ExtraCondensed-SemiBold.ttf | 99.4 | 301/302 | 2 |
+| 67 | NotoSansArabic_ExtraCondensed-Thin.ttf | 99.4 | 301/302 | 2 |
+| 68 | NotoSansArabic_SemiCondensed-Black.ttf | 99.4 | 301/302 | 2 |
+| 69 | NotoSansArabic_SemiCondensed-Bold.ttf | 99.4 | 301/302 | 2 |
+| 70 | NotoSansArabic_SemiCondensed-ExtraBold.ttf | 99.4 | 301/302 | 2 |
+| 71 | NotoSansArabic_SemiCondensed-ExtraLight.ttf | 99.4 | 301/302 | 2 |
+| 72 | NotoSansArabic_SemiCondensed-Light.ttf | 99.4 | 301/302 | 2 |
+| 73 | NotoSansArabic_SemiCondensed-Medium.ttf | 99.4 | 301/302 | 2 |
+| 74 | NotoSansArabic_SemiCondensed-Regular.ttf | 99.4 | 301/302 | 2 |
+| 75 | NotoSansArabic_SemiCondensed-SemiBold.ttf | 99.4 | 301/302 | 2 |
+| 76 | NotoSansArabic_SemiCondensed-Thin.ttf | 99.4 | 301/302 | 2 |
+| 77 | Scheherazade-Bold.ttf | 99.4 | 301/302 | 2 |
+| 78 | Scheherazade-Regular.ttf | 99.4 | 301/302 | 2 |
+| 79 | ScheherazadeNew-Bold.ttf | 99.4 | 301/302 | 2 |
+| 80 | ScheherazadeNew-Bold.woff | 99.4 | 301/302 | 2 |
+| 81 | ScheherazadeNew-Bold.woff2 | 99.4 | 301/302 | 2 |
+| 82 | ScheherazadeNew-Medium.ttf | 99.4 | 301/302 | 2 |
+| 83 | ScheherazadeNew-Medium.woff | 99.4 | 301/302 | 2 |
+| 84 | ScheherazadeNew-Medium.woff2 | 99.4 | 301/302 | 2 |
+| 85 | ScheherazadeNew-Regular.ttf | 99.4 | 301/302 | 2 |
+| 86 | ScheherazadeNew-Regular.woff | 99.4 | 301/302 | 2 |
+| 87 | ScheherazadeNew-Regular.woff2 | 99.4 | 301/302 | 2 |
+| 88 | ScheherazadeNew-SemiBold.ttf | 99.4 | 301/302 | 2 |
+| 89 | ScheherazadeNew-SemiBold.woff | 99.4 | 301/302 | 2 |
+| 90 | ScheherazadeNew-SemiBold.woff2 | 99.4 | 301/302 | 2 |
+| 91 | _PDMS_Saleem_QuranFont Regular.ttf | 99.4 | 301/302 | 4 |
+| 92 | AmiriQuran-Regular.ttf | 99.4 | 301/302 | 2 |
+| 93 | AmiriQuran.ttf | 99.4 | 301/302 | 2 |
+| 94 | AmiriQuranColored.ttf | 99.4 | 301/302 | 2 |
+| 95 | Al Qalam Quran Majeed Web Regular.ttf | 99.4 | 301/302 | 2 |
+| 96 | Katibeh-Regular.ttf | 99.3 | 300/302 | 3 |
+| 97 | font-arabic2.woff2 | 96.4 | 273/302 | 6 |
+| 98 | MUHAMMADI QURANIC FONT.ttf | 96.4 | 301/302 | 2 |
+| 99 | KFGQPC Uthman Taha Naskh Regular.ttf | 90.9 | 269/302 | 13 |
+| 100 | UthmanTN1.otf | 90.9 | 269/302 | 13 |
+| 101 | UthmanicHafs_V22.ttf | 89.6 | 289/302 | 10 |
+| 102 | KFGQPC Uthmanic Script HAFS Regular.otf | 86.9 | 289/302 | 12 |
+| 103 | KFGQPCNastaleeq-Regular.ttf | 86.9 | 289/302 | 12 |
+| 104 | AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf | 86.1 | 289/302 | 15 |
+| 105 | font.ttf | 86.1 | 289/302 | 15 |
+| 106 | Indopak Nastaleeq.ttf | 86.1 | 289/302 | 15 |
+| 107 | me_quran_volt_newmet.ttf | 86.1 | 289/302 | 13 |
+| 108 | DigitalKhattV2.otf | 83.2 | 241/302 | 16 |
+| 109 | DigitalKhattIndoPak.otf | 82.9 | 238/302 | 17 |
+| 110 | KacstBook.ttf | 79.3 | 250/302 | 20 |
 
 | Part of the score | Weight (sums to 100) |
 |---|---|
@@ -57,7 +143,370 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
 - **Any glyph or spacing problems?** No.
 - **Does my text need a different encoding for this font?** No.
 
-### #2 NotoSansArabic-VariableFont_wdth_wght.ttf — 99.4/100
+### #2 Harmattan-Bold.ttf — 99.4/100
+_Same font as Harmattan-Bold.woff, Harmattan-Bold.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #3 Harmattan-Bold.woff — 99.4/100
+_Same font as Harmattan-Bold.ttf, Harmattan-Bold.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #4 Harmattan-Bold.woff2 — 99.4/100
+_Same font as Harmattan-Bold.ttf, Harmattan-Bold.woff._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #5 Harmattan-Medium.ttf — 99.4/100
+_Same font as Harmattan-Medium.woff, Harmattan-Medium.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #6 Harmattan-Medium.woff — 99.4/100
+_Same font as Harmattan-Medium.ttf, Harmattan-Medium.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #7 Harmattan-Medium.woff2 — 99.4/100
+_Same font as Harmattan-Medium.ttf, Harmattan-Medium.woff._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #8 Harmattan-Regular.ttf — 99.4/100
+_Same font as Harmattan-Regular.woff, Harmattan-Regular.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #9 Harmattan-Regular.woff — 99.4/100
+_Same font as Harmattan-Regular.ttf, Harmattan-Regular.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #10 Harmattan-Regular.woff2 — 99.4/100
+_Same font as Harmattan-Regular.ttf, Harmattan-Regular.woff._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #11 Harmattan-SemiBold.ttf — 99.4/100
+_Same font as Harmattan-SemiBold.woff, Harmattan-SemiBold.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #12 Harmattan-SemiBold.woff — 99.4/100
+_Same font as Harmattan-SemiBold.ttf, Harmattan-SemiBold.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #13 Harmattan-SemiBold.woff2 — 99.4/100
+_Same font as Harmattan-SemiBold.ttf, Harmattan-SemiBold.woff._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #14 Lateef-Bold.ttf — 99.4/100
+_Same font as Lateef-Bold.woff, Lateef-Bold.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #15 Lateef-Bold.woff — 99.4/100
+_Same font as Lateef-Bold.ttf, Lateef-Bold.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #16 Lateef-Bold.woff2 — 99.4/100
+_Same font as Lateef-Bold.ttf, Lateef-Bold.woff._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #17 Lateef-ExtraBold.ttf — 99.4/100
+_Same font as Lateef-ExtraBold.woff, Lateef-ExtraBold.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #18 Lateef-ExtraBold.woff — 99.4/100
+_Same font as Lateef-ExtraBold.ttf, Lateef-ExtraBold.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #19 Lateef-ExtraBold.woff2 — 99.4/100
+_Same font as Lateef-ExtraBold.ttf, Lateef-ExtraBold.woff._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #20 Lateef-ExtraLight.ttf — 99.4/100
+_Same font as Lateef-ExtraLight.woff, Lateef-ExtraLight.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #21 Lateef-ExtraLight.woff — 99.4/100
+_Same font as Lateef-ExtraLight.ttf, Lateef-ExtraLight.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #22 Lateef-ExtraLight.woff2 — 99.4/100
+_Same font as Lateef-ExtraLight.ttf, Lateef-ExtraLight.woff._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #23 Lateef-Light.ttf — 99.4/100
+_Same font as Lateef-Light.woff, Lateef-Light.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #24 Lateef-Light.woff — 99.4/100
+_Same font as Lateef-Light.ttf, Lateef-Light.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #25 Lateef-Light.woff2 — 99.4/100
+_Same font as Lateef-Light.ttf, Lateef-Light.woff._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #26 Lateef-Medium.ttf — 99.4/100
+_Same font as Lateef-Medium.woff, Lateef-Medium.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #27 Lateef-Medium.woff — 99.4/100
+_Same font as Lateef-Medium.ttf, Lateef-Medium.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #28 Lateef-Medium.woff2 — 99.4/100
+_Same font as Lateef-Medium.ttf, Lateef-Medium.woff._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #29 Lateef-Regular.ttf — 99.4/100
+_Same font as Lateef-Regular.woff, Lateef-Regular.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #30 Lateef-Regular.woff — 99.4/100
+_Same font as Lateef-Regular.ttf, Lateef-Regular.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #31 Lateef-Regular.woff2 — 99.4/100
+_Same font as Lateef-Regular.ttf, Lateef-Regular.woff._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #32 Lateef-SemiBold.ttf — 99.4/100
+_Same font as Lateef-SemiBold.woff, Lateef-SemiBold.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #33 Lateef-SemiBold.woff — 99.4/100
+_Same font as Lateef-SemiBold.ttf, Lateef-SemiBold.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #34 Lateef-SemiBold.woff2 — 99.4/100
+_Same font as Lateef-SemiBold.ttf, Lateef-SemiBold.woff._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #35 NotoNaskhArabic-Bold.ttf — 99.4/100
 Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
 
 - **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
@@ -67,7 +516,421 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
 - **Any glyph or spacing problems?** No.
 - **Does my text need a different encoding for this font?** No.
 
-### #3 Scheherazade-Bold.ttf — 99.4/100
+### #36 NotoNaskhArabic-Medium.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #37 NotoNaskhArabic-Regular.ttf — 99.4/100
+_Same font as NotoNaskhArabic-VariableFont_wght.ttf._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #38 NotoNaskhArabic-SemiBold.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #39 NotoNaskhArabic-VariableFont_wght.ttf — 99.4/100
+_Same font as NotoNaskhArabic-Regular.ttf._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #40 NotoSansArabic-Black.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #41 NotoSansArabic-Bold.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #42 NotoSansArabic-ExtraBold.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #43 NotoSansArabic-ExtraLight.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #44 NotoSansArabic-Light.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #45 NotoSansArabic-Medium.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #46 NotoSansArabic-Regular.ttf — 99.4/100
+_Same font as NotoSansArabic-VariableFont_wdth,wght.ttf._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #47 NotoSansArabic-SemiBold.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #48 NotoSansArabic-Thin.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #49 NotoSansArabic-VariableFont_wdth,wght.ttf — 99.4/100
+_Same font as NotoSansArabic-Regular.ttf._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #50 NotoSansArabic_Condensed-Black.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #51 NotoSansArabic_Condensed-Bold.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #52 NotoSansArabic_Condensed-ExtraBold.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #53 NotoSansArabic_Condensed-ExtraLight.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #54 NotoSansArabic_Condensed-Light.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #55 NotoSansArabic_Condensed-Medium.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #56 NotoSansArabic_Condensed-Regular.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #57 NotoSansArabic_Condensed-SemiBold.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #58 NotoSansArabic_Condensed-Thin.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #59 NotoSansArabic_ExtraCondensed-Black.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #60 NotoSansArabic_ExtraCondensed-Bold.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #61 NotoSansArabic_ExtraCondensed-ExtraBold.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #62 NotoSansArabic_ExtraCondensed-ExtraLight.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #63 NotoSansArabic_ExtraCondensed-Light.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #64 NotoSansArabic_ExtraCondensed-Medium.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #65 NotoSansArabic_ExtraCondensed-Regular.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #66 NotoSansArabic_ExtraCondensed-SemiBold.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #67 NotoSansArabic_ExtraCondensed-Thin.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #68 NotoSansArabic_SemiCondensed-Black.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #69 NotoSansArabic_SemiCondensed-Bold.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #70 NotoSansArabic_SemiCondensed-ExtraBold.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #71 NotoSansArabic_SemiCondensed-ExtraLight.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #72 NotoSansArabic_SemiCondensed-Light.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #73 NotoSansArabic_SemiCondensed-Medium.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #74 NotoSansArabic_SemiCondensed-Regular.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #75 NotoSansArabic_SemiCondensed-SemiBold.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #76 NotoSansArabic_SemiCondensed-Thin.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #77 Scheherazade-Bold.ttf — 99.4/100
 Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
 
 - **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
@@ -77,7 +940,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
 - **Any glyph or spacing problems?** No.
 - **Does my text need a different encoding for this font?** No.
 
-### #4 Scheherazade-Regular.ttf — 99.4/100
+### #78 Scheherazade-Regular.ttf — 99.4/100
 Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
 
 - **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
@@ -87,7 +950,139 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
 - **Any glyph or spacing problems?** No.
 - **Does my text need a different encoding for this font?** No.
 
-### #5 _PDMS_Saleem_QuranFont Regular.ttf — 99.4/100
+### #79 ScheherazadeNew-Bold.ttf — 99.4/100
+_Same font as ScheherazadeNew-Bold.woff, ScheherazadeNew-Bold.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #80 ScheherazadeNew-Bold.woff — 99.4/100
+_Same font as ScheherazadeNew-Bold.ttf, ScheherazadeNew-Bold.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #81 ScheherazadeNew-Bold.woff2 — 99.4/100
+_Same font as ScheherazadeNew-Bold.ttf, ScheherazadeNew-Bold.woff._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #82 ScheherazadeNew-Medium.ttf — 99.4/100
+_Same font as ScheherazadeNew-Medium.woff, ScheherazadeNew-Medium.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #83 ScheherazadeNew-Medium.woff — 99.4/100
+_Same font as ScheherazadeNew-Medium.ttf, ScheherazadeNew-Medium.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #84 ScheherazadeNew-Medium.woff2 — 99.4/100
+_Same font as ScheherazadeNew-Medium.ttf, ScheherazadeNew-Medium.woff._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #85 ScheherazadeNew-Regular.ttf — 99.4/100
+_Same font as ScheherazadeNew-Regular.woff, ScheherazadeNew-Regular.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #86 ScheherazadeNew-Regular.woff — 99.4/100
+_Same font as ScheherazadeNew-Regular.ttf, ScheherazadeNew-Regular.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #87 ScheherazadeNew-Regular.woff2 — 99.4/100
+_Same font as ScheherazadeNew-Regular.ttf, ScheherazadeNew-Regular.woff._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #88 ScheherazadeNew-SemiBold.ttf — 99.4/100
+_Same font as ScheherazadeNew-SemiBold.woff, ScheherazadeNew-SemiBold.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #89 ScheherazadeNew-SemiBold.woff — 99.4/100
+_Same font as ScheherazadeNew-SemiBold.ttf, ScheherazadeNew-SemiBold.woff2._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #90 ScheherazadeNew-SemiBold.woff2 — 99.4/100
+_Same font as ScheherazadeNew-SemiBold.ttf, ScheherazadeNew-SemiBold.woff._
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina calt rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #91 _PDMS_Saleem_QuranFont Regular.ttf — 99.4/100
 Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
 
 - **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
@@ -100,7 +1095,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
 - **Any glyph or spacing problems?** No.
 - **Does my text need a different encoding for this font?** No.
 
-### #6 AmiriQuran.ttf — 99.4/100
+### #92 AmiriQuran-Regular.ttf — 99.4/100
 Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
 
 - **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
@@ -110,7 +1105,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
 - **Any glyph or spacing problems?** No.
 - **Does my text need a different encoding for this font?** No.
 
-### #7 AmiriQuranColored.ttf — 99.4/100
+### #93 AmiriQuran.ttf — 99.4/100
 Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
 
 - **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
@@ -120,7 +1115,17 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
 - **Any glyph or spacing problems?** No.
 - **Does my text need a different encoding for this font?** No.
 
-### #8 Al Qalam Quran Majeed Web Regular.ttf — 99.4/100
+### #94 AmiriQuranColored.ttf — 99.4/100
+Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
+
+- **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
+- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ⦗ ⦘ (lines d020:1). The browser will draw them with another font.
+- **Does it fit the script of my lines?** Script fit 99% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 75%; mixed Uthmani/IndoPak signs lines (1): 87%.
+- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
+- **Any glyph or spacing problems?** No.
+- **Does my text need a different encoding for this font?** No.
+
+### #95 Al Qalam Quran Majeed Web Regular.ttf — 99.4/100
 Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
 
 - **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
@@ -130,7 +1135,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
 - **Any glyph or spacing problems?** No.
 - **Does my text need a different encoding for this font?** No.
 
-### #9 Katibeh-Regular.ttf — 99.3/100
+### #96 Katibeh-Regular.ttf — 99.3/100
 Sample lines: d155:1, d002:1, d012:1, d001:1, d134:1, d020:1
 
 - **Does it render all my lines?** No. 2 of 302 lines do not render completely: d020:1, d134:1.
@@ -142,7 +1147,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d134:1, d020:1
 - **Any glyph or spacing problems?** No.
 - **Does my text need a different encoding for this font?** No.
 
-### #10 font-arabic2.woff2 — 96.4/100
+### #97 font-arabic2.woff2 — 96.4/100
 Sample lines: d155:1, d002:1, d012:1, d001:1, d002:2, d003:1
 
 - **Does it render all my lines?** No. 29 of 302 lines do not render completely: d002:1, d002:2, d003:1, d004:1, d005:1, d007:1, d008:1, d009:1, d010:1, d011:1, d011:2, d011:3 … +17.
@@ -157,7 +1162,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d002:2, d003:1
 - **Any glyph or spacing problems?** No.
 - **Does my text need a different encoding for this font?** Yes: your text has IndoPak sukun U+06E1 but this font only has standard sukun U+0652.
 
-### #11 MUHAMMADI QURANIC FONT.ttf — 96.4/100
+### #98 MUHAMMADI QURANIC FONT.ttf — 96.4/100
 Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
 
 - **Does it render all my lines?** No. 1 of 302 lines do not render completely: d020:1.
@@ -167,17 +1172,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1
 - **Any glyph or spacing problems?** No.
 - **Does my text need a different encoding for this font?** No.
 
-### #12 NotoNaskhArabic-Regular.ttf — 92.9/100
-Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1, d059:1
-
-- **Does it render all my lines?** No. 5 of 302 lines do not render completely: d020:1, d059:1, d059:2, d059:3, d268:1.
-- **Which characters are not rendered, and why?** Non-Arabic characters not rendered because the font has no glyph for it: ( ) * T e i m s ⦗ ⦘ (lines d020:1, d059:1, d059:2, d059:3, d268:1). The browser will draw them with another font.
-- **Does it fit the script of my lines?** Script fit 100% (character support, not visual style). Imlaei-like (standard Arabic with diacritics) lines (290): 100%; Uthmani-sign lines (10): 100%; IndoPak-style lines (1): 100%; mixed Uthmani/IndoPak signs lines (1): 100%.
-- **Will joining and mark positioning work?** Good. Joining: init medi fina rlig; mark positioning: mark; mark-to-mark: yes.
-- **Any glyph or spacing problems?** No.
-- **Does my text need a different encoding for this font?** No.
-
-### #13 KFGQPC Uthman Taha Naskh Regular.ttf — 90.9/100
+### #99 KFGQPC Uthman Taha Naskh Regular.ttf — 90.9/100
 _Same font as UthmanTN1.otf._
 Sample lines: d155:1, d002:1, d012:1, d001:1, d002:2, d003:1
 
@@ -195,7 +1190,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d002:2, d003:1
 - **Any glyph or spacing problems?** Yes: no no-break space (U+00A0).
 - **Does my text need a different encoding for this font?** Yes: your text has IndoPak sukun U+06E1 but this font only has standard sukun U+0652; your text has alef wasla U+0671 but this font only has plain alef U+0627.
 
-### #14 UthmanTN1.otf — 90.9/100
+### #100 UthmanTN1.otf — 90.9/100
 _Same font as KFGQPC Uthman Taha Naskh Regular.ttf._
 Sample lines: d155:1, d002:1, d012:1, d001:1, d002:2, d003:1
 
@@ -213,7 +1208,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d002:2, d003:1
 - **Any glyph or spacing problems?** Yes: no no-break space (U+00A0).
 - **Does my text need a different encoding for this font?** Yes: your text has IndoPak sukun U+06E1 but this font only has standard sukun U+0652; your text has alef wasla U+0671 but this font only has plain alef U+0627.
 
-### #15 UthmanicHafs_V22.ttf — 89.6/100
+### #101 UthmanicHafs_V22.ttf — 89.6/100
 Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1, d059:1
 
 - **Does it render all my lines?** No. 13 of 302 lines do not render completely: d012:1, d020:1, d059:1, d059:2, d059:3, d155:1, d179:1, d193:1, d260:2, d260:3, d263:1, d264:1 … +1.
@@ -225,7 +1220,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1, d059:1
 - **Any glyph or spacing problems?** No.
 - **Does my text need a different encoding for this font?** No.
 
-### #16 KFGQPC Uthmanic Script HAFS Regular.otf — 86.9/100
+### #102 KFGQPC Uthmanic Script HAFS Regular.otf — 86.9/100
 Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1, d059:1
 
 - **Does it render all my lines?** No. 13 of 302 lines do not render completely: d012:1, d020:1, d059:1, d059:2, d059:3, d155:1, d179:1, d193:1, d260:2, d260:3, d263:1, d264:1 … +1.
@@ -235,7 +1230,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1, d059:1
 - **Any glyph or spacing problems?** Yes: no no-break space (U+00A0).
 - **Does my text need a different encoding for this font?** No.
 
-### #17 KFGQPCNastaleeq-Regular.ttf — 86.9/100
+### #103 KFGQPCNastaleeq-Regular.ttf — 86.9/100
 Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1, d059:1
 
 - **Does it render all my lines?** No. 13 of 302 lines do not render completely: d012:1, d020:1, d059:1, d059:2, d059:3, d155:1, d179:1, d193:1, d260:2, d260:3, d263:1, d264:1 … +1.
@@ -245,7 +1240,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1, d059:1
 - **Any glyph or spacing problems?** Yes: no no-break space (U+00A0).
 - **Does my text need a different encoding for this font?** No.
 
-### #18 AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf — 86.1/100
+### #104 AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf — 86.1/100
 _Same font as Indopak Nastaleeq.ttf, font.ttf._
 Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1, d059:1
 
@@ -260,7 +1255,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1, d059:1
 - **Any glyph or spacing problems?** Yes: no no-break space (U+00A0).
 - **Does my text need a different encoding for this font?** No.
 
-### #19 font.ttf — 86.1/100
+### #105 font.ttf — 86.1/100
 _Same font as AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf, Indopak Nastaleeq.ttf._
 Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1, d059:1
 
@@ -275,7 +1270,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1, d059:1
 - **Any glyph or spacing problems?** Yes: no no-break space (U+00A0).
 - **Does my text need a different encoding for this font?** No.
 
-### #20 Indopak Nastaleeq.ttf — 86.1/100
+### #106 Indopak Nastaleeq.ttf — 86.1/100
 _Same font as AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf, font.ttf._
 Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1, d059:1
 
@@ -290,7 +1285,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1, d059:1
 - **Any glyph or spacing problems?** Yes: no no-break space (U+00A0).
 - **Does my text need a different encoding for this font?** No.
 
-### #21 me_quran_volt_newmet.ttf — 86.1/100
+### #107 me_quran_volt_newmet.ttf — 86.1/100
 Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1, d059:1
 
 - **Does it render all my lines?** No. 13 of 302 lines do not render completely: d012:1, d020:1, d059:1, d059:2, d059:3, d155:1, d179:1, d193:1, d260:2, d260:3, d263:1, d264:1 … +1.
@@ -300,7 +1295,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d020:1, d059:1
 - **Any glyph or spacing problems?** Yes: no no-break space (U+00A0).
 - **Does my text need a different encoding for this font?** No.
 
-### #22 DigitalKhattV2.otf — 83.2/100
+### #108 DigitalKhattV2.otf — 83.2/100
 Sample lines: d155:1, d002:1, d012:1, d001:1, d013:1, d014:1
 
 - **Does it render all my lines?** No. 61 of 302 lines do not render completely: d012:1, d013:1, d014:1, d018:1, d019:1, d020:1, d056:1, d059:1, d059:2, d059:3, d062:1, d067:2 … +49.
@@ -316,7 +1311,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d013:1, d014:1
   - 21 character(s) have an empty nominal glyph but are drawn correctly by OpenType shaping (checked with HarfBuzz), so they are not counted as failures: ب ن ق ت ؤ ش ز ذ خ إ ج ف غ أ ض ظ ث ة آ ئ ٱ
 - **Does my text need a different encoding for this font?** No.
 
-### #23 DigitalKhattIndoPak.otf — 82.9/100
+### #109 DigitalKhattIndoPak.otf — 82.9/100
 Sample lines: d155:1, d002:1, d012:1, d001:1, d008:1, d013:1
 
 - **Does it render all my lines?** No. 64 of 302 lines do not render completely: d008:1, d012:1, d013:1, d014:1, d018:1, d019:1, d020:1, d030:4, d038:1, d056:1, d059:1, d059:2 … +52.
@@ -333,7 +1328,7 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d008:1, d013:1
   - 21 character(s) have an empty nominal glyph but are drawn correctly by OpenType shaping (checked with HarfBuzz), so they are not counted as failures: ب ن ق ت ؤ ش ز ذ خ إ ج ف غ أ ض ظ ث ة آ ئ ٱ
 - **Does my text need a different encoding for this font?** Yes: your text has IndoPak sukun U+06E1 but this font only has standard sukun U+0652.
 
-### #24 KacstBook.ttf — 79.3/100
+### #110 KacstBook.ttf — 79.3/100
 Sample lines: d155:1, d002:1, d012:1, d001:1, d001:2, d002:2
 
 - **Does it render all my lines?** No. 52 of 302 lines do not render completely: d001:2, d002:1, d002:2, d003:1, d004:1, d005:1, d006:1, d007:1, d008:1, d009:1, d010:1, d011:1 … +40.
@@ -358,61 +1353,61 @@ Sample lines: d155:1, d002:1, d012:1, d001:1, d001:2, d002:2
 
 | Char | Unicode point | Unicode name | Severity | Uses | Line IDs | Fonts that fail | Why, and what to do |
 |---|---|---|---|---|---|---|---|
-| ◌ٗ | U+0657 | Arabic Inverted Damma | blocking | 2 | d134:1 | 5 of 24 | Not rendered because the font has no glyph for it (5 fonts). Use a font that has it (see C1). |
-| ◌ۗ | U+06D7 | Arabic Small High Ligature Qaf With Lam With Alef Maksura | blocking | 3 | d008:1, d030:4, d038:1 | 5 of 24 | Not rendered because the font has no glyph for it (5 fonts). Use a font that has it (see C1). |
-| ◌ۡ | U+06E1 | Arabic Small High Dotless Head Of Khah | blocking | 1 | d252:1 | 5 of 24 | Not rendered because the font encodes this sign differently (5 fonts). Use a font that has it (see C1). |
-| ٦ | U+0666 | Arabic-Indic Digit Six | blocking | 1 | d020:1 | 4 of 24 | Not rendered because the glyph is empty (draws nothing) (4 fonts). Use a font that has it (see C1). |
-| ٧ | U+0667 | Arabic-Indic Digit Seven | blocking | 1 | d020:1 | 4 of 24 | Not rendered because the glyph is empty (draws nothing) (4 fonts). Use a font that has it (see C1). |
-| ◌ۖ | U+06D6 | Arabic Small High Ligature Sad With Lam With Alef Maksura | blocking | 22 | d002:1, d002:2, d003:1, d004:1, d005:1, d011:1 … +11 | 4 of 24 | Not rendered because the font has no glyph for it (4 fonts). Use a font that has it (see C1). |
-| ◌ۚ | U+06DA | Arabic Small High Jeem | blocking | 12 | d007:1, d009:1, d010:1, d011:2, d011:3, d026:1 … +3 | 4 of 24 | Not rendered because the font has no glyph for it (4 fonts). Use a font that has it (see C1). |
-| ٱ | U+0671 | Arabic Letter Alef Wasla | blocking | 1 | d252:1 | 3 of 24 | Not rendered because the font encodes this sign differently (3 fonts). Use a font that has it (see C1). |
-| ، | U+060C | Arabic Comma | blocking | 249 | d013:1, d014:1, d018:1, d019:1, d020:1, d056:1 … +46 | 2 of 24 | Not rendered because the font has no glyph for it (2 fonts). Use a font that has it (see C1). |
-| ؟ | U+061F | Arabic Question Mark | blocking | 2 | d159:1 | 2 of 24 | Not rendered because the font has no glyph for it (2 fonts). Use a font that has it (see C1). |
-| ◌ٰ | U+0670 | Arabic Letter Superscript Alef | blocking | 30 | d001:2, d002:1, d004:1, d006:1, d008:1, d010:1 … +16 | 1 of 24 | Not rendered because the font has no glyph for it (1 font). Use a font that has it (see C1). |
-| ⦗ | U+2997 | Left Black Tortoise Shell Bracket | fallback | 1 | d020:1 | 24 of 24 | Not rendered by any of the 24 fonts: none has a glyph for it. Replace or remove it in the text, or add a font that has it. |
-| ⦘ | U+2998 | Right Black Tortoise Shell Bracket | fallback | 1 | d020:1 | 24 of 24 | Not rendered by any of the 24 fonts: none has a glyph for it. Replace or remove it in the text, or add a font that has it. |
-| T | U+0054 | Latin Capital Letter T | fallback | 3 | d059:1, d059:2, d059:3 | 13 of 24 | Not rendered because the font has no glyph for it (13 fonts). The browser falls back to another font; add a fallback font (see C4). |
-| e | U+0065 | Latin Small Letter E | fallback | 3 | d059:1, d059:2, d059:3 | 13 of 24 | Not rendered because the font has no glyph for it (13 fonts). The browser falls back to another font; add a fallback font (see C4). |
-| i | U+0069 | Latin Small Letter I | fallback | 3 | d059:1, d059:2, d059:3 | 13 of 24 | Not rendered because the font has no glyph for it (13 fonts). The browser falls back to another font; add a fallback font (see C4). |
-| m | U+006D | Latin Small Letter M | fallback | 3 | d059:1, d059:2, d059:3 | 13 of 24 | Not rendered because the font has no glyph for it (13 fonts). The browser falls back to another font; add a fallback font (see C4). |
-| s | U+0073 | Latin Small Letter S | fallback | 3 | d059:1, d059:2, d059:3 | 13 of 24 | Not rendered because the font has no glyph for it (13 fonts). The browser falls back to another font; add a fallback font (see C4). |
-| * | U+002A | Asterisk | fallback | 2 | d268:1 | 11 of 24 | Not rendered because the font has no glyph for it (11 fonts). The browser falls back to another font; add a fallback font (see C4). |
-| ( | U+0028 | Left Parenthesis | fallback | 3 | d059:1, d059:2, d059:3 | 10 of 24 | Not rendered because the glyph is empty (draws nothing) (3 fonts); the font has no glyph for it (7 fonts). The browser falls back to another font; add a fallback font (see C4). |
-| ) | U+0029 | Right Parenthesis | fallback | 3 | d059:1, d059:2, d059:3 | 10 of 24 | Not rendered because the glyph is empty (draws nothing) (3 fonts); the font has no glyph for it (7 fonts). The browser falls back to another font; add a fallback font (see C4). |
-| , | U+002C | Comma | fallback | 4 | d179:1 | 10 of 24 | Not rendered because the font has no glyph for it (10 fonts). The browser falls back to another font; add a fallback font (see C4). |
-| . | U+002E | Full Stop | fallback | 12 | d012:1, d155:1, d193:1, d260:2, d260:3, d263:1 … +1 | 10 of 24 | Not rendered because the font has no glyph for it (10 fonts). The browser falls back to another font; add a fallback font (see C4). |
-| 3 | U+0033 | Digit Three | fallback | 3 | d059:1, d059:2, d059:3 | 7 of 24 | Not rendered because the font has no glyph for it (7 fonts). The browser falls back to another font; add a fallback font (see C4). |
+| ◌ٗ | U+0657 | Arabic Inverted Damma | blocking | 2 | d134:1 | 5 of 110 | Not rendered because the font has no glyph for it (5 fonts). Use a font that has it (see C1). |
+| ◌ۗ | U+06D7 | Arabic Small High Ligature Qaf With Lam With Alef Maksura | blocking | 3 | d008:1, d030:4, d038:1 | 5 of 110 | Not rendered because the font has no glyph for it (5 fonts). Use a font that has it (see C1). |
+| ◌ۡ | U+06E1 | Arabic Small High Dotless Head Of Khah | blocking | 1 | d252:1 | 5 of 110 | Not rendered because the font encodes this sign differently (5 fonts). Use a font that has it (see C1). |
+| ٦ | U+0666 | Arabic-Indic Digit Six | blocking | 1 | d020:1 | 4 of 110 | Not rendered because the glyph is empty (draws nothing) (4 fonts). Use a font that has it (see C1). |
+| ٧ | U+0667 | Arabic-Indic Digit Seven | blocking | 1 | d020:1 | 4 of 110 | Not rendered because the glyph is empty (draws nothing) (4 fonts). Use a font that has it (see C1). |
+| ◌ۖ | U+06D6 | Arabic Small High Ligature Sad With Lam With Alef Maksura | blocking | 22 | d002:1, d002:2, d003:1, d004:1, d005:1, d011:1 … +11 | 4 of 110 | Not rendered because the font has no glyph for it (4 fonts). Use a font that has it (see C1). |
+| ◌ۚ | U+06DA | Arabic Small High Jeem | blocking | 12 | d007:1, d009:1, d010:1, d011:2, d011:3, d026:1 … +3 | 4 of 110 | Not rendered because the font has no glyph for it (4 fonts). Use a font that has it (see C1). |
+| ٱ | U+0671 | Arabic Letter Alef Wasla | blocking | 1 | d252:1 | 3 of 110 | Not rendered because the font encodes this sign differently (3 fonts). Use a font that has it (see C1). |
+| ، | U+060C | Arabic Comma | blocking | 249 | d013:1, d014:1, d018:1, d019:1, d020:1, d056:1 … +46 | 2 of 110 | Not rendered because the font has no glyph for it (2 fonts). Use a font that has it (see C1). |
+| ؟ | U+061F | Arabic Question Mark | blocking | 2 | d159:1 | 2 of 110 | Not rendered because the font has no glyph for it (2 fonts). Use a font that has it (see C1). |
+| ◌ٰ | U+0670 | Arabic Letter Superscript Alef | blocking | 30 | d001:2, d002:1, d004:1, d006:1, d008:1, d010:1 … +16 | 1 of 110 | Not rendered because the font has no glyph for it (1 font). Use a font that has it (see C1). |
+| ⦗ | U+2997 | Left Black Tortoise Shell Bracket | fallback | 1 | d020:1 | 110 of 110 | Not rendered by any of the 110 fonts: none has a glyph for it. Replace or remove it in the text, or add a font that has it. |
+| ⦘ | U+2998 | Right Black Tortoise Shell Bracket | fallback | 1 | d020:1 | 110 of 110 | Not rendered by any of the 110 fonts: none has a glyph for it. Replace or remove it in the text, or add a font that has it. |
+| T | U+0054 | Latin Capital Letter T | fallback | 3 | d059:1, d059:2, d059:3 | 12 of 110 | Not rendered because the font has no glyph for it (12 fonts). The browser falls back to another font; add a fallback font (see C4). |
+| e | U+0065 | Latin Small Letter E | fallback | 3 | d059:1, d059:2, d059:3 | 12 of 110 | Not rendered because the font has no glyph for it (12 fonts). The browser falls back to another font; add a fallback font (see C4). |
+| i | U+0069 | Latin Small Letter I | fallback | 3 | d059:1, d059:2, d059:3 | 12 of 110 | Not rendered because the font has no glyph for it (12 fonts). The browser falls back to another font; add a fallback font (see C4). |
+| m | U+006D | Latin Small Letter M | fallback | 3 | d059:1, d059:2, d059:3 | 12 of 110 | Not rendered because the font has no glyph for it (12 fonts). The browser falls back to another font; add a fallback font (see C4). |
+| s | U+0073 | Latin Small Letter S | fallback | 3 | d059:1, d059:2, d059:3 | 12 of 110 | Not rendered because the font has no glyph for it (12 fonts). The browser falls back to another font; add a fallback font (see C4). |
+| * | U+002A | Asterisk | fallback | 2 | d268:1 | 10 of 110 | Not rendered because the font has no glyph for it (10 fonts). The browser falls back to another font; add a fallback font (see C4). |
+| , | U+002C | Comma | fallback | 4 | d179:1 | 10 of 110 | Not rendered because the font has no glyph for it (10 fonts). The browser falls back to another font; add a fallback font (see C4). |
+| . | U+002E | Full Stop | fallback | 12 | d012:1, d155:1, d193:1, d260:2, d260:3, d263:1 … +1 | 10 of 110 | Not rendered because the font has no glyph for it (10 fonts). The browser falls back to another font; add a fallback font (see C4). |
+| ( | U+0028 | Left Parenthesis | fallback | 3 | d059:1, d059:2, d059:3 | 9 of 110 | Not rendered because the glyph is empty (draws nothing) (3 fonts); the font has no glyph for it (6 fonts). The browser falls back to another font; add a fallback font (see C4). |
+| ) | U+0029 | Right Parenthesis | fallback | 3 | d059:1, d059:2, d059:3 | 9 of 110 | Not rendered because the glyph is empty (draws nothing) (3 fonts); the font has no glyph for it (6 fonts). The browser falls back to another font; add a fallback font (see C4). |
+| 3 | U+0033 | Digit Three | fallback | 3 | d059:1, d059:2, d059:3 | 7 of 110 | Not rendered because the font has no glyph for it (7 fonts). The browser falls back to another font; add a fallback font (see C4). |
 
 Which font fails on which character (red × = not rendered, green ✓ = rendered). Hover a column head for the font name.
 
-| Character | #1 | #2 | #3 | #4 | #5 | #6 | #7 | #8 | #9 | #10 | #11 | #12 | #13 | #14 | #15 | #16 | #17 | #18 | #19 | #20 | #21 | #22 | #23 | #24 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ◌ٗ U+0657 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | × |
-| ◌ۗ U+06D7 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × |
-| ◌ۡ U+06E1 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × |
-| ٦ U+0666 | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | ✓ | ✓ | ✓ | ✓ |
-| ٧ U+0667 | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | ✓ | ✓ | ✓ | ✓ |
-| ◌ۖ U+06D6 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × |
-| ◌ۚ U+06DA | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × |
-| ٱ U+0671 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × |
-| ، U+060C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | ✓ |
-| ؟ U+061F | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | ✓ |
-| ◌ٰ U+0670 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × |
-| ⦗ U+2997 | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × |
-| ⦘ U+2998 | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × |
-| T U+0054 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × | × | × | × | × |
-| e U+0065 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × | × | × | × | × |
-| i U+0069 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × | × | × | × | × |
-| m U+006D | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × | × | × | × | × |
-| s U+0073 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × | × | × | × | × |
-| * U+002A | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | × | × | × | × | × | × | × | × | × | × |
-| ( U+0028 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × |
-| ) U+0029 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × |
-| , U+002C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × | × |
-| . U+002E | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × | × |
-| 3 U+0033 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | × | × | × | × |
+| Character | #1 | #2 | #3 | #4 | #5 | #6 | #7 | #8 | #9 | #10 | #11 | #12 | #13 | #14 | #15 | #16 | #17 | #18 | #19 | #20 | #21 | #22 | #23 | #24 | #25 | #26 | #27 | #28 | #29 | #30 | #31 | #32 | #33 | #34 | #35 | #36 | #37 | #38 | #39 | #40 | #41 | #42 | #43 | #44 | #45 | #46 | #47 | #48 | #49 | #50 | #51 | #52 | #53 | #54 | #55 | #56 | #57 | #58 | #59 | #60 | #61 | #62 | #63 | #64 | #65 | #66 | #67 | #68 | #69 | #70 | #71 | #72 | #73 | #74 | #75 | #76 | #77 | #78 | #79 | #80 | #81 | #82 | #83 | #84 | #85 | #86 | #87 | #88 | #89 | #90 | #91 | #92 | #93 | #94 | #95 | #96 | #97 | #98 | #99 | #100 | #101 | #102 | #103 | #104 | #105 | #106 | #107 | #108 | #109 | #110 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ◌ٗ U+0657 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | × |
+| ◌ۗ U+06D7 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × |
+| ◌ۡ U+06E1 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × |
+| ٦ U+0666 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | ✓ | ✓ | ✓ | ✓ |
+| ٧ U+0667 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | ✓ | ✓ | ✓ | ✓ |
+| ◌ۖ U+06D6 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × |
+| ◌ۚ U+06DA | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × |
+| ٱ U+0671 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × |
+| ، U+060C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | ✓ |
+| ؟ U+061F | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | ✓ |
+| ◌ٰ U+0670 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × |
+| ⦗ U+2997 | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × |
+| ⦘ U+2998 | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × | × |
+| T U+0054 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × | × | × | × |
+| e U+0065 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × | × | × | × |
+| i U+0069 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × | × | × | × |
+| m U+006D | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × | × | × | × |
+| s U+0073 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × | × | × | × |
+| * U+002A | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × | × |
+| , U+002C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × | × |
+| . U+002E | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × | × |
+| ( U+0028 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × |
+| ) U+0029 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | × | × | × | × | × | × |
+| 3 U+0033 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | × | × | × | × | × |
 
-Columns are the font ranks of C1: #1 Amiri-Regular.ttf · #2 NotoSansArabic-VariableFont_wdth_wght.ttf · #3 Scheherazade-Bold.ttf · #4 Scheherazade-Regular.ttf · #5 _PDMS_Saleem_QuranFont Regular.ttf · #6 AmiriQuran.ttf · #7 AmiriQuranColored.ttf · #8 Al Qalam Quran Majeed Web Regular.ttf · #9 Katibeh-Regular.ttf · #10 font-arabic2.woff2 · #11 MUHAMMADI QURANIC FONT.ttf · #12 NotoNaskhArabic-Regular.ttf · #13 KFGQPC Uthman Taha Naskh Regular.ttf · #14 UthmanTN1.otf · #15 UthmanicHafs_V22.ttf · #16 KFGQPC Uthmanic Script HAFS Regular.otf · #17 KFGQPCNastaleeq-Regular.ttf · #18 AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf · #19 font.ttf · #20 Indopak Nastaleeq.ttf · #21 me_quran_volt_newmet.ttf · #22 DigitalKhattV2.otf · #23 DigitalKhattIndoPak.otf · #24 KacstBook.ttf.
+Columns are the font ranks of C1: #1 Amiri-Regular.ttf · #2 Harmattan-Bold.ttf · #3 Harmattan-Bold.woff · #4 Harmattan-Bold.woff2 · #5 Harmattan-Medium.ttf · #6 Harmattan-Medium.woff · #7 Harmattan-Medium.woff2 · #8 Harmattan-Regular.ttf · #9 Harmattan-Regular.woff · #10 Harmattan-Regular.woff2 · #11 Harmattan-SemiBold.ttf · #12 Harmattan-SemiBold.woff · #13 Harmattan-SemiBold.woff2 · #14 Lateef-Bold.ttf · #15 Lateef-Bold.woff · #16 Lateef-Bold.woff2 · #17 Lateef-ExtraBold.ttf · #18 Lateef-ExtraBold.woff · #19 Lateef-ExtraBold.woff2 · #20 Lateef-ExtraLight.ttf · #21 Lateef-ExtraLight.woff · #22 Lateef-ExtraLight.woff2 · #23 Lateef-Light.ttf · #24 Lateef-Light.woff · #25 Lateef-Light.woff2 · #26 Lateef-Medium.ttf · #27 Lateef-Medium.woff · #28 Lateef-Medium.woff2 · #29 Lateef-Regular.ttf · #30 Lateef-Regular.woff · #31 Lateef-Regular.woff2 · #32 Lateef-SemiBold.ttf · #33 Lateef-SemiBold.woff · #34 Lateef-SemiBold.woff2 · #35 NotoNaskhArabic-Bold.ttf · #36 NotoNaskhArabic-Medium.ttf · #37 NotoNaskhArabic-Regular.ttf · #38 NotoNaskhArabic-SemiBold.ttf · #39 NotoNaskhArabic-VariableFont_wght.ttf · #40 NotoSansArabic-Black.ttf · #41 NotoSansArabic-Bold.ttf · #42 NotoSansArabic-ExtraBold.ttf · #43 NotoSansArabic-ExtraLight.ttf · #44 NotoSansArabic-Light.ttf · #45 NotoSansArabic-Medium.ttf · #46 NotoSansArabic-Regular.ttf · #47 NotoSansArabic-SemiBold.ttf · #48 NotoSansArabic-Thin.ttf · #49 NotoSansArabic-VariableFont_wdth,wght.ttf · #50 NotoSansArabic_Condensed-Black.ttf · #51 NotoSansArabic_Condensed-Bold.ttf · #52 NotoSansArabic_Condensed-ExtraBold.ttf · #53 NotoSansArabic_Condensed-ExtraLight.ttf · #54 NotoSansArabic_Condensed-Light.ttf · #55 NotoSansArabic_Condensed-Medium.ttf · #56 NotoSansArabic_Condensed-Regular.ttf · #57 NotoSansArabic_Condensed-SemiBold.ttf · #58 NotoSansArabic_Condensed-Thin.ttf · #59 NotoSansArabic_ExtraCondensed-Black.ttf · #60 NotoSansArabic_ExtraCondensed-Bold.ttf · #61 NotoSansArabic_ExtraCondensed-ExtraBold.ttf · #62 NotoSansArabic_ExtraCondensed-ExtraLight.ttf · #63 NotoSansArabic_ExtraCondensed-Light.ttf · #64 NotoSansArabic_ExtraCondensed-Medium.ttf · #65 NotoSansArabic_ExtraCondensed-Regular.ttf · #66 NotoSansArabic_ExtraCondensed-SemiBold.ttf · #67 NotoSansArabic_ExtraCondensed-Thin.ttf · #68 NotoSansArabic_SemiCondensed-Black.ttf · #69 NotoSansArabic_SemiCondensed-Bold.ttf · #70 NotoSansArabic_SemiCondensed-ExtraBold.ttf · #71 NotoSansArabic_SemiCondensed-ExtraLight.ttf · #72 NotoSansArabic_SemiCondensed-Light.ttf · #73 NotoSansArabic_SemiCondensed-Medium.ttf · #74 NotoSansArabic_SemiCondensed-Regular.ttf · #75 NotoSansArabic_SemiCondensed-SemiBold.ttf · #76 NotoSansArabic_SemiCondensed-Thin.ttf · #77 Scheherazade-Bold.ttf · #78 Scheherazade-Regular.ttf · #79 ScheherazadeNew-Bold.ttf · #80 ScheherazadeNew-Bold.woff · #81 ScheherazadeNew-Bold.woff2 · #82 ScheherazadeNew-Medium.ttf · #83 ScheherazadeNew-Medium.woff · #84 ScheherazadeNew-Medium.woff2 · #85 ScheherazadeNew-Regular.ttf · #86 ScheherazadeNew-Regular.woff · #87 ScheherazadeNew-Regular.woff2 · #88 ScheherazadeNew-SemiBold.ttf · #89 ScheherazadeNew-SemiBold.woff · #90 ScheherazadeNew-SemiBold.woff2 · #91 _PDMS_Saleem_QuranFont Regular.ttf · #92 AmiriQuran-Regular.ttf · #93 AmiriQuran.ttf · #94 AmiriQuranColored.ttf · #95 Al Qalam Quran Majeed Web Regular.ttf · #96 Katibeh-Regular.ttf · #97 font-arabic2.woff2 · #98 MUHAMMADI QURANIC FONT.ttf · #99 KFGQPC Uthman Taha Naskh Regular.ttf · #100 UthmanTN1.otf · #101 UthmanicHafs_V22.ttf · #102 KFGQPC Uthmanic Script HAFS Regular.otf · #103 KFGQPCNastaleeq-Regular.ttf · #104 AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf · #105 font.ttf · #106 Indopak Nastaleeq.ttf · #107 me_quran_volt_newmet.ttf · #108 DigitalKhattV2.otf · #109 DigitalKhattIndoPak.otf · #110 KacstBook.ttf.
 
 Blocking = an Arabic letter, mark or sign: the text cannot be shown correctly in that font. Fallback = a Latin letter, digit, punctuation or symbol: the browser draws it with a different font, so the text is readable but the look changes. Support is judged from each font's character map (no decomposition or look-alike substitution); a mapped glyph that is empty counts as not rendered. The same facts per font, with the affected lines, are on each card in C1.
 
@@ -424,107 +1419,107 @@ These characters have no glyph of their own in those fonts, but the font draws t
 
 ## C3. Which lines fail, and how many fonts fail on each?
 
-**Answer:** 97 of 302 lines fail in at least one font (1 fail in all 24); the other 205 render completely in every font.
+**Answer:** 97 of 302 lines fail in at least one font (1 fail in all 110); the other 205 render completely in every font.
 
 | Line ID | Dua | Text (red = Arabic character some font cannot render, yellow = non-Arabic) | Characters at fault | Fonts that fail | Fonts that render it |
 |---|---|---|---|---|---|
-| d020:1 | d020 | الْحَمْدُ لِلَّهِ الَّذِي لَا يَنْسَى مَنْ ذَكَرَهُ، وَالْحَمْدُ ⦗٧٦⦘ لِلَّهِ الَّذِي لَا يَخِيبُ مَنْ دَعَاهُ، وَالْحَمْدُ لِلَّهِ الَّذِي مَنْ وَثِقَ بِهِ لَمْ يَكِلْهُ إِلَى غَيْرِهِ، وَالْحَمْدُ لِلَّهِ الَّذِي يَجْزِي بِالْإِحْسَانِ إِحْسَانًا، وَالْحَمْدُ لِلَّهِ الَّذِي يَجْزِي بِالصَّبِرِ نَجَاةً، وَالْحَمْدُ لِلَّهِ الَّذِي هُوَ يَكْشِفُ ضُرَّنَا بَعْدَ كَرْبِنَا، وَالْحَمْدُ لِلَّهِ الَّذِي هُوَ ثِقَتُنَا حِينَ يَسُوءُ ظَنُّنَّا بِأَعْمَالِنَا، وَالْحَمْدُ لِلَّهِ الَّذِي هُوَ رَجَاؤُنَا حِينَ تَنْقَطِعُ الْحِيَلُ عَنَّا | ، U+060C ٦ U+0666 ٧ U+0667 ⦗ U+2997 ⦘ U+2998 | 24 of 24 | 0 of 24 |
-| d059:1 | d059 | اللَّهُ أَكْبَرُ كَبِيرًا (3 Times) | ( U+0028 ) U+0029 3 U+0033 T U+0054 e U+0065 i U+0069 m U+006D s U+0073 | 13 of 24 | 11 of 24 |
-| d059:2 | d059 | الْحَمْدُ لِلَّهِ كَثِيرًا (3 Times) | ( U+0028 ) U+0029 3 U+0033 T U+0054 e U+0065 i U+0069 m U+006D s U+0073 | 13 of 24 | 11 of 24 |
-| d059:3 | d059 | سُبْحَانَ اللَّهِ بُكْرَةً وَأَصِيلاً (3 Times) | ( U+0028 ) U+0029 3 U+0033 T U+0054 e U+0065 i U+0069 m U+006D s U+0073 | 13 of 24 | 11 of 24 |
-| d268:1 | d268 | الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ * الرَّحْمَنِ الرَّحِيمِ * مَلِكِ يَوْمِ الدِّينِ لاَ إِلَهَ إِلاَّ اللَّهُ يَفْعَلُ مَا يُرِيدُ اللَّهُمَّ أَنْتَ اللَّهُ لاَ إِلَهَ إِلاَّ أَنْتَ الْغَنِيُّ وَنَحْنُ الْفُقَرَاءُ أَنْزِلْ عَلَيْنَا الْغَيْثَ وَاجْعَلْ مَا أَنْزَلْتَ لَنَا قُوَّةً وَبَلاَغًا إِلَى حِينٍ | * U+002A | 11 of 24 | 13 of 24 |
-| d012:1 | d012 | الْحَمْدُ لِلَّهِ نَحْمَدُهُ وَنَسْتَعِينُهُ وَنَعُوذُ بِاللَّهِ مِنْ شُرُورِ أَنْفُسِنَا وَمِنْ سَيِّئَاتِ أَعْمَالِنَا مَنْ يَهْدِهِ اللَّهُ فَلاَ مُضِلَّ لَهُ وَمَنْ يُضْلِلْ فَلاَ هَادِيَ لَهُ وَأَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ وَأَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ . أَمَّا بَعْدُ | . U+002E | 10 of 24 | 14 of 24 |
-| d155:1 | d155 | اللَّهُمَّ لَكَ الْحَمْدُ كُلُّهُ، اللَّهُمَّ لاَ قَابِضَ لِمَا بَسَطْتَ، وَلاَ مُقَرِّبَ لِمَا بَاعَدْتَ، وَلاَ مُبَاعِدَ لِمَا قَرَّبْتَ، وَلاَ مُعْطِيَ لِمَا مَنَعْتَ، وَلاَ مَانِعَ لِمَا أَعْطَيْتَ. اللَّهُمَّ ابْسُطْ عَلَيْنَا مِنْ بَرَكَاتِكَ وَرَحْمَتِكَ وَفَضْلِكَ وَرِزْقِكَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ النَّعِيمَ الْمُقِيمَ الَّذِي لاَ يَحُولُ وَلاَ يَزُولُ. اللَّهُمَّ إِنِّي أَسْأَلُكَ النَّعِيمَ يَوْمَ الْعَيْلَةِ، وَالأَمْنَ يَوْمَ الْحَرْبِ، اللَّهُمَّ عَائِذًا بِكَ مِنْ سُوءِ مَا أَعْطَيْتَنَا، وَشَرِّ مَا مَنَعْتَ مِنَّا. اللَّهُمَّ حَبِّبْ إِلَيْنَا الإِيمَانَ وَزَيِّنْهُ فِي قُلُوبِنَا، وَكَرِّهْ إِلَيْنَا الْكُفْرَ وَالْفُسُوقَ وَالْعِصْيَانَ، وَاجْعَلْنَا مِنَ الرَّاشِدِينَ. اللَّهُمَّ تَوَفَّنَا مُسْلِمِينَ، وَأَحْيِنَا مُسْلِمِينَ، وَأَلْحِقْنَا بِالصَّالِحِينَ، غَيْرَ خَزَايَا وَلاَ مَفْتُونِينَ. اللَّهُمَّ قَاتِلِ الْكَفَرَةَ الَّذِينَ يَصُدُّونَ عَنْ سَبِيلِكَ، وَيُكَذِّبُونَ رُسُلَكَ، وَاجْعَلْ عَلَيْهِمْ رِجْزَكَ وَعَذَابَكَ. اللَّهُمَّ قَاتِلِ الْكَفَرَةَ الَّذِينَ أُوتُوا الْكِتَابَ، إِلَهَ الْحَقِّ | . U+002E ، U+060C | 10 of 24 | 14 of 24 |
-| d179:1 | d179 | أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ الَّتِي لَا يُجَاوِزُهُنَّ بَرٌّ وَلَا فَاجِرٌ مِنْ شَرِّ مَا خَلَقَ وَذَرَأَ وَبَرَأَ , وَمِنْ شَرِّ مَا يَنْزِلُ مِنَ السَّمَاءِ وَمِنْ شَرِّ مَا يَعْرُجُ فِيهَا , وَمِنْ شَرِّ مَا ذَرَأَ فِي الْأَرْضِ وَمِنْ شَرِّ مَا يَخْرُجُ مِنْهَا , وَمِنْ شَرِّ فِتَنِ اللَّيْلِ وَالنَّهَارِ , وَمِنْ شَرِّ كُلِّ طَارِقٍ إِلَّا طَارِقًا يَطْرُقُ بِخَيْرٍ يَا رَحْمَنُ | , U+002C | 10 of 24 | 14 of 24 |
-| d193:1 | d193 | اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُورًا وَفِي لِسَانِي نُورًا وَاجْعَلْ فِي سَمْعِي نُورًا وَاجْعَلْ فِي بَصَرِي نُورًا وَاجْعَلْ مِنْ خَلْفِي نُورًا وَمِنْ أَمَامِي نُورًا وَاجْعَلْ مِنْ فَوْقِي نُورًا وَمِنْ تَحْتِي نُورًا . اللَّهُمَّ أَعْطِنِي نُورًا | . U+002E | 10 of 24 | 14 of 24 |
-| d260:2 | d260 | اللَّهُمَّ إِنَّا أَعُوذُ بِكَ مِنْ جَهْدِ الْبَلاَءِ، وَدَرَكِ الشَّقَاءِ، وَسُوءِ الْقَضَاءِ، وَشَمَاتَةِ الأَعْدَاءِ. | . U+002E ، U+060C | 10 of 24 | 14 of 24 |
-| d260:3 | d260 | اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ جَهْدِ الْبَلاَءِ، وَدَرَكِ الشَّقَاءِ، وَسُوءِ الْقَضَاءِ، وَشَمَاتَةِ الأَعْدَاءِ. | . U+002E ، U+060C | 10 of 24 | 14 of 24 |
-| d263:1 | d263 | اللهُمَّ أَعِزَّ الإِسْلامَ وَالمُسْلِمِينَ، اللهُمَّ أَعِزَّ الإِسْلامَ وَالمُسْلِمِينَ، وَأَذِلَّ الشِّرْكَ وَالمُشْرِكِينَ وَدَمِّرْ أَعْدآءَ الدِّينِ وَاحْمِ حَوْزَةَ الإسْلامِ يَا رَبَّ العَالَمِينَ. | . U+002E ، U+060C | 10 of 24 | 14 of 24 |
-| d264:1 | d264 | اللهُمَّ انْصُرْ دِينَكَ وَكِتَابَكَ وَسُنَّةَ نَبِيِّكَ وَعِبادَكَ المُوَحِّدينَ. | . U+002E | 10 of 24 | 14 of 24 |
-| d008:1 | d008 | الْحَمْدُ لِلَّهِ وَسَلَامٌ عَلَىٰ عِبَادِهِ الَّذِينَ اصْطَفَىٰ ۗ | ◌ٰ U+0670 ◌ۗ U+06D7 | 5 of 24 | 19 of 24 |
-| d030:4 | d030 | رَبَّنَا وَآتِنَا مَا وَعَدْتَنَا عَلَىٰ رُسُلِكَ وَلَا تُخْزِنَا يَوْمَ الْقِيَامَةِ ۗ إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ | ◌ٰ U+0670 ◌ۗ U+06D7 | 5 of 24 | 19 of 24 |
-| d038:1 | d038 | رَبَّنَا إِنَّكَ تَعْلَمُ مَا نُخْفِي وَمَا نُعْلِنُ ۗ وَمَا يَخْفَىٰ عَلَى اللَّهِ مِنْ شَيْءٍ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ | ◌ٰ U+0670 ◌ۗ U+06D7 | 5 of 24 | 19 of 24 |
-| d134:1 | d134 | اَللّٰهُمَّ اَرِنَا الْحَقَّ حَقًّا وَّ ارْزُقْنَا اتِّبَاعَهٗ وَ اَرِنَا الْبَاطِلَ بَاطِلًا وَّ ارْزُقْنَا اجْتِنَابَهٗ | ◌ٗ U+0657 ◌ٰ U+0670 | 5 of 24 | 19 of 24 |
-| d252:1 | d252 | لِوَجۡهِ ٱللَّهِ | ٱ U+0671 ◌ۡ U+06E1 | 5 of 24 | 19 of 24 |
-| d002:1 | d002 | قُلِ اللَّهُمَّ مَالِكَ الْمُلْكِ تُؤْتِي الْمُلْكَ مَنْ تَشَاءُ وَتَنْزِعُ الْمُلْكَ مِمَّنْ تَشَاءُ وَتُعِزُّ مَنْ تَشَاءُ وَتُذِلُّ مَنْ تَشَاءُ ۖ بِيَدِكَ الْخَيْرُ ۖ إِنَّكَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ | ◌ٰ U+0670 ◌ۖ U+06D6 | 4 of 24 | 20 of 24 |
-| d002:2 | d002 | تُولِجُ اللَّيْلَ فِي النَّهَارِ وَتُولِجُ النَّهَارَ فِي اللَّيْلِ ۖ وَتُخْرِجُ الْحَيَّ مِنَ الْمَيِّتِ وَتُخْرِجُ الْمَيِّتَ مِنَ الْحَيِّ ۖ وَتَرْزُقُ مَنْ تَشَاءُ بِغَيْرِ حِسَابٍ | ◌ۖ U+06D6 | 4 of 24 | 20 of 24 |
-| d003:1 | d003 | الْحَمْدُ لِلَّهِ الَّذِي خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ وَجَعَلَ الظُّلُمَاتِ وَالنُّورَ ۖ ثُمَّ الَّذِينَ كَفَرُوا بِرَبِّهِمْ يَعْدِلُونَ | ◌ۖ U+06D6 | 4 of 24 | 20 of 24 |
-| d004:1 | d004 | الْحَمْدُ لِلَّهِ الَّذِي هَدَانَا لِهَـٰذَا وَمَا كُنَّا لِنَهْتَدِيَ لَوْلَا أَنْ هَدَانَا اللَّهُ ۖ لَقَدْ جَاءَتْ رُسُلُ رَبِّنَا بِالْحَقِّ ۖ | ◌ٰ U+0670 ◌ۖ U+06D6 | 4 of 24 | 20 of 24 |
-| d005:1 | d005 | الْحَمْدُ لِلَّهِ الَّذِي لَمْ يَتَّخِذْ وَلَدًا وَلَمْ يَكُنْ لَهُ شَرِيكٌ فِي الْمُلْكِ وَلَمْ يَكُنْ لَهُ وَلِيٌّ مِنَ الذُّلِّ ۖ | ◌ۖ U+06D6 | 4 of 24 | 20 of 24 |
-| d007:1 | d007 | مَا شَاءَ اللَّهُ لَا قُوَّةَ إِلَّا بِاللَّهِ ۚ | ◌ۚ U+06DA | 4 of 24 | 20 of 24 |
-| d009:1 | d009 | الْحَمْدُ لِلَّهِ الَّذِي لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ وَلَهُ الْحَمْدُ فِي الْآخِرَةِ ۚ وَهُوَ الْحَكِيمُ الْخَبِيرُ | ◌ۚ U+06DA | 4 of 24 | 20 of 24 |
-| d010:1 | d010 | بِسْمِ اللَّهِ الرَّحْمَـٰنِ الرَّحِيمِ الْحَمْدُ لِلَّهِ فَاطِرِ السَّمَاوَاتِ وَالْأَرْضِ جَاعِلِ الْمَلَائِكَةِ رُسُلًا أُولِي أَجْنِحَةٍ مَثْنَىٰ وَثُلَاثَ وَرُبَاعَ ۚ يَزِيدُ فِي الْخَلْقِ مَا يَشَاءُ ۚ إِنَّ اللَّهَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ | ◌ٰ U+0670 ◌ۚ U+06DA | 4 of 24 | 20 of 24 |
-| d011:1 | d011 | هُوَ اللَّهُ الَّذِي لَا إِلَـٰهَ إِلَّا هُوَ ۖ عَالِمُ الْغَيْبِ وَالشَّهَادَةِ ۖ هُوَ الرَّحْمَـٰنُ الرَّحِيمُ | ◌ٰ U+0670 ◌ۖ U+06D6 | 4 of 24 | 20 of 24 |
-| d011:2 | d011 | هُوَ اللَّهُ الَّذِي لَا إِلَـٰهَ إِلَّا هُوَ الْمَلِكُ الْقُدُّوسُ السَّلَامُ الْمُؤْمِنُ الْمُهَيْمِنُ الْعَزِيزُ الْجَبَّارُ الْمُتَكَبِّرُ ۚ سُبْحَانَ اللَّهِ عَمَّا يُشْرِكُونَ | ◌ٰ U+0670 ◌ۚ U+06DA | 4 of 24 | 20 of 24 |
-| d011:3 | d011 | هُوَ اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ ۖ لَهُ الْأَسْمَاءُ الْحُسْنَىٰ ۚ يُسَبِّحُ لَهُ مَا فِي السَّمَاوَاتِ وَالْأَرْضِ ۖ وَهُوَ الْعَزِيزُ الْحَكِيمُ | ◌ٰ U+0670 ◌ۖ U+06D6 ◌ۚ U+06DA | 4 of 24 | 20 of 24 |
-| d021:1 | d021 | سُبْحَانَكَ لَا عِلْمَ لَنَا إِلَّا مَا عَلَّمْتَنَا ۖ إِنَّكَ أَنْتَ الْعَلِيمُ الْحَكِيمُ | ◌ۖ U+06D6 | 4 of 24 | 20 of 24 |
-| d022:1 | d022 | رَبَّنَا تَقَبَّلْ مِنَّا ۖ إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ | ◌ۖ U+06D6 | 4 of 24 | 20 of 24 |
-| d023:1 | d023 | رَبَّنَا وَاجْعَلْنَا مُسْلِمَيْنِ لَكَ وَمِنْ ذُرِّيَّتِنَا أُمَّةً مُسْلِمَةً لَكَ وَأَرِنَا مَنَاسِكَنَا وَتُبْ عَلَيْنَا ۖ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ | ◌ۖ U+06D6 | 4 of 24 | 20 of 24 |
-| d026:1 | d026 | رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِنْ قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ | ◌ۖ U+06D6 ◌ۚ U+06DA | 4 of 24 | 20 of 24 |
-| d027:1 | d027 | رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً ۚ إِنَّكَ أَنْتَ الْوَهَّابُ | ◌ۚ U+06DA | 4 of 24 | 20 of 24 |
-| d030:2 | d030 | رَبَّنَا إِنَّكَ مَنْ تُدْخِلِ النَّارَ فَقَدْ أَخْزَيْتَهُ ۖ وَمَا لِلظَّالِمِينَ مِنْ أَنْصَارٍ | ◌ۖ U+06D6 | 4 of 24 | 20 of 24 |
-| d030:3 | d030 | رَبَّنَا إِنَّنَا سَمِعْنَا مُنَادِيًا يُنَادِي لِلْإِيمَانِ أَنْ آمِنُوا بِرَبِّكُمْ فَآمَنَّا ۚ رَبَّنَا فَاغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّئَاتِنَا وَتَوَفَّنَا مَعَ الْأَبْرَارِ | ◌ۚ U+06DA | 4 of 24 | 20 of 24 |
-| d039:1 | d039 | رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي ۚ رَبَّنَا وَتَقَبَّلْ دُعَاءِ | ◌ۚ U+06DA | 4 of 24 | 20 of 24 |
-| d048:1 | d048 | رَبَّنَا اصْرِفْ عَنَّا عَذَابَ جَهَنَّمَ ۖ إِنَّ عَذَابَهَا كَانَ غَرَامًا | ◌ۖ U+06D6 | 4 of 24 | 20 of 24 |
-| d051:1 | d051 | الْحَمْدُ لِلَّهِ الَّذِي أَذْهَبَ عَنَّا الْحَزَنَ ۖ إِنَّ رَبَّنَا لَغَفُورٌ شَكُورٌ | ◌ۖ U+06D6 | 4 of 24 | 20 of 24 |
-| d052:1 | d052 | رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَصْلِحْ لِي فِي ذُرِّيَّتِي ۖ إِنِّي تُبْتُ إِلَيْكَ وَإِنِّي مِنَ الْمُسْلِمِينَ | ◌ٰ U+0670 ◌ۖ U+06D6 | 4 of 24 | 20 of 24 |
-| d054:2 | d054 | رَبَّنَا لَا تَجْعَلْنَا فِتْنَةً لِلَّذِينَ كَفَرُوا وَاغْفِرْ لَنَا رَبَّنَا ۖ إِنَّكَ أَنْتَ الْعَزِيزُ الْحَكِيمُ | ◌ۖ U+06D6 | 4 of 24 | 20 of 24 |
-| d055:1 | d055 | رَبَّنَا أَتْمِمْ لَنَا نُورَنَا وَاغْفِرْ لَنَا ۖ إِنَّكَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ | ◌ٰ U+0670 ◌ۖ U+06D6 | 4 of 24 | 20 of 24 |
-| d207:1 | d207 | اَلْحَمْدُ لِلَّهِ الَّذِيْ يُطْعِمُ وَلَا يُطْعَمُ ، مَنَّ عَلَيْنَا فَهَدَانَا وَأَطْعَمَنَا وَسَقَانَا ، وَكُلَّ بَلَاءٍ حَسَنٍ أَبْلَانَا ، اَلْحَمْدُ لِلَّهِ غَيْرَ مُوَدَّعٍ وَّلَا مُكَافَأ وَّلَا مَكْفُوْرٍ وَّلَا مُسْتَغْنًى عَنْهُ ، اَلْحَمْدُ لِلَّهِ الَّذِيْ أَطْعَمَ مِنَ الطَّعَامِ ، وَسَقَىٰ مِنَ الشَّرَابِ ، وَكَسَا مِنَ الْعُرْيِ ، وَهَدَىٰ مِنَ الضَّلَالَةِ ، وَبَصَّرَ مِنَ الْعَمَىٰ ، وَفَضَّلَ عَلَىٰ كَثِيْرٍ مِّنْ خَلْقِهِ تَفْضِيْلًا ، اَلْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِيْنَ | ، U+060C ◌ٰ U+0670 | 3 of 24 | 21 of 24 |
-| d228:1 | d228 | لَا إِلٰهَ إلَّا اللهُ الْوَاحِدُ الْقَهَّارُ ، رَبُّ السَّمٰوَاتِ وَالْأَرْضِ وَمَا بَيْنَهُمَا الْعَزِيْزُ الْغَفَّارُ | ، U+060C ◌ٰ U+0670 | 3 of 24 | 21 of 24 |
-| d013:1 | d013 | يَا مَنْ لَا تَرَاهُ الْعُيُونُ، وَلَا تُخَالِطْهُ الظُّنُونُ، وَلَا يَصِفُهُ الْوَاصِفُونَ، وَلَا تُغَيِّرُهُ الْحَوَادِثُ، وَلَا يَخْشَى الدَّوَائِرَ، يَعْلَمُ مَثَاقِيلَ الْجِبَالِ، وَمَكَايِيلَ الْبِحَارِ، وَعَدَدَ قَطْرِ الْأَمْطَارِ، وَعَدَدَ وَرَقِ الْأَشْجَارِ، وَعَدَدَ مَا أَظْلَمَ عَلَيْهِ اللَّيْلُ، وَأَشْرَقَ عَلَيْهِ النَّهَارُ، لَا تُوَارِي مِنْهُ سَمَاءٌ سَمَاءً، وَلَا أَرْضٌ أَرْضًا، وَلَا بَحْرٌ مَا فِي قَعْرِهِ، وَلَا جَبَلٌ مَا فِي وَعْرِهِ، اجْعَلْ خَيْرَ عُمُرِي آخِرَهُ، وَخَيْرَ عَمَلِي خَوَاتِمَهُ، وَخَيْرَ أَيَّامِى يَوْمَ أَلْقَاكَ فِيهِ | ، U+060C | 2 of 24 | 22 of 24 |
-| d014:1 | d014 | اَلْحَمْدُ للهِ الَّذِيْ تَوَاضَعَ كُلُّ شَيْءٍ لِعَظَمَتِهِ، وَالْحَمْدُ للهِ الَّذِيْ ذَلَّ كُلُّ شَيْءٍ لِعِزَّتِهِ، وَالْحَمْدُ للهِ الَّذِيْ خَضَعَ كُلُّ شَيْءٍ لِمُلْكِهِ، وَالْحَمْدُ للهِ الَّذِي اسْتَسْلَمَ كُلُّ شَيْءٍ لِقُدْرَتِه | ، U+060C | 2 of 24 | 22 of 24 |
-| d018:1 | d018 | اللَّهُمَّ لَكَ الْحَمْدُ كُلُّهُ، وَلَكَ الْمُلْكُ كُلُّهُ، بيَدِكَ الْخَيْرُ كُلُّهُ، إِلَيْكَ يُرْجَعُ الْأَمْرُ كُلُّهُ، عَلَانِيَتُهُ وَسِرُّهُ، فَأَهْلٌ أَنْ تُحْمَدَ، إِنَّكَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ اغْفِرْ لِي جَمِيعَ مَا مَضَى مِنْ ذَنْبي، وَاعْصِمْنِي فِيمَا بقِيَ مِنْ عُمْرِي، وَارْزُقْنِي عَمَلًا زَاكِيًا تَرْضَى بهِ عَنِّي | ، U+060C | 2 of 24 | 22 of 24 |
-| d019:1 | d019 | اللَّهُمَّ لَكَ الْحَمْدُ كُلُّهُ، وَلَكَ الْخَلْقُ كُلُّهُ، وَإِلَيْكَ يَرْجِعُ الْأَمْرُ كُلُّهُ، أَسْأَلُكَ مِنَ الْخَيْرِ كُلِّهُ، وَأَعُوذُ بِكَ مِنَ الشَّرِّ كُلِّهُ | ، U+060C | 2 of 24 | 22 of 24 |
-| d056:1 | d056 | اللَّهُمَّ بَاعِدْ بَيْنِي وَبَيْنَ خَطَايَاىَ كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ، اللَّهُمَّ نَقِّنِي مِنَ الْخَطَايَا كَمَا يُنَقَّى الثَّوْبُ الأَبْيَضُ مِنَ الدَّنَسِ، اللَّهُمَّ اغْسِلْ خَطَايَاىَ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ | ، U+060C | 2 of 24 | 22 of 24 |
-| d062:1 | d062 | سُبْحَانَكَ اللَّهُمَّ رَبَّنَا وَبِحَمْدِكَ، اللَّهُمَّ اغْفِرْ لِي | ، U+060C | 2 of 24 | 22 of 24 |
-| d067:2 | d067 | رَبَّنَا وَلَكَ الْحَمْدُ، حَمْدًا كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ | ، U+060C | 2 of 24 | 22 of 24 |
-| d076:1 | d076 | رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي | ، U+060C | 2 of 24 | 22 of 24 |
-| d078:1 | d078 | اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَأَزْوَاجِهِ وَذُرِّيَّتِهِ، كَمَا صَلَّيْتَ عَلَى آلِ إِبْرَاهِيمَ، وَبَارِكْ عَلَى مُحَمَّدٍ وَأَزْوَاجِهِ وَذُرِّيَّتِهِ، كَمَا بَارَكْتَ عَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ | ، U+060C | 2 of 24 | 22 of 24 |
-| d079:1 | d079 | اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ، وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ | ، U+060C | 2 of 24 | 22 of 24 |
-| d085:1 | d085 | اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا، وَلاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ، وَارْحَمْنِي، إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ | ، U+060C | 2 of 24 | 22 of 24 |
-| d091:1 | d091 | اللهُمَّ اغْفِرْ لَنَا وَلِلْمُؤْمِنِينَ، وَالْمُؤْمِنَاتِ وَالْمُسْلِمِينَ وَالْمُسْلِمَاتِ، وَأَلِّفْ بَيْنَ قُلُوبِهِمْ وَأَصْلِحْ ذَاتَ بَيْنِهِمْ، وَانْصُرْهُمْ عَلَى عَدُوِّكَ وَعَدُوِّهِمْ، اللهُمَّ الْعَنْ كَفَرَةَ أَهْلِ الْكِتَابِ الَّذِينَ يَصُدُّونَ عَنْ سَبِيلِكَ وَيُكَذِّبُونَ رُسُلَكَ، وَيُقَاتِلُونَ أَوْلِيَاءَكِ، اللهُمَّ خَالِفْ بَيْنَ كَلِمَتِهِمْ، وَزَلْزِلْ أَقْدَامَهُمْ، وَأَنْزِلْ بِهِمْ بَأْسَكَ الَّذِي لَا تَرُدُّهُ عَنِ الْقَوْمِ الْمُجْرِمِينَ، بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ، اللهُمَّ إِنَّا نَسْتَعِينُكَ وَنَسْتَغْفِرُكَ، وَنُثْنِي عَلَيْكَ، وَلَا نَكْفُرُكَ وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ، بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ، اللهُمَّ إِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّي وَنَسْجُدُ وَلَكَ نَسْعَى وَنَحْفِدُ وَنَخْشَى عَذَابَكَ الْجِدَّ وَنَرْجُو رَحْمَتِكَ إِنَّ عَذَابَكَ بِالْكَافِرِينَ مُلْحِقٌ | ، U+060C | 2 of 24 | 22 of 24 |
-| d092:1 | d092 | اللَّهُمَّ قَاتِلِ الْكَفَرَةَ الَّذِينَ يَصُدُّونَ عَنْ سَبِيلِكَ وَيُكَذِّبُونَ رُسُلَكَ ، وَلَا يُؤْمِنُونَ بِوَعْدِكَ ، وَخَالِفْ بَيْنَ كَلِمَتِهِمْ ، وَأَلْقِ فِي قُلُوبِهِمُ الرُّعْبَ ، وَأَلْقِ عَلَيْهِمْ رِجْزَكَ وَعَذَابَكَ ، إِلَهَ الْحَقِّ | ، U+060C | 2 of 24 | 22 of 24 |
-| d092:2 | d092 | اللَّهُمَّ إِيَّاكَ نَعْبُد ُ، وَلَكَ نُصَلِّي وَنَسْجُدُ ، وَإِلَيْكَ نَسْعَى وَنَحْفِدُ ، وَنَرْجُو رَحْمَتَكَ رَبَّنَا ، وَنَخَافُ عَذَابَكَ الْجِدَّ ، إِنَّ عَذَابَكَ لِمَنْ عَادَيْتَ مُلْحِقٌ | ، U+060C | 2 of 24 | 22 of 24 |
-| d093:1 | d093 | اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلاً مُتَقَبَّلاً | ، U+060C | 2 of 24 | 22 of 24 |
-| d097:1 | d097 | اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ، وَشُكْرِكَ، وَحُسْنِ عِبَادَتِكَ | ، U+060C | 2 of 24 | 22 of 24 |
-| d113:1 | d113 | اللَّهُمَّ اغْفِرْ لِي، وَتُبْ عَلَيَّ، إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ | ، U+060C | 2 of 24 | 22 of 24 |
-| d118:1 | d118 | سُبْحَانَ اللهِ عَدَدَ مَا خَلَقَ، سُبْحَانَ اللهِ مِلْءَ مَا خَلَقَ، سُبْحَانَ اللهِ عَدَدَ مَا فِي الْأَرْضِ وَالسَّمَاءِ، سُبْحَانَ اللهِ مِلْءَ مَا فِي السَّمَاءِ وَالْأَرْضِ، سُبْحَانَ اللهِ مِلْءَ مَا خَلَقَ، سُبْحَانَ اللهِ عَدَدَ مَا أَحْصَى كِتَابُهُ، وَسُبْحَانَ اللهِ مِلْءَ كُلِّ شَيْءٍ، | ، U+060C | 2 of 24 | 22 of 24 |
-| d118:2 | d118 | الحَمدُ لِلهِ عَدَدَ مَا خَلَقَ، الحَمدُ لِلهِ مِلْءَ مَا خَلَقَ، الحَمدُ لِلهِ عَدَدَ مَا فِي الْأَرْضِ وَالسَّمَاءِ، الحَمدُ لِلهِ مِلْءَ مَا فِي السَّمَاءِ وَالْأَرْضِ، الحَمدُ لِلهِ مِلْءَ مَا خَلَقَ، الحَمدُ لِلهِ عَدَدَ مَا أَحْصَى كِتَابُهُ، وَالحَمدُ لِلهِ مِلْءَ كُلِّ شَيْءٍ | ، U+060C | 2 of 24 | 22 of 24 |
-| d119:1 | d119 | سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ | ، U+060C | 2 of 24 | 22 of 24 |
-| d122:1 | d122 | اللَّهُمَّ أَنْتَ رَبِّي، لاَ إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَىَّ وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ | ، U+060C | 2 of 24 | 22 of 24 |
-| d123:1 | d123 | اللَّهُمَّ اغْفِرْ لِي خَطِيئَتِي وَجَهْلِي وَإِسْرَافِي فِي أَمْرِي، وَمَا أَنْتَ أَعْلَمُ بِهِ مِنِّي، اللَّهُمَّ اغْفِرْ لِي هَزْلِي وَجِدِّي وَخَطَاىَ وَعَمْدِي، وَكُلُّ ذَلِكَ عِنْدِي | ، U+060C | 2 of 24 | 22 of 24 |
-| d126:1 | d126 | اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أُشْرِكَ بِكَ وَأَنَا أَعْلَمُ، وَأَسْتَغْفِرُكَ لِمَا لا أَعْلَمُ | ، U+060C | 2 of 24 | 22 of 24 |
-| d133:1 | d133 | اللَّهُمَ حَبَّبْ إِلَيْنَا الْإِيمَانَ وَزَيِّنْهُ فِي قُلُوبِنَا، وَكَرِّهْ إِلَيْنَا الْكُفْرَ وَالْفُسُوقَ وَالْعِصْيَانَ، وَاجْعَلْنَا مِنَ الرَّاشِدِينَ | ، U+060C | 2 of 24 | 22 of 24 |
-| d137:1 | d137 | اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَأَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ | ، U+060C | 2 of 24 | 22 of 24 |
-| d138:1 | d138 | اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلاً مُتَقَبَّلاً | ، U+060C | 2 of 24 | 22 of 24 |
-| d139:1 | d139 | اللَّهُمَّ لَا سَهْلَ إلاَّ مَا جَعَلْتَهُ سَهْلاً، وأنْتَ تَجْعَلُ الحَزْنَ إذَا شِئْتَ سَهْلاً | ، U+060C | 2 of 24 | 22 of 24 |
-| d149:1 | d149 | يَا بَدِيعَ السَّمَاوَاتِ، يَا حَيُّ يَا قَيُّومُ، إِنِّي أَسْأَلُكَ | ، U+060C | 2 of 24 | 22 of 24 |
-| d153:1 | d153 | اللَّهُمَّ مُنْزِلَ الْكِتَابِ، سَرِيعَ الْحِسَابِ، اهْزِمِ الأَحْزَابَ، اللَّهُمَّ اهْزِمْهُمْ وَزَلْزِلْهُمْ | ، U+060C | 2 of 24 | 22 of 24 |
-| d156:1 | d156 | آيِبُونَ إِنْ شَاءَ اللَّهُ تَائِبُونَ عَابِدُونَ حَامِدُونَ لِرَبِّنَا سَاجِدُونَ، صَدَقَ اللَّهُ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الأَحْزَابَ وَحْدَهُ | ، U+060C | 2 of 24 | 22 of 24 |
-| d159:1 | d159 | اَللُّهُمَّ اِلَيْكَ اَشْكُوْ ضَعْفَ قُوَّتِي، وَقِلَّةَ حِيْلَتِيْ وَهَوَانِيْ عَلَى النَّاسِ يَا اَرْحَمَ الرَّاحِمِيْنَ، اَنْتَ رَبُّ الْمُسْتَضْعَفِيْنَ، وَاَنْتَ رَبِّي، اِلَى مَنْ تَكِلُّنِيْ اِلَى بَعِيْدٍ يَتَجَهَّمُنِيْ ؟ اَوْ اِلَى عَدُوٍّ مَلَكْتَهُ اَمْرِيْ ؟ اِنْ لَمْ يَكُنْ بِكَ غَضَبٌ عَلَيَّ فَلاَ اُبَالِيْ وَلَكِنْ عَافِيَتَكَ هِيَ اَوْسَعُ لِيْ، أَعُوْذُ بِنُوْرِوَجْهِكَ الَّذِيْ اَشْرَقَتْ بِهِ الظُّلُمَاتُ، وَصَلُحَ عَلَيْهِ اَمْرُ الدُّنْيَا وَاْلاَخِرَةِ مِنْ اَنْ تُنَزِّلَ بِي غَضَبُكَ اَوْ تَحُلُّ بِي سَخَطُكَ، لَكَ الْعَتْبَي حَتَّى تَرْضَي، وَلاَ حَوْلَ وَلاَ قُوَّةَ اِلاَّبِكَ | ، U+060C ؟ U+061F | 2 of 24 | 22 of 24 |
-| d165:1 | d165 | اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ | ، U+060C | 2 of 24 | 22 of 24 |
-| d167:1 | d167 | اللَّهُمَّ أَكْثِرْ مَالِي وَوَلَدِي، وَبَارِكْ لِي فِيمَا أَعْطَيْتَنِي | ، U+060C | 2 of 24 | 22 of 24 |
-| d168:1 | d168 | اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَاسَ، اشْفِهِ وَأَنْتَ الشَّافِي، لاَ شِفَاءَ إِلاَّ شِفَاؤُكَ، شِفَاءً لاَ يُغَادِرُ سَقَمًا | ، U+060C | 2 of 24 | 22 of 24 |
-| d178:1 | d178 | اللَّهُ أَكْبَرُ، اللَّهُ أَعَزُّ مِنْ خَلْقِهِ جَمِيعًا، اللَّهُ أَعَزُّ مِمَّا أَخَافُ وَأَحْذَرُ، وَأَعُوذُ بِاللَّهِ الَّذِي لاَ إِلَهَ إِلاَّ هُوَ، الْمُمْسِكُ السَّمَاوَاتِ السَّبْعَ أَنْ يَقَعْنَ عَلَى الأَرْضِ إِلاَّ بِإِذْنِهِ، مِنْ شَرِّ عَبْدِكَ | ، U+060C | 2 of 24 | 22 of 24 |
-| d178:2 | d178 | ، وَجُنُودِهِ وَأَتْبَاعِهِ وَأَشْيَاعِهِ مِنَ الْجِنِّ وَالإِنْسِ، اللَّهُمَّ كُنْ لِي جَارًا مِنْ شَرِّهِمْ، جَلَّ ثَنَاؤُكَ، وَعَزَّ جَارُكَ، وَتَبَارَكَ اسْمُكَ، | ، U+060C | 2 of 24 | 22 of 24 |
-| d192:1 | d192 | اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ، فَإِنَّكَ تَقْدِرُ وَلاَ أَقْدِرُ وَتَعْلَمُ وَلاَ أَعْلَمُ وَأَنْتَ عَلاَّمُ الْغُيُوبِ، اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الأَمْرَ خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثُمَّ بَارِكْ لِي فِيهِ، وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الأَمْرَ شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ، وَاقْدُرْ لِي الْخَيْرَ حَيْثُ كَانَ ثُمَّ أَرْضِنِي بِهِ | ، U+060C | 2 of 24 | 22 of 24 |
-| d203:1 | d203 | الْحَمْدُ لِلَّهِ الَّذِي كَفَانَا وَأَرْوَانَا، غَيْرَ مَكْفِيٍّ، وَلاَ مَكْفُورٍ | ، U+060C | 2 of 24 | 22 of 24 |
-| d203:2 | d203 | الْحَمْدُ لِلَّهِ رَبِّنَا، غَيْرَ مَكْفِيٍّ، وَلاَ مُوَدَّعٍ ـ وَلاَ مُسْتَغْنًى، رَبَّنَا | ، U+060C | 2 of 24 | 22 of 24 |
-| d208:1 | d208 | الْحَمْدُ لِلَّهِ الَّذِي يُطْعِمُ وَلا يُطْعَمُ ، مَنَّ عَلَيْنَا فَهَدَانَا وَأَطْعَمَنَا وَسَقَانَا ، وَكُلَّ بَلاءٍ حَسَنٍ أَبْلانَا ، الْحَمْدُ لِلَّهِ غَيْرَ مُوَدَّعٍ ، وَلا مُكَافَأٍ وَلا مَكْفُورٍ ، وَلا مُسْتَغْنًى عَنْهُ ، الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَ مِنَ الطَّعَامِ ، وَسَقَى مِنَ الشَّرَابِ ، وَكَسَا مِنَ الْعُرْيِ ، وَهَدَى مِنَ الضَّلالَةِ ، وَبَصَّرَ مِنَ الْعَمَى ، وَفَضَّلَ عَلَى كَثِيرٍ مِنْ خَلْقِهِ تَفْضِيلا ، الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ | ، U+060C | 2 of 24 | 22 of 24 |
-| d214:1 | d214 | اللَّهُمَّ أَسْلَمْتُ وَجْهِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لاَ مَلْجَأَ وَلاَ مَنْجَا مِنْكَ إِلاَّ إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ | ، U+060C | 2 of 24 | 22 of 24 |
-| d223:1 | d223 | بِاسْمِكَ رَبِّ وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، إِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ | ، U+060C | 2 of 24 | 22 of 24 |
-| d233:1 | d233 | اللَّهُمَّ لَكَ الْحَمْدُ أَنْتَ نُورُ السَّمَوَاتِ وَالأَرْضِ، وَلَكَ الْحَمْدُ أَنْتَ قَيِّمُ السَّمَوَاتِ وَالأَرْضِ، وَلَكَ الْحَمْدُ أَنْتَ رَبُّ السَّمَوَاتِ وَالأَرْضِ، وَمَنْ فِيهِنَّ أَنْتَ الْحَقُّ، وَوَعْدُكَ الْحَقُّ وَقَوْلُكَ الْحَقُّ، وَلِقَاؤُكَ الْحَقُّ، وَالْجَنَّةُ حَقٌّ، وَالنَّارُ حَقٌّ، وَالنَّبِيُّونَ حَقٌّ، وَالسَّاعَةُ حَقٌّ، اللَّهُمَّ لَكَ أَسْلَمْتُ، وَبِكَ آمَنْتُ، وَعَلَيْكَ تَوَكَّلْتُ، وَإِلَيْكَ أَنَبْتُ، وَبِكَ خَاصَمْتُ، وَإِلَيْكَ حَاكَمْتُ، فَاغْفِرْ لِي مَا قَدَّمْتُ وَمَا أَخَّرْتُ، وَمَا أَسْرَرْتُ وَمَا أَعْلَنْتُ، أَنْتَ إِلَهِي، لاَ إِلَهَ إِلاَّ أَنْتَ | ، U+060C | 2 of 24 | 22 of 24 |
-| d260:1 | d260 | تَعَوَّذُوا بِاللَّهِ مِنْ جَهْدِ الْبَلاَءِ، وَدَرَكِ الشَّقَاءِ، وَسُوءِ الْقَضَاءِ، وَشَمَاتَةِ الأَعْدَاءِ | ، U+060C | 2 of 24 | 22 of 24 |
-| d265:1 | d265 | أَنْ تَنْصُرَ الإِسْلامَ وَأَهْلَهُ فِي كُلِّ مَكَانٍ، اللهُمُّ اَنْصُرِ الإِسْلامَ وَأَهْلَهُ فِي كُلِّ مَكَانٍ، اللهُمَّ انْصُرِالإِسْلامَ وَأَهْلَهُ فِي كُلِّ مَكَانٍ | ، U+060C | 2 of 24 | 22 of 24 |
-| d001:2 | d001 | الرَّحْمَـٰنِ الرَّحِيمِ | ◌ٰ U+0670 | 1 of 24 | 23 of 24 |
-| d006:1 | d006 | الْحَمْدُ لِلَّهِ الَّذِي أَنْزَلَ عَلَىٰ عَبْدِهِ الْكِتَابَ وَلَمْ يَجْعَلْ لَهُ عِوَجًا | ◌ٰ U+0670 | 1 of 24 | 23 of 24 |
-| d030:1 | d030 | رَبَّنَا مَا خَلَقْتَ هَـٰذَا بَاطِلًا سُبْحَانَكَ فَقِنَا عَذَابَ النَّارِ | ◌ٰ U+0670 | 1 of 24 | 23 of 24 |
-| d031:1 | d031 | رَبَّنَا أَخْرِجْنَا مِنْ هَـٰذِهِ الْقَرْيَةِ الظَّالِمِ أَهْلُهَا وَاجْعَلْ لَنَا مِنْ لَدُنْكَ وَلِيًّا وَاجْعَلْ لَنَا مِنْ لَدُنْكَ نَصِيرًا | ◌ٰ U+0670 | 1 of 24 | 23 of 24 |
-| d045:1 | d045 | لَا إِلَـٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ | ◌ٰ U+0670 | 1 of 24 | 23 of 24 |
-| d140:1 | d140 | اَللّٰهُمَّ فَقِّهْنِا فِى الدِّ يْنِ | ◌ٰ U+0670 | 1 of 24 | 23 of 24 |
-| d240:1 | d240 | سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَـٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ | ◌ٰ U+0670 | 1 of 24 | 23 of 24 |
-| d240:2 | d240 | وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُونَ | ◌ٰ U+0670 | 1 of 24 | 23 of 24 |
+| d020:1 | d020 | الْحَمْدُ لِلَّهِ الَّذِي لَا يَنْسَى مَنْ ذَكَرَهُ، وَالْحَمْدُ ⦗٧٦⦘ لِلَّهِ الَّذِي لَا يَخِيبُ مَنْ دَعَاهُ، وَالْحَمْدُ لِلَّهِ الَّذِي مَنْ وَثِقَ بِهِ لَمْ يَكِلْهُ إِلَى غَيْرِهِ، وَالْحَمْدُ لِلَّهِ الَّذِي يَجْزِي بِالْإِحْسَانِ إِحْسَانًا، وَالْحَمْدُ لِلَّهِ الَّذِي يَجْزِي بِالصَّبِرِ نَجَاةً، وَالْحَمْدُ لِلَّهِ الَّذِي هُوَ يَكْشِفُ ضُرَّنَا بَعْدَ كَرْبِنَا، وَالْحَمْدُ لِلَّهِ الَّذِي هُوَ ثِقَتُنَا حِينَ يَسُوءُ ظَنُّنَّا بِأَعْمَالِنَا، وَالْحَمْدُ لِلَّهِ الَّذِي هُوَ رَجَاؤُنَا حِينَ تَنْقَطِعُ الْحِيَلُ عَنَّا | ، U+060C ٦ U+0666 ٧ U+0667 ⦗ U+2997 ⦘ U+2998 | 110 of 110 | 0 of 110 |
+| d059:1 | d059 | اللَّهُ أَكْبَرُ كَبِيرًا (3 Times) | ( U+0028 ) U+0029 3 U+0033 T U+0054 e U+0065 i U+0069 m U+006D s U+0073 | 12 of 110 | 98 of 110 |
+| d059:2 | d059 | الْحَمْدُ لِلَّهِ كَثِيرًا (3 Times) | ( U+0028 ) U+0029 3 U+0033 T U+0054 e U+0065 i U+0069 m U+006D s U+0073 | 12 of 110 | 98 of 110 |
+| d059:3 | d059 | سُبْحَانَ اللَّهِ بُكْرَةً وَأَصِيلاً (3 Times) | ( U+0028 ) U+0029 3 U+0033 T U+0054 e U+0065 i U+0069 m U+006D s U+0073 | 12 of 110 | 98 of 110 |
+| d012:1 | d012 | الْحَمْدُ لِلَّهِ نَحْمَدُهُ وَنَسْتَعِينُهُ وَنَعُوذُ بِاللَّهِ مِنْ شُرُورِ أَنْفُسِنَا وَمِنْ سَيِّئَاتِ أَعْمَالِنَا مَنْ يَهْدِهِ اللَّهُ فَلاَ مُضِلَّ لَهُ وَمَنْ يُضْلِلْ فَلاَ هَادِيَ لَهُ وَأَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ وَأَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ . أَمَّا بَعْدُ | . U+002E | 10 of 110 | 100 of 110 |
+| d155:1 | d155 | اللَّهُمَّ لَكَ الْحَمْدُ كُلُّهُ، اللَّهُمَّ لاَ قَابِضَ لِمَا بَسَطْتَ، وَلاَ مُقَرِّبَ لِمَا بَاعَدْتَ، وَلاَ مُبَاعِدَ لِمَا قَرَّبْتَ، وَلاَ مُعْطِيَ لِمَا مَنَعْتَ، وَلاَ مَانِعَ لِمَا أَعْطَيْتَ. اللَّهُمَّ ابْسُطْ عَلَيْنَا مِنْ بَرَكَاتِكَ وَرَحْمَتِكَ وَفَضْلِكَ وَرِزْقِكَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ النَّعِيمَ الْمُقِيمَ الَّذِي لاَ يَحُولُ وَلاَ يَزُولُ. اللَّهُمَّ إِنِّي أَسْأَلُكَ النَّعِيمَ يَوْمَ الْعَيْلَةِ، وَالأَمْنَ يَوْمَ الْحَرْبِ، اللَّهُمَّ عَائِذًا بِكَ مِنْ سُوءِ مَا أَعْطَيْتَنَا، وَشَرِّ مَا مَنَعْتَ مِنَّا. اللَّهُمَّ حَبِّبْ إِلَيْنَا الإِيمَانَ وَزَيِّنْهُ فِي قُلُوبِنَا، وَكَرِّهْ إِلَيْنَا الْكُفْرَ وَالْفُسُوقَ وَالْعِصْيَانَ، وَاجْعَلْنَا مِنَ الرَّاشِدِينَ. اللَّهُمَّ تَوَفَّنَا مُسْلِمِينَ، وَأَحْيِنَا مُسْلِمِينَ، وَأَلْحِقْنَا بِالصَّالِحِينَ، غَيْرَ خَزَايَا وَلاَ مَفْتُونِينَ. اللَّهُمَّ قَاتِلِ الْكَفَرَةَ الَّذِينَ يَصُدُّونَ عَنْ سَبِيلِكَ، وَيُكَذِّبُونَ رُسُلَكَ، وَاجْعَلْ عَلَيْهِمْ رِجْزَكَ وَعَذَابَكَ. اللَّهُمَّ قَاتِلِ الْكَفَرَةَ الَّذِينَ أُوتُوا الْكِتَابَ، إِلَهَ الْحَقِّ | . U+002E ، U+060C | 10 of 110 | 100 of 110 |
+| d179:1 | d179 | أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ الَّتِي لَا يُجَاوِزُهُنَّ بَرٌّ وَلَا فَاجِرٌ مِنْ شَرِّ مَا خَلَقَ وَذَرَأَ وَبَرَأَ , وَمِنْ شَرِّ مَا يَنْزِلُ مِنَ السَّمَاءِ وَمِنْ شَرِّ مَا يَعْرُجُ فِيهَا , وَمِنْ شَرِّ مَا ذَرَأَ فِي الْأَرْضِ وَمِنْ شَرِّ مَا يَخْرُجُ مِنْهَا , وَمِنْ شَرِّ فِتَنِ اللَّيْلِ وَالنَّهَارِ , وَمِنْ شَرِّ كُلِّ طَارِقٍ إِلَّا طَارِقًا يَطْرُقُ بِخَيْرٍ يَا رَحْمَنُ | , U+002C | 10 of 110 | 100 of 110 |
+| d193:1 | d193 | اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُورًا وَفِي لِسَانِي نُورًا وَاجْعَلْ فِي سَمْعِي نُورًا وَاجْعَلْ فِي بَصَرِي نُورًا وَاجْعَلْ مِنْ خَلْفِي نُورًا وَمِنْ أَمَامِي نُورًا وَاجْعَلْ مِنْ فَوْقِي نُورًا وَمِنْ تَحْتِي نُورًا . اللَّهُمَّ أَعْطِنِي نُورًا | . U+002E | 10 of 110 | 100 of 110 |
+| d260:2 | d260 | اللَّهُمَّ إِنَّا أَعُوذُ بِكَ مِنْ جَهْدِ الْبَلاَءِ، وَدَرَكِ الشَّقَاءِ، وَسُوءِ الْقَضَاءِ، وَشَمَاتَةِ الأَعْدَاءِ. | . U+002E ، U+060C | 10 of 110 | 100 of 110 |
+| d260:3 | d260 | اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ جَهْدِ الْبَلاَءِ، وَدَرَكِ الشَّقَاءِ، وَسُوءِ الْقَضَاءِ، وَشَمَاتَةِ الأَعْدَاءِ. | . U+002E ، U+060C | 10 of 110 | 100 of 110 |
+| d263:1 | d263 | اللهُمَّ أَعِزَّ الإِسْلامَ وَالمُسْلِمِينَ، اللهُمَّ أَعِزَّ الإِسْلامَ وَالمُسْلِمِينَ، وَأَذِلَّ الشِّرْكَ وَالمُشْرِكِينَ وَدَمِّرْ أَعْدآءَ الدِّينِ وَاحْمِ حَوْزَةَ الإسْلامِ يَا رَبَّ العَالَمِينَ. | . U+002E ، U+060C | 10 of 110 | 100 of 110 |
+| d264:1 | d264 | اللهُمَّ انْصُرْ دِينَكَ وَكِتَابَكَ وَسُنَّةَ نَبِيِّكَ وَعِبادَكَ المُوَحِّدينَ. | . U+002E | 10 of 110 | 100 of 110 |
+| d268:1 | d268 | الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ * الرَّحْمَنِ الرَّحِيمِ * مَلِكِ يَوْمِ الدِّينِ لاَ إِلَهَ إِلاَّ اللَّهُ يَفْعَلُ مَا يُرِيدُ اللَّهُمَّ أَنْتَ اللَّهُ لاَ إِلَهَ إِلاَّ أَنْتَ الْغَنِيُّ وَنَحْنُ الْفُقَرَاءُ أَنْزِلْ عَلَيْنَا الْغَيْثَ وَاجْعَلْ مَا أَنْزَلْتَ لَنَا قُوَّةً وَبَلاَغًا إِلَى حِينٍ | * U+002A | 10 of 110 | 100 of 110 |
+| d008:1 | d008 | الْحَمْدُ لِلَّهِ وَسَلَامٌ عَلَىٰ عِبَادِهِ الَّذِينَ اصْطَفَىٰ ۗ | ◌ٰ U+0670 ◌ۗ U+06D7 | 5 of 110 | 105 of 110 |
+| d030:4 | d030 | رَبَّنَا وَآتِنَا مَا وَعَدْتَنَا عَلَىٰ رُسُلِكَ وَلَا تُخْزِنَا يَوْمَ الْقِيَامَةِ ۗ إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ | ◌ٰ U+0670 ◌ۗ U+06D7 | 5 of 110 | 105 of 110 |
+| d038:1 | d038 | رَبَّنَا إِنَّكَ تَعْلَمُ مَا نُخْفِي وَمَا نُعْلِنُ ۗ وَمَا يَخْفَىٰ عَلَى اللَّهِ مِنْ شَيْءٍ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ | ◌ٰ U+0670 ◌ۗ U+06D7 | 5 of 110 | 105 of 110 |
+| d134:1 | d134 | اَللّٰهُمَّ اَرِنَا الْحَقَّ حَقًّا وَّ ارْزُقْنَا اتِّبَاعَهٗ وَ اَرِنَا الْبَاطِلَ بَاطِلًا وَّ ارْزُقْنَا اجْتِنَابَهٗ | ◌ٗ U+0657 ◌ٰ U+0670 | 5 of 110 | 105 of 110 |
+| d252:1 | d252 | لِوَجۡهِ ٱللَّهِ | ٱ U+0671 ◌ۡ U+06E1 | 5 of 110 | 105 of 110 |
+| d002:1 | d002 | قُلِ اللَّهُمَّ مَالِكَ الْمُلْكِ تُؤْتِي الْمُلْكَ مَنْ تَشَاءُ وَتَنْزِعُ الْمُلْكَ مِمَّنْ تَشَاءُ وَتُعِزُّ مَنْ تَشَاءُ وَتُذِلُّ مَنْ تَشَاءُ ۖ بِيَدِكَ الْخَيْرُ ۖ إِنَّكَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ | ◌ٰ U+0670 ◌ۖ U+06D6 | 4 of 110 | 106 of 110 |
+| d002:2 | d002 | تُولِجُ اللَّيْلَ فِي النَّهَارِ وَتُولِجُ النَّهَارَ فِي اللَّيْلِ ۖ وَتُخْرِجُ الْحَيَّ مِنَ الْمَيِّتِ وَتُخْرِجُ الْمَيِّتَ مِنَ الْحَيِّ ۖ وَتَرْزُقُ مَنْ تَشَاءُ بِغَيْرِ حِسَابٍ | ◌ۖ U+06D6 | 4 of 110 | 106 of 110 |
+| d003:1 | d003 | الْحَمْدُ لِلَّهِ الَّذِي خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ وَجَعَلَ الظُّلُمَاتِ وَالنُّورَ ۖ ثُمَّ الَّذِينَ كَفَرُوا بِرَبِّهِمْ يَعْدِلُونَ | ◌ۖ U+06D6 | 4 of 110 | 106 of 110 |
+| d004:1 | d004 | الْحَمْدُ لِلَّهِ الَّذِي هَدَانَا لِهَـٰذَا وَمَا كُنَّا لِنَهْتَدِيَ لَوْلَا أَنْ هَدَانَا اللَّهُ ۖ لَقَدْ جَاءَتْ رُسُلُ رَبِّنَا بِالْحَقِّ ۖ | ◌ٰ U+0670 ◌ۖ U+06D6 | 4 of 110 | 106 of 110 |
+| d005:1 | d005 | الْحَمْدُ لِلَّهِ الَّذِي لَمْ يَتَّخِذْ وَلَدًا وَلَمْ يَكُنْ لَهُ شَرِيكٌ فِي الْمُلْكِ وَلَمْ يَكُنْ لَهُ وَلِيٌّ مِنَ الذُّلِّ ۖ | ◌ۖ U+06D6 | 4 of 110 | 106 of 110 |
+| d007:1 | d007 | مَا شَاءَ اللَّهُ لَا قُوَّةَ إِلَّا بِاللَّهِ ۚ | ◌ۚ U+06DA | 4 of 110 | 106 of 110 |
+| d009:1 | d009 | الْحَمْدُ لِلَّهِ الَّذِي لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ وَلَهُ الْحَمْدُ فِي الْآخِرَةِ ۚ وَهُوَ الْحَكِيمُ الْخَبِيرُ | ◌ۚ U+06DA | 4 of 110 | 106 of 110 |
+| d010:1 | d010 | بِسْمِ اللَّهِ الرَّحْمَـٰنِ الرَّحِيمِ الْحَمْدُ لِلَّهِ فَاطِرِ السَّمَاوَاتِ وَالْأَرْضِ جَاعِلِ الْمَلَائِكَةِ رُسُلًا أُولِي أَجْنِحَةٍ مَثْنَىٰ وَثُلَاثَ وَرُبَاعَ ۚ يَزِيدُ فِي الْخَلْقِ مَا يَشَاءُ ۚ إِنَّ اللَّهَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ | ◌ٰ U+0670 ◌ۚ U+06DA | 4 of 110 | 106 of 110 |
+| d011:1 | d011 | هُوَ اللَّهُ الَّذِي لَا إِلَـٰهَ إِلَّا هُوَ ۖ عَالِمُ الْغَيْبِ وَالشَّهَادَةِ ۖ هُوَ الرَّحْمَـٰنُ الرَّحِيمُ | ◌ٰ U+0670 ◌ۖ U+06D6 | 4 of 110 | 106 of 110 |
+| d011:2 | d011 | هُوَ اللَّهُ الَّذِي لَا إِلَـٰهَ إِلَّا هُوَ الْمَلِكُ الْقُدُّوسُ السَّلَامُ الْمُؤْمِنُ الْمُهَيْمِنُ الْعَزِيزُ الْجَبَّارُ الْمُتَكَبِّرُ ۚ سُبْحَانَ اللَّهِ عَمَّا يُشْرِكُونَ | ◌ٰ U+0670 ◌ۚ U+06DA | 4 of 110 | 106 of 110 |
+| d011:3 | d011 | هُوَ اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ ۖ لَهُ الْأَسْمَاءُ الْحُسْنَىٰ ۚ يُسَبِّحُ لَهُ مَا فِي السَّمَاوَاتِ وَالْأَرْضِ ۖ وَهُوَ الْعَزِيزُ الْحَكِيمُ | ◌ٰ U+0670 ◌ۖ U+06D6 ◌ۚ U+06DA | 4 of 110 | 106 of 110 |
+| d021:1 | d021 | سُبْحَانَكَ لَا عِلْمَ لَنَا إِلَّا مَا عَلَّمْتَنَا ۖ إِنَّكَ أَنْتَ الْعَلِيمُ الْحَكِيمُ | ◌ۖ U+06D6 | 4 of 110 | 106 of 110 |
+| d022:1 | d022 | رَبَّنَا تَقَبَّلْ مِنَّا ۖ إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ | ◌ۖ U+06D6 | 4 of 110 | 106 of 110 |
+| d023:1 | d023 | رَبَّنَا وَاجْعَلْنَا مُسْلِمَيْنِ لَكَ وَمِنْ ذُرِّيَّتِنَا أُمَّةً مُسْلِمَةً لَكَ وَأَرِنَا مَنَاسِكَنَا وَتُبْ عَلَيْنَا ۖ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ | ◌ۖ U+06D6 | 4 of 110 | 106 of 110 |
+| d026:1 | d026 | رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِنْ قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ | ◌ۖ U+06D6 ◌ۚ U+06DA | 4 of 110 | 106 of 110 |
+| d027:1 | d027 | رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً ۚ إِنَّكَ أَنْتَ الْوَهَّابُ | ◌ۚ U+06DA | 4 of 110 | 106 of 110 |
+| d030:2 | d030 | رَبَّنَا إِنَّكَ مَنْ تُدْخِلِ النَّارَ فَقَدْ أَخْزَيْتَهُ ۖ وَمَا لِلظَّالِمِينَ مِنْ أَنْصَارٍ | ◌ۖ U+06D6 | 4 of 110 | 106 of 110 |
+| d030:3 | d030 | رَبَّنَا إِنَّنَا سَمِعْنَا مُنَادِيًا يُنَادِي لِلْإِيمَانِ أَنْ آمِنُوا بِرَبِّكُمْ فَآمَنَّا ۚ رَبَّنَا فَاغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّئَاتِنَا وَتَوَفَّنَا مَعَ الْأَبْرَارِ | ◌ۚ U+06DA | 4 of 110 | 106 of 110 |
+| d039:1 | d039 | رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي ۚ رَبَّنَا وَتَقَبَّلْ دُعَاءِ | ◌ۚ U+06DA | 4 of 110 | 106 of 110 |
+| d048:1 | d048 | رَبَّنَا اصْرِفْ عَنَّا عَذَابَ جَهَنَّمَ ۖ إِنَّ عَذَابَهَا كَانَ غَرَامًا | ◌ۖ U+06D6 | 4 of 110 | 106 of 110 |
+| d051:1 | d051 | الْحَمْدُ لِلَّهِ الَّذِي أَذْهَبَ عَنَّا الْحَزَنَ ۖ إِنَّ رَبَّنَا لَغَفُورٌ شَكُورٌ | ◌ۖ U+06D6 | 4 of 110 | 106 of 110 |
+| d052:1 | d052 | رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَصْلِحْ لِي فِي ذُرِّيَّتِي ۖ إِنِّي تُبْتُ إِلَيْكَ وَإِنِّي مِنَ الْمُسْلِمِينَ | ◌ٰ U+0670 ◌ۖ U+06D6 | 4 of 110 | 106 of 110 |
+| d054:2 | d054 | رَبَّنَا لَا تَجْعَلْنَا فِتْنَةً لِلَّذِينَ كَفَرُوا وَاغْفِرْ لَنَا رَبَّنَا ۖ إِنَّكَ أَنْتَ الْعَزِيزُ الْحَكِيمُ | ◌ۖ U+06D6 | 4 of 110 | 106 of 110 |
+| d055:1 | d055 | رَبَّنَا أَتْمِمْ لَنَا نُورَنَا وَاغْفِرْ لَنَا ۖ إِنَّكَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ | ◌ٰ U+0670 ◌ۖ U+06D6 | 4 of 110 | 106 of 110 |
+| d207:1 | d207 | اَلْحَمْدُ لِلَّهِ الَّذِيْ يُطْعِمُ وَلَا يُطْعَمُ ، مَنَّ عَلَيْنَا فَهَدَانَا وَأَطْعَمَنَا وَسَقَانَا ، وَكُلَّ بَلَاءٍ حَسَنٍ أَبْلَانَا ، اَلْحَمْدُ لِلَّهِ غَيْرَ مُوَدَّعٍ وَّلَا مُكَافَأ وَّلَا مَكْفُوْرٍ وَّلَا مُسْتَغْنًى عَنْهُ ، اَلْحَمْدُ لِلَّهِ الَّذِيْ أَطْعَمَ مِنَ الطَّعَامِ ، وَسَقَىٰ مِنَ الشَّرَابِ ، وَكَسَا مِنَ الْعُرْيِ ، وَهَدَىٰ مِنَ الضَّلَالَةِ ، وَبَصَّرَ مِنَ الْعَمَىٰ ، وَفَضَّلَ عَلَىٰ كَثِيْرٍ مِّنْ خَلْقِهِ تَفْضِيْلًا ، اَلْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِيْنَ | ، U+060C ◌ٰ U+0670 | 3 of 110 | 107 of 110 |
+| d228:1 | d228 | لَا إِلٰهَ إلَّا اللهُ الْوَاحِدُ الْقَهَّارُ ، رَبُّ السَّمٰوَاتِ وَالْأَرْضِ وَمَا بَيْنَهُمَا الْعَزِيْزُ الْغَفَّارُ | ، U+060C ◌ٰ U+0670 | 3 of 110 | 107 of 110 |
+| d013:1 | d013 | يَا مَنْ لَا تَرَاهُ الْعُيُونُ، وَلَا تُخَالِطْهُ الظُّنُونُ، وَلَا يَصِفُهُ الْوَاصِفُونَ، وَلَا تُغَيِّرُهُ الْحَوَادِثُ، وَلَا يَخْشَى الدَّوَائِرَ، يَعْلَمُ مَثَاقِيلَ الْجِبَالِ، وَمَكَايِيلَ الْبِحَارِ، وَعَدَدَ قَطْرِ الْأَمْطَارِ، وَعَدَدَ وَرَقِ الْأَشْجَارِ، وَعَدَدَ مَا أَظْلَمَ عَلَيْهِ اللَّيْلُ، وَأَشْرَقَ عَلَيْهِ النَّهَارُ، لَا تُوَارِي مِنْهُ سَمَاءٌ سَمَاءً، وَلَا أَرْضٌ أَرْضًا، وَلَا بَحْرٌ مَا فِي قَعْرِهِ، وَلَا جَبَلٌ مَا فِي وَعْرِهِ، اجْعَلْ خَيْرَ عُمُرِي آخِرَهُ، وَخَيْرَ عَمَلِي خَوَاتِمَهُ، وَخَيْرَ أَيَّامِى يَوْمَ أَلْقَاكَ فِيهِ | ، U+060C | 2 of 110 | 108 of 110 |
+| d014:1 | d014 | اَلْحَمْدُ للهِ الَّذِيْ تَوَاضَعَ كُلُّ شَيْءٍ لِعَظَمَتِهِ، وَالْحَمْدُ للهِ الَّذِيْ ذَلَّ كُلُّ شَيْءٍ لِعِزَّتِهِ، وَالْحَمْدُ للهِ الَّذِيْ خَضَعَ كُلُّ شَيْءٍ لِمُلْكِهِ، وَالْحَمْدُ للهِ الَّذِي اسْتَسْلَمَ كُلُّ شَيْءٍ لِقُدْرَتِه | ، U+060C | 2 of 110 | 108 of 110 |
+| d018:1 | d018 | اللَّهُمَّ لَكَ الْحَمْدُ كُلُّهُ، وَلَكَ الْمُلْكُ كُلُّهُ، بيَدِكَ الْخَيْرُ كُلُّهُ، إِلَيْكَ يُرْجَعُ الْأَمْرُ كُلُّهُ، عَلَانِيَتُهُ وَسِرُّهُ، فَأَهْلٌ أَنْ تُحْمَدَ، إِنَّكَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ اغْفِرْ لِي جَمِيعَ مَا مَضَى مِنْ ذَنْبي، وَاعْصِمْنِي فِيمَا بقِيَ مِنْ عُمْرِي، وَارْزُقْنِي عَمَلًا زَاكِيًا تَرْضَى بهِ عَنِّي | ، U+060C | 2 of 110 | 108 of 110 |
+| d019:1 | d019 | اللَّهُمَّ لَكَ الْحَمْدُ كُلُّهُ، وَلَكَ الْخَلْقُ كُلُّهُ، وَإِلَيْكَ يَرْجِعُ الْأَمْرُ كُلُّهُ، أَسْأَلُكَ مِنَ الْخَيْرِ كُلِّهُ، وَأَعُوذُ بِكَ مِنَ الشَّرِّ كُلِّهُ | ، U+060C | 2 of 110 | 108 of 110 |
+| d056:1 | d056 | اللَّهُمَّ بَاعِدْ بَيْنِي وَبَيْنَ خَطَايَاىَ كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ، اللَّهُمَّ نَقِّنِي مِنَ الْخَطَايَا كَمَا يُنَقَّى الثَّوْبُ الأَبْيَضُ مِنَ الدَّنَسِ، اللَّهُمَّ اغْسِلْ خَطَايَاىَ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ | ، U+060C | 2 of 110 | 108 of 110 |
+| d062:1 | d062 | سُبْحَانَكَ اللَّهُمَّ رَبَّنَا وَبِحَمْدِكَ، اللَّهُمَّ اغْفِرْ لِي | ، U+060C | 2 of 110 | 108 of 110 |
+| d067:2 | d067 | رَبَّنَا وَلَكَ الْحَمْدُ، حَمْدًا كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ | ، U+060C | 2 of 110 | 108 of 110 |
+| d076:1 | d076 | رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي | ، U+060C | 2 of 110 | 108 of 110 |
+| d078:1 | d078 | اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَأَزْوَاجِهِ وَذُرِّيَّتِهِ، كَمَا صَلَّيْتَ عَلَى آلِ إِبْرَاهِيمَ، وَبَارِكْ عَلَى مُحَمَّدٍ وَأَزْوَاجِهِ وَذُرِّيَّتِهِ، كَمَا بَارَكْتَ عَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ | ، U+060C | 2 of 110 | 108 of 110 |
+| d079:1 | d079 | اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ، وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ | ، U+060C | 2 of 110 | 108 of 110 |
+| d085:1 | d085 | اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا، وَلاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ، وَارْحَمْنِي، إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ | ، U+060C | 2 of 110 | 108 of 110 |
+| d091:1 | d091 | اللهُمَّ اغْفِرْ لَنَا وَلِلْمُؤْمِنِينَ، وَالْمُؤْمِنَاتِ وَالْمُسْلِمِينَ وَالْمُسْلِمَاتِ، وَأَلِّفْ بَيْنَ قُلُوبِهِمْ وَأَصْلِحْ ذَاتَ بَيْنِهِمْ، وَانْصُرْهُمْ عَلَى عَدُوِّكَ وَعَدُوِّهِمْ، اللهُمَّ الْعَنْ كَفَرَةَ أَهْلِ الْكِتَابِ الَّذِينَ يَصُدُّونَ عَنْ سَبِيلِكَ وَيُكَذِّبُونَ رُسُلَكَ، وَيُقَاتِلُونَ أَوْلِيَاءَكِ، اللهُمَّ خَالِفْ بَيْنَ كَلِمَتِهِمْ، وَزَلْزِلْ أَقْدَامَهُمْ، وَأَنْزِلْ بِهِمْ بَأْسَكَ الَّذِي لَا تَرُدُّهُ عَنِ الْقَوْمِ الْمُجْرِمِينَ، بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ، اللهُمَّ إِنَّا نَسْتَعِينُكَ وَنَسْتَغْفِرُكَ، وَنُثْنِي عَلَيْكَ، وَلَا نَكْفُرُكَ وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ، بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ، اللهُمَّ إِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّي وَنَسْجُدُ وَلَكَ نَسْعَى وَنَحْفِدُ وَنَخْشَى عَذَابَكَ الْجِدَّ وَنَرْجُو رَحْمَتِكَ إِنَّ عَذَابَكَ بِالْكَافِرِينَ مُلْحِقٌ | ، U+060C | 2 of 110 | 108 of 110 |
+| d092:1 | d092 | اللَّهُمَّ قَاتِلِ الْكَفَرَةَ الَّذِينَ يَصُدُّونَ عَنْ سَبِيلِكَ وَيُكَذِّبُونَ رُسُلَكَ ، وَلَا يُؤْمِنُونَ بِوَعْدِكَ ، وَخَالِفْ بَيْنَ كَلِمَتِهِمْ ، وَأَلْقِ فِي قُلُوبِهِمُ الرُّعْبَ ، وَأَلْقِ عَلَيْهِمْ رِجْزَكَ وَعَذَابَكَ ، إِلَهَ الْحَقِّ | ، U+060C | 2 of 110 | 108 of 110 |
+| d092:2 | d092 | اللَّهُمَّ إِيَّاكَ نَعْبُد ُ، وَلَكَ نُصَلِّي وَنَسْجُدُ ، وَإِلَيْكَ نَسْعَى وَنَحْفِدُ ، وَنَرْجُو رَحْمَتَكَ رَبَّنَا ، وَنَخَافُ عَذَابَكَ الْجِدَّ ، إِنَّ عَذَابَكَ لِمَنْ عَادَيْتَ مُلْحِقٌ | ، U+060C | 2 of 110 | 108 of 110 |
+| d093:1 | d093 | اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلاً مُتَقَبَّلاً | ، U+060C | 2 of 110 | 108 of 110 |
+| d097:1 | d097 | اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ، وَشُكْرِكَ، وَحُسْنِ عِبَادَتِكَ | ، U+060C | 2 of 110 | 108 of 110 |
+| d113:1 | d113 | اللَّهُمَّ اغْفِرْ لِي، وَتُبْ عَلَيَّ، إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ | ، U+060C | 2 of 110 | 108 of 110 |
+| d118:1 | d118 | سُبْحَانَ اللهِ عَدَدَ مَا خَلَقَ، سُبْحَانَ اللهِ مِلْءَ مَا خَلَقَ، سُبْحَانَ اللهِ عَدَدَ مَا فِي الْأَرْضِ وَالسَّمَاءِ، سُبْحَانَ اللهِ مِلْءَ مَا فِي السَّمَاءِ وَالْأَرْضِ، سُبْحَانَ اللهِ مِلْءَ مَا خَلَقَ، سُبْحَانَ اللهِ عَدَدَ مَا أَحْصَى كِتَابُهُ، وَسُبْحَانَ اللهِ مِلْءَ كُلِّ شَيْءٍ، | ، U+060C | 2 of 110 | 108 of 110 |
+| d118:2 | d118 | الحَمدُ لِلهِ عَدَدَ مَا خَلَقَ، الحَمدُ لِلهِ مِلْءَ مَا خَلَقَ، الحَمدُ لِلهِ عَدَدَ مَا فِي الْأَرْضِ وَالسَّمَاءِ، الحَمدُ لِلهِ مِلْءَ مَا فِي السَّمَاءِ وَالْأَرْضِ، الحَمدُ لِلهِ مِلْءَ مَا خَلَقَ، الحَمدُ لِلهِ عَدَدَ مَا أَحْصَى كِتَابُهُ، وَالحَمدُ لِلهِ مِلْءَ كُلِّ شَيْءٍ | ، U+060C | 2 of 110 | 108 of 110 |
+| d119:1 | d119 | سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ | ، U+060C | 2 of 110 | 108 of 110 |
+| d122:1 | d122 | اللَّهُمَّ أَنْتَ رَبِّي، لاَ إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَىَّ وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ | ، U+060C | 2 of 110 | 108 of 110 |
+| d123:1 | d123 | اللَّهُمَّ اغْفِرْ لِي خَطِيئَتِي وَجَهْلِي وَإِسْرَافِي فِي أَمْرِي، وَمَا أَنْتَ أَعْلَمُ بِهِ مِنِّي، اللَّهُمَّ اغْفِرْ لِي هَزْلِي وَجِدِّي وَخَطَاىَ وَعَمْدِي، وَكُلُّ ذَلِكَ عِنْدِي | ، U+060C | 2 of 110 | 108 of 110 |
+| d126:1 | d126 | اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أُشْرِكَ بِكَ وَأَنَا أَعْلَمُ، وَأَسْتَغْفِرُكَ لِمَا لا أَعْلَمُ | ، U+060C | 2 of 110 | 108 of 110 |
+| d133:1 | d133 | اللَّهُمَ حَبَّبْ إِلَيْنَا الْإِيمَانَ وَزَيِّنْهُ فِي قُلُوبِنَا، وَكَرِّهْ إِلَيْنَا الْكُفْرَ وَالْفُسُوقَ وَالْعِصْيَانَ، وَاجْعَلْنَا مِنَ الرَّاشِدِينَ | ، U+060C | 2 of 110 | 108 of 110 |
+| d137:1 | d137 | اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَأَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ | ، U+060C | 2 of 110 | 108 of 110 |
+| d138:1 | d138 | اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلاً مُتَقَبَّلاً | ، U+060C | 2 of 110 | 108 of 110 |
+| d139:1 | d139 | اللَّهُمَّ لَا سَهْلَ إلاَّ مَا جَعَلْتَهُ سَهْلاً، وأنْتَ تَجْعَلُ الحَزْنَ إذَا شِئْتَ سَهْلاً | ، U+060C | 2 of 110 | 108 of 110 |
+| d149:1 | d149 | يَا بَدِيعَ السَّمَاوَاتِ، يَا حَيُّ يَا قَيُّومُ، إِنِّي أَسْأَلُكَ | ، U+060C | 2 of 110 | 108 of 110 |
+| d153:1 | d153 | اللَّهُمَّ مُنْزِلَ الْكِتَابِ، سَرِيعَ الْحِسَابِ، اهْزِمِ الأَحْزَابَ، اللَّهُمَّ اهْزِمْهُمْ وَزَلْزِلْهُمْ | ، U+060C | 2 of 110 | 108 of 110 |
+| d156:1 | d156 | آيِبُونَ إِنْ شَاءَ اللَّهُ تَائِبُونَ عَابِدُونَ حَامِدُونَ لِرَبِّنَا سَاجِدُونَ، صَدَقَ اللَّهُ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الأَحْزَابَ وَحْدَهُ | ، U+060C | 2 of 110 | 108 of 110 |
+| d159:1 | d159 | اَللُّهُمَّ اِلَيْكَ اَشْكُوْ ضَعْفَ قُوَّتِي، وَقِلَّةَ حِيْلَتِيْ وَهَوَانِيْ عَلَى النَّاسِ يَا اَرْحَمَ الرَّاحِمِيْنَ، اَنْتَ رَبُّ الْمُسْتَضْعَفِيْنَ، وَاَنْتَ رَبِّي، اِلَى مَنْ تَكِلُّنِيْ اِلَى بَعِيْدٍ يَتَجَهَّمُنِيْ ؟ اَوْ اِلَى عَدُوٍّ مَلَكْتَهُ اَمْرِيْ ؟ اِنْ لَمْ يَكُنْ بِكَ غَضَبٌ عَلَيَّ فَلاَ اُبَالِيْ وَلَكِنْ عَافِيَتَكَ هِيَ اَوْسَعُ لِيْ، أَعُوْذُ بِنُوْرِوَجْهِكَ الَّذِيْ اَشْرَقَتْ بِهِ الظُّلُمَاتُ، وَصَلُحَ عَلَيْهِ اَمْرُ الدُّنْيَا وَاْلاَخِرَةِ مِنْ اَنْ تُنَزِّلَ بِي غَضَبُكَ اَوْ تَحُلُّ بِي سَخَطُكَ، لَكَ الْعَتْبَي حَتَّى تَرْضَي، وَلاَ حَوْلَ وَلاَ قُوَّةَ اِلاَّبِكَ | ، U+060C ؟ U+061F | 2 of 110 | 108 of 110 |
+| d165:1 | d165 | اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ | ، U+060C | 2 of 110 | 108 of 110 |
+| d167:1 | d167 | اللَّهُمَّ أَكْثِرْ مَالِي وَوَلَدِي، وَبَارِكْ لِي فِيمَا أَعْطَيْتَنِي | ، U+060C | 2 of 110 | 108 of 110 |
+| d168:1 | d168 | اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَاسَ، اشْفِهِ وَأَنْتَ الشَّافِي، لاَ شِفَاءَ إِلاَّ شِفَاؤُكَ، شِفَاءً لاَ يُغَادِرُ سَقَمًا | ، U+060C | 2 of 110 | 108 of 110 |
+| d178:1 | d178 | اللَّهُ أَكْبَرُ، اللَّهُ أَعَزُّ مِنْ خَلْقِهِ جَمِيعًا، اللَّهُ أَعَزُّ مِمَّا أَخَافُ وَأَحْذَرُ، وَأَعُوذُ بِاللَّهِ الَّذِي لاَ إِلَهَ إِلاَّ هُوَ، الْمُمْسِكُ السَّمَاوَاتِ السَّبْعَ أَنْ يَقَعْنَ عَلَى الأَرْضِ إِلاَّ بِإِذْنِهِ، مِنْ شَرِّ عَبْدِكَ | ، U+060C | 2 of 110 | 108 of 110 |
+| d178:2 | d178 | ، وَجُنُودِهِ وَأَتْبَاعِهِ وَأَشْيَاعِهِ مِنَ الْجِنِّ وَالإِنْسِ، اللَّهُمَّ كُنْ لِي جَارًا مِنْ شَرِّهِمْ، جَلَّ ثَنَاؤُكَ، وَعَزَّ جَارُكَ، وَتَبَارَكَ اسْمُكَ، | ، U+060C | 2 of 110 | 108 of 110 |
+| d192:1 | d192 | اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ، فَإِنَّكَ تَقْدِرُ وَلاَ أَقْدِرُ وَتَعْلَمُ وَلاَ أَعْلَمُ وَأَنْتَ عَلاَّمُ الْغُيُوبِ، اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الأَمْرَ خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثُمَّ بَارِكْ لِي فِيهِ، وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الأَمْرَ شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ، وَاقْدُرْ لِي الْخَيْرَ حَيْثُ كَانَ ثُمَّ أَرْضِنِي بِهِ | ، U+060C | 2 of 110 | 108 of 110 |
+| d203:1 | d203 | الْحَمْدُ لِلَّهِ الَّذِي كَفَانَا وَأَرْوَانَا، غَيْرَ مَكْفِيٍّ، وَلاَ مَكْفُورٍ | ، U+060C | 2 of 110 | 108 of 110 |
+| d203:2 | d203 | الْحَمْدُ لِلَّهِ رَبِّنَا، غَيْرَ مَكْفِيٍّ، وَلاَ مُوَدَّعٍ ـ وَلاَ مُسْتَغْنًى، رَبَّنَا | ، U+060C | 2 of 110 | 108 of 110 |
+| d208:1 | d208 | الْحَمْدُ لِلَّهِ الَّذِي يُطْعِمُ وَلا يُطْعَمُ ، مَنَّ عَلَيْنَا فَهَدَانَا وَأَطْعَمَنَا وَسَقَانَا ، وَكُلَّ بَلاءٍ حَسَنٍ أَبْلانَا ، الْحَمْدُ لِلَّهِ غَيْرَ مُوَدَّعٍ ، وَلا مُكَافَأٍ وَلا مَكْفُورٍ ، وَلا مُسْتَغْنًى عَنْهُ ، الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَ مِنَ الطَّعَامِ ، وَسَقَى مِنَ الشَّرَابِ ، وَكَسَا مِنَ الْعُرْيِ ، وَهَدَى مِنَ الضَّلالَةِ ، وَبَصَّرَ مِنَ الْعَمَى ، وَفَضَّلَ عَلَى كَثِيرٍ مِنْ خَلْقِهِ تَفْضِيلا ، الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ | ، U+060C | 2 of 110 | 108 of 110 |
+| d214:1 | d214 | اللَّهُمَّ أَسْلَمْتُ وَجْهِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لاَ مَلْجَأَ وَلاَ مَنْجَا مِنْكَ إِلاَّ إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ | ، U+060C | 2 of 110 | 108 of 110 |
+| d223:1 | d223 | بِاسْمِكَ رَبِّ وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، إِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ | ، U+060C | 2 of 110 | 108 of 110 |
+| d233:1 | d233 | اللَّهُمَّ لَكَ الْحَمْدُ أَنْتَ نُورُ السَّمَوَاتِ وَالأَرْضِ، وَلَكَ الْحَمْدُ أَنْتَ قَيِّمُ السَّمَوَاتِ وَالأَرْضِ، وَلَكَ الْحَمْدُ أَنْتَ رَبُّ السَّمَوَاتِ وَالأَرْضِ، وَمَنْ فِيهِنَّ أَنْتَ الْحَقُّ، وَوَعْدُكَ الْحَقُّ وَقَوْلُكَ الْحَقُّ، وَلِقَاؤُكَ الْحَقُّ، وَالْجَنَّةُ حَقٌّ، وَالنَّارُ حَقٌّ، وَالنَّبِيُّونَ حَقٌّ، وَالسَّاعَةُ حَقٌّ، اللَّهُمَّ لَكَ أَسْلَمْتُ، وَبِكَ آمَنْتُ، وَعَلَيْكَ تَوَكَّلْتُ، وَإِلَيْكَ أَنَبْتُ، وَبِكَ خَاصَمْتُ، وَإِلَيْكَ حَاكَمْتُ، فَاغْفِرْ لِي مَا قَدَّمْتُ وَمَا أَخَّرْتُ، وَمَا أَسْرَرْتُ وَمَا أَعْلَنْتُ، أَنْتَ إِلَهِي، لاَ إِلَهَ إِلاَّ أَنْتَ | ، U+060C | 2 of 110 | 108 of 110 |
+| d260:1 | d260 | تَعَوَّذُوا بِاللَّهِ مِنْ جَهْدِ الْبَلاَءِ، وَدَرَكِ الشَّقَاءِ، وَسُوءِ الْقَضَاءِ، وَشَمَاتَةِ الأَعْدَاءِ | ، U+060C | 2 of 110 | 108 of 110 |
+| d265:1 | d265 | أَنْ تَنْصُرَ الإِسْلامَ وَأَهْلَهُ فِي كُلِّ مَكَانٍ، اللهُمُّ اَنْصُرِ الإِسْلامَ وَأَهْلَهُ فِي كُلِّ مَكَانٍ، اللهُمَّ انْصُرِالإِسْلامَ وَأَهْلَهُ فِي كُلِّ مَكَانٍ | ، U+060C | 2 of 110 | 108 of 110 |
+| d001:2 | d001 | الرَّحْمَـٰنِ الرَّحِيمِ | ◌ٰ U+0670 | 1 of 110 | 109 of 110 |
+| d006:1 | d006 | الْحَمْدُ لِلَّهِ الَّذِي أَنْزَلَ عَلَىٰ عَبْدِهِ الْكِتَابَ وَلَمْ يَجْعَلْ لَهُ عِوَجًا | ◌ٰ U+0670 | 1 of 110 | 109 of 110 |
+| d030:1 | d030 | رَبَّنَا مَا خَلَقْتَ هَـٰذَا بَاطِلًا سُبْحَانَكَ فَقِنَا عَذَابَ النَّارِ | ◌ٰ U+0670 | 1 of 110 | 109 of 110 |
+| d031:1 | d031 | رَبَّنَا أَخْرِجْنَا مِنْ هَـٰذِهِ الْقَرْيَةِ الظَّالِمِ أَهْلُهَا وَاجْعَلْ لَنَا مِنْ لَدُنْكَ وَلِيًّا وَاجْعَلْ لَنَا مِنْ لَدُنْكَ نَصِيرًا | ◌ٰ U+0670 | 1 of 110 | 109 of 110 |
+| d045:1 | d045 | لَا إِلَـٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ | ◌ٰ U+0670 | 1 of 110 | 109 of 110 |
+| d140:1 | d140 | اَللّٰهُمَّ فَقِّهْنِا فِى الدِّ يْنِ | ◌ٰ U+0670 | 1 of 110 | 109 of 110 |
+| d240:1 | d240 | سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَـٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ | ◌ٰ U+0670 | 1 of 110 | 109 of 110 |
+| d240:2 | d240 | وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُونَ | ◌ٰ U+0670 | 1 of 110 | 109 of 110 |
 
 ## C4. Which fonts should I combine to cover all of my text?
 
@@ -538,7 +1533,7 @@ Fix the uncovered characters in the text (see T1) or add a font that has them. T
 
 ## C5. What is the @font-face / unicode-range for each font?
 
-**Answer:** Ready-to-paste @font-face rules for all 24 fonts, best first, are in fonts.css (unicode-range limited to your text only (plus space and no-break space)); the rule for the best font is shown below.
+**Answer:** Ready-to-paste @font-face rules for all 110 fonts, best first, are in fonts.css (unicode-range limited to your text only (plus space and no-break space)); the rule for the best font is shown below.
 
 ```css
 /* #1 Amiri-Regular.ttf */
@@ -553,7 +1548,7 @@ Options: --css-range text|font (what the range covers), --merge-gap N (merge ran
 
 ## C6. Can each font render the whole Qur'an in each script?
 
-**Answer:** imlaei-script-ayah-by-ayah (Imlaei): 19 of 24 fonts render every verse (e.g. _PDMS_Saleem_QuranFont Regular.ttf, Al Qalam Quran Majeed Web Regular.ttf, AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf).
+**Answer:** imlaei-script-ayah-by-ayah (Imlaei): 105 of 110 fonts render every verse (e.g. _PDMS_Saleem_QuranFont Regular.ttf, Al Qalam Quran Majeed Web Regular.ttf, AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf).
 
 imlaei-script-ayah-by-ayah (Imlaei): 6,236 verses, 611,736 characters.
 
@@ -563,20 +1558,106 @@ imlaei-script-ayah-by-ayah (Imlaei): 6,236 verses, 611,736 characters.
 | Al Qalam Quran Majeed Web Regular.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
 | AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
 | Amiri-Regular.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| AmiriQuran-Regular.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
 | AmiriQuran.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
 | AmiriQuranColored.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
 | DigitalKhattV2.otf | Full | 6,236 / 6,236 | 100.00% | — | — |
 | font.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Harmattan-Bold.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Harmattan-Bold.woff | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Harmattan-Bold.woff2 | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Harmattan-Medium.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Harmattan-Medium.woff | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Harmattan-Medium.woff2 | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Harmattan-Regular.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Harmattan-Regular.woff | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Harmattan-Regular.woff2 | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Harmattan-SemiBold.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Harmattan-SemiBold.woff | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Harmattan-SemiBold.woff2 | Full | 6,236 / 6,236 | 100.00% | — | — |
 | Indopak Nastaleeq.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
 | Katibeh-Regular.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
 | KFGQPC Uthmanic Script HAFS Regular.otf | Full | 6,236 / 6,236 | 100.00% | — | — |
 | KFGQPCNastaleeq-Regular.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Lateef-Bold.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Lateef-Bold.woff | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Lateef-Bold.woff2 | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Lateef-ExtraBold.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Lateef-ExtraBold.woff | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Lateef-ExtraBold.woff2 | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Lateef-ExtraLight.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Lateef-ExtraLight.woff | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Lateef-ExtraLight.woff2 | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Lateef-Light.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Lateef-Light.woff | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Lateef-Light.woff2 | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Lateef-Medium.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Lateef-Medium.woff | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Lateef-Medium.woff2 | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Lateef-Regular.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Lateef-Regular.woff | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Lateef-Regular.woff2 | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Lateef-SemiBold.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Lateef-SemiBold.woff | Full | 6,236 / 6,236 | 100.00% | — | — |
+| Lateef-SemiBold.woff2 | Full | 6,236 / 6,236 | 100.00% | — | — |
 | me_quran_volt_newmet.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
 | MUHAMMADI QURANIC FONT.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoNaskhArabic-Bold.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoNaskhArabic-Medium.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
 | NotoNaskhArabic-Regular.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
-| NotoSansArabic-VariableFont_wdth_wght.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoNaskhArabic-SemiBold.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoNaskhArabic-VariableFont_wght.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic-Black.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic-Bold.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic-ExtraBold.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic-ExtraLight.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic-Light.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic-Medium.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic-Regular.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic-SemiBold.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic-Thin.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic-VariableFont_wdth,wght.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic_Condensed-Black.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic_Condensed-Bold.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic_Condensed-ExtraBold.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic_Condensed-ExtraLight.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic_Condensed-Light.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic_Condensed-Medium.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic_Condensed-Regular.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic_Condensed-SemiBold.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic_Condensed-Thin.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic_ExtraCondensed-Black.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic_ExtraCondensed-Bold.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic_ExtraCondensed-ExtraBold.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic_ExtraCondensed-ExtraLight.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic_ExtraCondensed-Light.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic_ExtraCondensed-Medium.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic_ExtraCondensed-Regular.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic_ExtraCondensed-SemiBold.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic_ExtraCondensed-Thin.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic_SemiCondensed-Black.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic_SemiCondensed-Bold.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic_SemiCondensed-ExtraBold.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic_SemiCondensed-ExtraLight.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic_SemiCondensed-Light.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic_SemiCondensed-Medium.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic_SemiCondensed-Regular.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic_SemiCondensed-SemiBold.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| NotoSansArabic_SemiCondensed-Thin.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
 | Scheherazade-Bold.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
 | Scheherazade-Regular.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| ScheherazadeNew-Bold.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| ScheherazadeNew-Bold.woff | Full | 6,236 / 6,236 | 100.00% | — | — |
+| ScheherazadeNew-Bold.woff2 | Full | 6,236 / 6,236 | 100.00% | — | — |
+| ScheherazadeNew-Medium.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| ScheherazadeNew-Medium.woff | Full | 6,236 / 6,236 | 100.00% | — | — |
+| ScheherazadeNew-Medium.woff2 | Full | 6,236 / 6,236 | 100.00% | — | — |
+| ScheherazadeNew-Regular.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| ScheherazadeNew-Regular.woff | Full | 6,236 / 6,236 | 100.00% | — | — |
+| ScheherazadeNew-Regular.woff2 | Full | 6,236 / 6,236 | 100.00% | — | — |
+| ScheherazadeNew-SemiBold.ttf | Full | 6,236 / 6,236 | 100.00% | — | — |
+| ScheherazadeNew-SemiBold.woff | Full | 6,236 / 6,236 | 100.00% | — | — |
+| ScheherazadeNew-SemiBold.woff2 | Full | 6,236 / 6,236 | 100.00% | — | — |
 | UthmanicHafs_V22.ttf | Full (via decomposition) | 6,236 / 6,236 | 100.00% | — | آ |
 | DigitalKhattIndoPak.otf | Partial | 5,719 / 6,236 | 99.90% | ۗ U+06D7 | — |
 | font-arabic2.woff2 | Partial | 3,596 / 6,236 | 99.29% | ۖ U+06D6 ۗ U+06D7 ۘ U+06D8 ۙ U+06D9 ۚ U+06DA ۛ U+06DB ۜ U+06DC | — |
@@ -588,22 +1669,108 @@ Rating: Full = every character is drawn; Full (via decomposition) = some are bui
 
 ## C7. How much space does each font need for my text? (line width and the line height its marks require)
 
-**Answer:** Narrowest for your text: _PDMS_Saleem_QuranFont Regular.ttf (0.25 em per letter); widest: NotoSansArabic-VariableFont_wdth_wght.ttf (0.42). The font's natural line height is smaller than your text needs in 13 font(s) (Amiri-Regular.ttf, _PDMS_Saleem_QuranFont Regular.ttf, AmiriQuran.ttf, AmiriQuranColored.ttf, Al Qalam Quran Majeed Web Regular.ttf … +8): marks of neighbouring lines can overlap unless you set a larger line-height.
+**Answer:** Narrowest for your text: _PDMS_Saleem_QuranFont Regular.ttf (0.25 em per letter); widest: NotoSansArabic-Black.ttf (0.49). The font's natural line height is smaller than your text needs in 57 font(s) (Amiri-Regular.ttf, Harmattan-Bold.ttf, Harmattan-Bold.woff, Harmattan-Bold.woff2, Lateef-Bold.ttf … +52): marks of neighbouring lines can overlap unless you set a larger line-height.
 
 | Font | Width per letter (em, marks not counted) | Average line width (em) | Longest line (em, ID) | Tallest ink above baseline (em, line) | Lowest ink below baseline (em, line) | Line height your text needs (em) | Natural line height (hhea, em) | Natural line height enough? |
 |---|---|---|---|---|---|---|---|---|
 | Amiri-Regular.ttf | 0.353 | 34.3 | 215.4 (d155:1) | 1.814 (d008:1) | -1.000 (d202:1) | 2.81 | 1.76 | too tight |
-| NotoSansArabic-VariableFont_wdth_wght.ttf | 0.417 | 40.6 | 255.1 (d155:1) | 1.286 (d053:1) | -0.670 (d202:1) | 1.96 | 2.11 | fits |
+| Harmattan-Bold.ttf | 0.353 | 34.4 | 217.5 (d155:1) | 1.053 (d005:1) | -0.675 (d202:1) | 1.73 | 1.70 | too tight |
+| Harmattan-Bold.woff | 0.353 | 34.4 | 217.5 (d155:1) | 1.053 (d005:1) | -0.675 (d202:1) | 1.73 | 1.70 | too tight |
+| Harmattan-Bold.woff2 | 0.353 | 34.4 | 217.5 (d155:1) | 1.053 (d005:1) | -0.675 (d202:1) | 1.73 | 1.70 | too tight |
+| Harmattan-Medium.ttf | 0.339 | 33.0 | 208.6 (d155:1) | 1.021 (d005:1) | -0.657 (d202:1) | 1.68 | 1.70 | fits |
+| Harmattan-Medium.woff | 0.339 | 33.0 | 208.6 (d155:1) | 1.021 (d005:1) | -0.657 (d202:1) | 1.68 | 1.70 | fits |
+| Harmattan-Medium.woff2 | 0.339 | 33.0 | 208.6 (d155:1) | 1.021 (d005:1) | -0.657 (d202:1) | 1.68 | 1.70 | fits |
+| Harmattan-Regular.ttf | 0.332 | 32.4 | 204.3 (d155:1) | 1.007 (d134:1) | -0.648 (d202:1) | 1.66 | 1.70 | fits |
+| Harmattan-Regular.woff | 0.332 | 32.4 | 204.3 (d155:1) | 1.007 (d134:1) | -0.648 (d202:1) | 1.66 | 1.70 | fits |
+| Harmattan-Regular.woff2 | 0.332 | 32.4 | 204.3 (d155:1) | 1.007 (d134:1) | -0.648 (d202:1) | 1.66 | 1.70 | fits |
+| Harmattan-SemiBold.ttf | 0.346 | 33.7 | 213.1 (d155:1) | 1.037 (d005:1) | -0.666 (d202:1) | 1.70 | 1.70 | fits |
+| Harmattan-SemiBold.woff | 0.346 | 33.7 | 213.1 (d155:1) | 1.037 (d005:1) | -0.666 (d202:1) | 1.70 | 1.70 | fits |
+| Harmattan-SemiBold.woff2 | 0.346 | 33.7 | 213.1 (d155:1) | 1.037 (d005:1) | -0.666 (d202:1) | 1.70 | 1.70 | fits |
+| Lateef-Bold.ttf | 0.267 | 26.0 | 163.8 (d155:1) | 0.958 (d010:1) | -0.607 (d202:1) | 1.56 | 1.45 | too tight |
+| Lateef-Bold.woff | 0.267 | 26.0 | 163.8 (d155:1) | 0.958 (d010:1) | -0.607 (d202:1) | 1.56 | 1.45 | too tight |
+| Lateef-Bold.woff2 | 0.267 | 26.0 | 163.8 (d155:1) | 0.958 (d010:1) | -0.607 (d202:1) | 1.56 | 1.45 | too tight |
+| Lateef-ExtraBold.ttf | 0.269 | 26.2 | 164.6 (d155:1) | 0.964 (d010:1) | -0.618 (d202:1) | 1.58 | 1.45 | too tight |
+| Lateef-ExtraBold.woff | 0.269 | 26.2 | 164.6 (d155:1) | 0.964 (d010:1) | -0.618 (d202:1) | 1.58 | 1.45 | too tight |
+| Lateef-ExtraBold.woff2 | 0.269 | 26.2 | 164.6 (d155:1) | 0.964 (d010:1) | -0.618 (d202:1) | 1.58 | 1.45 | too tight |
+| Lateef-ExtraLight.ttf | 0.260 | 25.4 | 158.5 (d155:1) | 0.949 (d010:1) | -0.568 (d202:1) | 1.52 | 1.45 | too tight |
+| Lateef-ExtraLight.woff | 0.260 | 25.4 | 158.5 (d155:1) | 0.949 (d010:1) | -0.568 (d202:1) | 1.52 | 1.45 | too tight |
+| Lateef-ExtraLight.woff2 | 0.260 | 25.4 | 158.5 (d155:1) | 0.949 (d010:1) | -0.568 (d202:1) | 1.52 | 1.45 | too tight |
+| Lateef-Light.ttf | 0.262 | 25.5 | 159.9 (d155:1) | 0.943 (d010:1) | -0.572 (d202:1) | 1.52 | 1.45 | too tight |
+| Lateef-Light.woff | 0.262 | 25.5 | 159.9 (d155:1) | 0.943 (d010:1) | -0.572 (d202:1) | 1.52 | 1.45 | too tight |
+| Lateef-Light.woff2 | 0.262 | 25.5 | 159.9 (d155:1) | 0.943 (d010:1) | -0.572 (d202:1) | 1.52 | 1.45 | too tight |
+| Lateef-Medium.ttf | 0.265 | 25.8 | 162.2 (d155:1) | 0.944 (d010:1) | -0.586 (d202:1) | 1.53 | 1.45 | too tight |
+| Lateef-Medium.woff | 0.265 | 25.8 | 162.2 (d155:1) | 0.944 (d010:1) | -0.586 (d202:1) | 1.53 | 1.45 | too tight |
+| Lateef-Medium.woff2 | 0.265 | 25.8 | 162.2 (d155:1) | 0.944 (d010:1) | -0.586 (d202:1) | 1.53 | 1.45 | too tight |
+| Lateef-Regular.ttf | 0.264 | 25.7 | 161.3 (d155:1) | 0.938 (d010:1) | -0.577 (d202:1) | 1.51 | 1.45 | too tight |
+| Lateef-Regular.woff | 0.264 | 25.7 | 161.3 (d155:1) | 0.938 (d010:1) | -0.577 (d202:1) | 1.51 | 1.45 | too tight |
+| Lateef-Regular.woff2 | 0.264 | 25.7 | 161.3 (d155:1) | 0.938 (d010:1) | -0.577 (d202:1) | 1.51 | 1.45 | too tight |
+| Lateef-SemiBold.ttf | 0.266 | 25.9 | 163.0 (d155:1) | 0.951 (d010:1) | -0.597 (d202:1) | 1.55 | 1.45 | too tight |
+| Lateef-SemiBold.woff | 0.266 | 25.9 | 163.0 (d155:1) | 0.951 (d010:1) | -0.597 (d202:1) | 1.55 | 1.45 | too tight |
+| Lateef-SemiBold.woff2 | 0.266 | 25.9 | 163.0 (d155:1) | 0.951 (d010:1) | -0.597 (d202:1) | 1.55 | 1.45 | too tight |
+| NotoNaskhArabic-Bold.ttf | 0.386 | 37.6 | 235.0 (d155:1) | 1.167 (d010:1) | -0.593 (d207:1) | 1.76 | 1.70 | too tight |
+| NotoNaskhArabic-Medium.ttf | 0.377 | 36.7 | 228.7 (d155:1) | 1.147 (d010:1) | -0.590 (d207:1) | 1.74 | 1.70 | too tight |
+| NotoNaskhArabic-Regular.ttf | 0.372 | 36.3 | 225.5 (d155:1) | 1.137 (d010:1) | -0.589 (d207:1) | 1.73 | 1.70 | too tight |
+| NotoNaskhArabic-SemiBold.ttf | 0.381 | 37.1 | 231.8 (d155:1) | 1.157 (d010:1) | -0.592 (d207:1) | 1.75 | 1.70 | too tight |
+| NotoNaskhArabic-VariableFont_wght.ttf | 0.372 | 36.3 | 225.5 (d155:1) | 1.137 (d010:1) | -0.589 (d207:1) | 1.73 | 1.70 | too tight |
+| NotoSansArabic-Black.ttf | 0.486 | 47.3 | 296.7 (d155:1) | 1.455 (d005:1) | -0.690 (d202:1) | 2.15 | 2.11 | too tight |
+| NotoSansArabic-Bold.ttf | 0.456 | 44.4 | 278.9 (d155:1) | 1.349 (d005:1) | -0.682 (d202:1) | 2.03 | 2.11 | fits |
+| NotoSansArabic-ExtraBold.ttf | 0.470 | 45.8 | 287.1 (d155:1) | 1.398 (d005:1) | -0.686 (d202:1) | 2.08 | 2.11 | fits |
+| NotoSansArabic-ExtraLight.ttf | 0.404 | 39.4 | 246.1 (d155:1) | 1.272 (d018:1) | -0.670 (d202:1) | 1.94 | 2.11 | fits |
+| NotoSansArabic-Light.ttf | 0.409 | 39.8 | 249.6 (d155:1) | 1.277 (d018:1) | -0.670 (d202:1) | 1.95 | 2.11 | fits |
+| NotoSansArabic-Medium.ttf | 0.428 | 41.7 | 262.1 (d155:1) | 1.300 (d002:1) | -0.674 (d202:1) | 1.97 | 2.11 | fits |
+| NotoSansArabic-Regular.ttf | 0.417 | 40.6 | 255.1 (d155:1) | 1.286 (d053:1) | -0.670 (d202:1) | 1.96 | 2.11 | fits |
+| NotoSansArabic-SemiBold.ttf | 0.441 | 43.0 | 269.9 (d155:1) | 1.318 (d002:1) | -0.677 (d202:1) | 2.00 | 2.11 | fits |
+| NotoSansArabic-Thin.ttf | 0.401 | 39.1 | 243.9 (d155:1) | 1.269 (d014:1) | -0.670 (d202:1) | 1.94 | 2.11 | fits |
+| NotoSansArabic-VariableFont_wdth,wght.ttf | 0.417 | 40.6 | 255.1 (d155:1) | 1.286 (d053:1) | -0.670 (d202:1) | 1.96 | 2.11 | fits |
+| NotoSansArabic_Condensed-Black.ttf | 0.448 | 43.7 | 274.3 (d155:1) | 1.427 (d005:1) | -0.685 (d202:1) | 2.11 | 2.11 | fits |
+| NotoSansArabic_Condensed-Bold.ttf | 0.419 | 40.8 | 256.4 (d155:1) | 1.339 (d053:1) | -0.675 (d202:1) | 2.01 | 2.11 | fits |
+| NotoSansArabic_Condensed-ExtraBold.ttf | 0.433 | 42.1 | 264.7 (d155:1) | 1.376 (d005:1) | -0.680 (d202:1) | 2.06 | 2.11 | fits |
+| NotoSansArabic_Condensed-ExtraLight.ttf | 0.354 | 34.5 | 215.5 (d155:1) | 1.281 (d014:1) | -0.663 (d202:1) | 1.94 | 2.11 | fits |
+| NotoSansArabic_Condensed-Light.ttf | 0.360 | 35.1 | 220.0 (d155:1) | 1.280 (d018:1) | -0.660 (d202:1) | 1.94 | 2.11 | fits |
+| NotoSansArabic_Condensed-Medium.ttf | 0.385 | 37.5 | 236.0 (d155:1) | 1.301 (d053:1) | -0.660 (d202:1) | 1.96 | 2.11 | fits |
+| NotoSansArabic_Condensed-Regular.ttf | 0.371 | 36.2 | 227.4 (d155:1) | 1.286 (d053:1) | -0.654 (d202:1) | 1.94 | 2.11 | fits |
+| NotoSansArabic_Condensed-SemiBold.ttf | 0.401 | 39.1 | 245.5 (d155:1) | 1.317 (d053:1) | -0.667 (d202:1) | 1.98 | 2.11 | fits |
+| NotoSansArabic_Condensed-Thin.ttf | 0.349 | 34.0 | 212.4 (d155:1) | 1.283 (d014:1) | -0.666 (d202:1) | 1.95 | 2.11 | fits |
+| NotoSansArabic_ExtraCondensed-Black.ttf | 0.432 | 42.1 | 264.7 (d155:1) | 1.415 (d005:1) | -0.683 (d202:1) | 2.10 | 2.11 | fits |
+| NotoSansArabic_ExtraCondensed-Bold.ttf | 0.403 | 39.3 | 246.8 (d155:1) | 1.340 (d053:1) | -0.671 (d202:1) | 2.01 | 2.11 | fits |
+| NotoSansArabic_ExtraCondensed-ExtraBold.ttf | 0.417 | 40.6 | 255.1 (d155:1) | 1.368 (d005:1) | -0.677 (d202:1) | 2.04 | 2.11 | fits |
+| NotoSansArabic_ExtraCondensed-ExtraLight.ttf | 0.332 | 32.4 | 202.3 (d155:1) | 1.286 (d014:1) | -0.661 (d202:1) | 1.95 | 2.11 | fits |
+| NotoSansArabic_ExtraCondensed-Light.ttf | 0.340 | 33.1 | 207.4 (d155:1) | 1.281 (d014:1) | -0.655 (d202:1) | 1.94 | 2.11 | fits |
+| NotoSansArabic_ExtraCondensed-Medium.ttf | 0.367 | 35.7 | 224.8 (d155:1) | 1.302 (d053:1) | -0.654 (d202:1) | 1.96 | 2.11 | fits |
+| NotoSansArabic_ExtraCondensed-Regular.ttf | 0.352 | 34.3 | 215.6 (d155:1) | 1.286 (d053:1) | -0.647 (d202:1) | 1.93 | 2.11 | fits |
+| NotoSansArabic_ExtraCondensed-SemiBold.ttf | 0.384 | 37.4 | 235.0 (d155:1) | 1.320 (d053:1) | -0.662 (d202:1) | 1.98 | 2.11 | fits |
+| NotoSansArabic_ExtraCondensed-Thin.ttf | 0.327 | 31.9 | 198.9 (d155:1) | 1.289 (d002:1) | -0.664 (d202:1) | 1.95 | 2.11 | fits |
+| NotoSansArabic_SemiCondensed-Black.ttf | 0.466 | 45.4 | 285.0 (d155:1) | 1.440 (d005:1) | -0.687 (d202:1) | 2.13 | 2.11 | too tight |
+| NotoSansArabic_SemiCondensed-Bold.ttf | 0.437 | 42.5 | 267.1 (d155:1) | 1.340 (d005:1) | -0.678 (d202:1) | 2.02 | 2.11 | fits |
+| NotoSansArabic_SemiCondensed-ExtraBold.ttf | 0.450 | 43.9 | 275.3 (d155:1) | 1.386 (d005:1) | -0.683 (d202:1) | 2.07 | 2.11 | fits |
+| NotoSansArabic_SemiCondensed-ExtraLight.ttf | 0.378 | 36.8 | 230.1 (d155:1) | 1.277 (d018:1) | -0.667 (d202:1) | 1.94 | 2.11 | fits |
+| NotoSansArabic_SemiCondensed-Light.ttf | 0.383 | 37.3 | 234.0 (d155:1) | 1.277 (d018:1) | -0.664 (d202:1) | 1.94 | 2.11 | fits |
+| NotoSansArabic_SemiCondensed-Medium.ttf | 0.406 | 39.5 | 248.4 (d155:1) | 1.299 (d053:1) | -0.666 (d202:1) | 1.97 | 2.11 | fits |
+| NotoSansArabic_SemiCondensed-Regular.ttf | 0.393 | 38.3 | 240.6 (d155:1) | 1.287 (d053:1) | -0.662 (d202:1) | 1.95 | 2.11 | fits |
+| NotoSansArabic_SemiCondensed-SemiBold.ttf | 0.420 | 40.9 | 257.1 (d155:1) | 1.317 (d018:1) | -0.672 (d202:1) | 1.99 | 2.11 | fits |
+| NotoSansArabic_SemiCondensed-Thin.ttf | 0.374 | 36.4 | 227.4 (d155:1) | 1.276 (d014:1) | -0.668 (d202:1) | 1.94 | 2.11 | fits |
 | Scheherazade-Bold.ttf | 0.311 | 30.3 | 191.0 (d155:1) | 1.017 (d005:1) | -0.643 (d202:1) | 1.66 | 1.69 | fits |
 | Scheherazade-Regular.ttf | 0.279 | 27.2 | 171.5 (d155:1) | 0.950 (d003:1) | -0.597 (d202:1) | 1.55 | 1.69 | fits |
+| ScheherazadeNew-Bold.ttf | 0.403 | 39.2 | 248.2 (d155:1) | 1.436 (d134:1) | -0.884 (d202:1) | 2.32 | 2.04 | too tight |
+| ScheherazadeNew-Bold.woff | 0.403 | 39.2 | 248.2 (d155:1) | 1.436 (d134:1) | -0.884 (d202:1) | 2.32 | 2.04 | too tight |
+| ScheherazadeNew-Bold.woff2 | 0.403 | 39.2 | 248.2 (d155:1) | 1.436 (d134:1) | -0.884 (d202:1) | 2.32 | 2.04 | too tight |
+| ScheherazadeNew-Medium.ttf | 0.392 | 38.2 | 241.7 (d155:1) | 1.416 (d134:1) | -0.872 (d202:1) | 2.29 | 2.04 | too tight |
+| ScheherazadeNew-Medium.woff | 0.392 | 38.2 | 241.7 (d155:1) | 1.416 (d134:1) | -0.872 (d202:1) | 2.29 | 2.04 | too tight |
+| ScheherazadeNew-Medium.woff2 | 0.392 | 38.2 | 241.7 (d155:1) | 1.416 (d134:1) | -0.872 (d202:1) | 2.29 | 2.04 | too tight |
+| ScheherazadeNew-Regular.ttf | 0.387 | 37.7 | 238.6 (d155:1) | 1.405 (d134:1) | -0.866 (d202:1) | 2.27 | 2.04 | too tight |
+| ScheherazadeNew-Regular.woff | 0.387 | 37.7 | 238.6 (d155:1) | 1.405 (d134:1) | -0.866 (d202:1) | 2.27 | 2.04 | too tight |
+| ScheherazadeNew-Regular.woff2 | 0.387 | 37.7 | 238.6 (d155:1) | 1.405 (d134:1) | -0.866 (d202:1) | 2.27 | 2.04 | too tight |
+| ScheherazadeNew-SemiBold.ttf | 0.398 | 38.7 | 245.1 (d155:1) | 1.425 (d134:1) | -0.877 (d202:1) | 2.30 | 2.04 | too tight |
+| ScheherazadeNew-SemiBold.woff | 0.398 | 38.7 | 245.1 (d155:1) | 1.425 (d134:1) | -0.877 (d202:1) | 2.30 | 2.04 | too tight |
+| ScheherazadeNew-SemiBold.woff2 | 0.398 | 38.7 | 245.1 (d155:1) | 1.425 (d134:1) | -0.877 (d202:1) | 2.30 | 2.04 | too tight |
 | _PDMS_Saleem_QuranFont Regular.ttf | 0.252 | 24.5 | 156.9 (d155:1) | 1.216 (d002:1) | -0.612 (d202:1) | 1.83 | 1.74 | too tight |
+| AmiriQuran-Regular.ttf | 0.355 | 34.5 | 217.4 (d155:1) | 1.814 (d008:1) | -0.986 (d202:1) | 2.80 | 2.45 | too tight |
 | AmiriQuran.ttf | 0.355 | 34.5 | 217.4 (d155:1) | 1.814 (d008:1) | -0.986 (d202:1) | 2.80 | 2.45 | too tight |
 | AmiriQuranColored.ttf | 0.355 | 34.5 | 217.4 (d155:1) | 1.814 (d008:1) | -0.986 (d202:1) | 2.80 | 2.45 | too tight |
 | Al Qalam Quran Majeed Web Regular.ttf | 0.319 | 31.1 | 200.4 (d155:1) | 1.298 (d010:1) | -0.687 (d202:1) | 1.98 | 1.74 | too tight |
 | Katibeh-Regular.ttf | 0.314 | 30.6 | 192.0 (d155:1) | 1.071 (d159:1) | -0.776 (d060:1) | 1.85 | 1.20 | too tight |
 | font-arabic2.woff2 | 0.277 | 27.0 | 168.3 (d155:1) | 0.831 (d010:1) | -0.447 (d135:1) | 1.28 | 1.09 | too tight |
 | MUHAMMADI QURANIC FONT.ttf | 0.279 | 27.2 | 173.9 (d155:1) | 1.067 (d003:1) | -0.637 (d060:1) | 1.70 | 1.22 | too tight |
-| NotoNaskhArabic-Regular.ttf | 0.372 | 36.3 | 225.3 (d155:1) | 1.082 (d010:1) | -0.569 (d207:1) | 1.65 | 1.70 | fits |
 | KFGQPC Uthman Taha Naskh Regular.ttf | 0.330 | 32.1 | 204.1 (d155:1) | 1.132 (d010:1) | -0.560 (d098:2) | 1.69 | 1.68 | too tight |
 | UthmanTN1.otf | 0.330 | 32.1 | 204.1 (d155:1) | 1.132 (d010:1) | -0.560 (d098:2) | 1.69 | 1.68 | too tight |
 | UthmanicHafs_V22.ttf | 0.338 | 32.9 | 214.4 (d155:1) | 1.158 (d008:1) | -0.605 (d098:2) | 1.76 | 1.76 | too tight |
