@@ -2,7 +2,7 @@
 
 About your text only. No fonts needed.
 
-302 text line(s) from input/arabic-lines.json (302 entries, group key 'dua'); 41 Arabic font(s) from fonts/. Reference Qur'an texts: imlaei-script-ayah-by-ayah (Imlaei) (6,236 verses).
+302 text line(s) from input/arabic-lines.json (302 entries, group key 'dua'); 37 Arabic font(s) from fonts/. Reference Qur'an texts: imlaei-script-ayah-by-ayah (Imlaei) (6,236 verses).
 
 ## T1. What is wrong with my text? (every issue, with the line IDs)
 

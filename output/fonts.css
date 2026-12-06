@@ -212,77 +212,49 @@
   unicode-range: U+0020,U+0028-002A,U+002C,U+0033,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
 }
 
-/* #31 UthmanicHafs_V22.ttf */
-@font-face {
-  font-family: "UthmanicHafs_V22";
-  src: url("../fonts/UthmanicHafs_V22.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-0029,U+0033,U+00A0,U+060C,U+061F,U+0621,U+0623-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #32 KFGQPC Uthmanic Script HAFS Regular.otf */
+/* #31 KFGQPC Uthmanic Script HAFS Regular.otf */
 @font-face {
   font-family: "KFGQPC Uthmanic Script HAFS Regular";
   src: url("../fonts/KFGQPC Uthmanic Script HAFS Regular.otf") format("opentype");
   unicode-range: U+0020,U+0033,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
 }
 
-/* #33 KFGQPCNastaleeq-Regular.ttf */
+/* #32 KFGQPCNastaleeq-Regular.ttf */
 @font-face {
   font-family: "KFGQPCNastaleeq-Regular";
   src: url("../fonts/KFGQPCNastaleeq-Regular.ttf") format("truetype");
   unicode-range: U+0020,U+0033,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
 }
 
-/* #34 AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf */
+/* #33 AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf */
 @font-face {
   font-family: "AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL";
   src: url("../fonts/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf") format("truetype");
   unicode-range: U+0020,U+0028-0029,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
 }
 
-/* #35 font.ttf */
-@font-face {
-  font-family: "font";
-  src: url("../fonts/font.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-0029,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #36 Indopak Nastaleeq font.ttf */
-@font-face {
-  font-family: "Indopak Nastaleeq font";
-  src: url("../fonts/Indopak Nastaleeq font.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-0029,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #37 Indopak Nastaleeq.ttf */
-@font-face {
-  font-family: "Indopak Nastaleeq";
-  src: url("../fonts/Indopak Nastaleeq.ttf") format("truetype");
-  unicode-range: U+0020,U+0028-0029,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
-}
-
-/* #38 me_quran_volt_newmet.ttf */
+/* #34 me_quran_volt_newmet.ttf */
 @font-face {
   font-family: "me_quran_volt_newmet";
   src: url("../fonts/me_quran_volt_newmet.ttf") format("truetype");
   unicode-range: U+0020,U+060C,U+061F,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
 }
 
-/* #39 DigitalKhattV2.otf */
+/* #35 DigitalKhattV2.otf */
 @font-face {
   font-family: "DigitalKhattV2";
   src: url("../fonts/DigitalKhattV2.otf") format("opentype");
   unicode-range: U+0020,U+0621-063A,U+0640-0652,U+0666-0667,U+0670-0671,U+06D6-06D7,U+06DA,U+06E1;
 }
 
-/* #40 DigitalKhattIndoPak.otf */
+/* #36 DigitalKhattIndoPak.otf */
 @font-face {
   font-family: "DigitalKhattIndoPak";
   src: url("../fonts/DigitalKhattIndoPak.otf") format("opentype");
   unicode-range: U+0020,U+0621-063A,U+0640-0652,U+0657,U+0666-0667,U+0670-0671,U+06D6,U+06DA;
 }
 
-/* #41 KacstBook.ttf */
+/* #37 KacstBook.ttf */
 @font-face {
   font-family: "KacstBook";
   src: url("../fonts/KacstBook.ttf") format("truetype");

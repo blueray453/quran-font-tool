@@ -2,7 +2,7 @@
 
 Interactive: move the axes of each variable font, see the result and copy the CSS.
 
-302 text line(s) from input/arabic-lines.json (302 entries, group key 'dua'); 41 Arabic font(s) from fonts/. Reference Qur'an texts: imlaei-script-ayah-by-ayah (Imlaei) (6,236 verses).
+302 text line(s) from input/arabic-lines.json (302 entries, group key 'dua'); 37 Arabic font(s) from fonts/. Reference Qur'an texts: imlaei-script-ayah-by-ayah (Imlaei) (6,236 verses).
 
 ## V1. What axes does each variable font have, and how does it look when I change them?
 
