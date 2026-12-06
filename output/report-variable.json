@@ -1,30 +1,26 @@
 {
   "meta": {
-    "summary": "302 text line(s) from input/arabic-lines.json (302 entries, group key 'dua'); 110 Arabic font(s) from fonts/. Skipped: fontawesome-webfont.woff2 (no Arabic letters). Reference Qur'an texts: imlaei-script-ayah-by-ayah (Imlaei) (6,236 verses).",
+    "summary": "302 text line(s) from input/arabic-lines.json (302 entries, group key 'dua'); 41 Arabic font(s) from fonts/. Reference Qur'an texts: imlaei-script-ayah-by-ayah (Imlaei) (6,236 verses).",
     "fonts": [
       "_PDMS_Saleem_QuranFont Regular.ttf",
+      "Al Mushaf Quran.ttf",
       "Al Qalam Quran Majeed Web Regular.ttf",
       "AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf",
+      "Amiri-Bold.ttf",
+      "Amiri-BoldItalic.ttf",
+      "Amiri-Italic.ttf",
       "Amiri-Regular.ttf",
       "AmiriQuran-Regular.ttf",
       "AmiriQuran.ttf",
       "AmiriQuranColored.ttf",
       "DigitalKhattIndoPak.otf",
       "DigitalKhattV2.otf",
-      "font-arabic2.woff2",
       "font.ttf",
       "Harmattan-Bold.ttf",
-      "Harmattan-Bold.woff",
-      "Harmattan-Bold.woff2",
       "Harmattan-Medium.ttf",
-      "Harmattan-Medium.woff",
-      "Harmattan-Medium.woff2",
       "Harmattan-Regular.ttf",
-      "Harmattan-Regular.woff",
-      "Harmattan-Regular.woff2",
       "Harmattan-SemiBold.ttf",
-      "Harmattan-SemiBold.woff",
-      "Harmattan-SemiBold.woff2",
+      "Indopak Nastaleeq font.ttf",
       "Indopak Nastaleeq.ttf",
       "KacstBook.ttf",
       "Katibeh-Regular.ttf",
@@ -32,86 +28,21 @@
       "KFGQPC Uthmanic Script HAFS Regular.otf",
       "KFGQPCNastaleeq-Regular.ttf",
       "Lateef-Bold.ttf",
-      "Lateef-Bold.woff",
-      "Lateef-Bold.woff2",
       "Lateef-ExtraBold.ttf",
-      "Lateef-ExtraBold.woff",
-      "Lateef-ExtraBold.woff2",
       "Lateef-ExtraLight.ttf",
-      "Lateef-ExtraLight.woff",
-      "Lateef-ExtraLight.woff2",
       "Lateef-Light.ttf",
-      "Lateef-Light.woff",
-      "Lateef-Light.woff2",
       "Lateef-Medium.ttf",
-      "Lateef-Medium.woff",
-      "Lateef-Medium.woff2",
       "Lateef-Regular.ttf",
-      "Lateef-Regular.woff",
-      "Lateef-Regular.woff2",
       "Lateef-SemiBold.ttf",
-      "Lateef-SemiBold.woff",
-      "Lateef-SemiBold.woff2",
+      "MarkaziText-VariableFont_wght.ttf",
       "me_quran_volt_newmet.ttf",
       "MUHAMMADI QURANIC FONT.ttf",
-      "NotoNaskhArabic-Bold.ttf",
-      "NotoNaskhArabic-Medium.ttf",
-      "NotoNaskhArabic-Regular.ttf",
-      "NotoNaskhArabic-SemiBold.ttf",
       "NotoNaskhArabic-VariableFont_wght.ttf",
-      "NotoSansArabic-Black.ttf",
-      "NotoSansArabic-Bold.ttf",
-      "NotoSansArabic-ExtraBold.ttf",
-      "NotoSansArabic-ExtraLight.ttf",
-      "NotoSansArabic-Light.ttf",
-      "NotoSansArabic-Medium.ttf",
-      "NotoSansArabic-Regular.ttf",
-      "NotoSansArabic-SemiBold.ttf",
-      "NotoSansArabic-Thin.ttf",
-      "NotoSansArabic-VariableFont_wdth,wght.ttf",
-      "NotoSansArabic_Condensed-Black.ttf",
-      "NotoSansArabic_Condensed-Bold.ttf",
-      "NotoSansArabic_Condensed-ExtraBold.ttf",
-      "NotoSansArabic_Condensed-ExtraLight.ttf",
-      "NotoSansArabic_Condensed-Light.ttf",
-      "NotoSansArabic_Condensed-Medium.ttf",
-      "NotoSansArabic_Condensed-Regular.ttf",
-      "NotoSansArabic_Condensed-SemiBold.ttf",
-      "NotoSansArabic_Condensed-Thin.ttf",
-      "NotoSansArabic_ExtraCondensed-Black.ttf",
-      "NotoSansArabic_ExtraCondensed-Bold.ttf",
-      "NotoSansArabic_ExtraCondensed-ExtraBold.ttf",
-      "NotoSansArabic_ExtraCondensed-ExtraLight.ttf",
-      "NotoSansArabic_ExtraCondensed-Light.ttf",
-      "NotoSansArabic_ExtraCondensed-Medium.ttf",
-      "NotoSansArabic_ExtraCondensed-Regular.ttf",
-      "NotoSansArabic_ExtraCondensed-SemiBold.ttf",
-      "NotoSansArabic_ExtraCondensed-Thin.ttf",
-      "NotoSansArabic_SemiCondensed-Black.ttf",
-      "NotoSansArabic_SemiCondensed-Bold.ttf",
-      "NotoSansArabic_SemiCondensed-ExtraBold.ttf",
-      "NotoSansArabic_SemiCondensed-ExtraLight.ttf",
-      "NotoSansArabic_SemiCondensed-Light.ttf",
-      "NotoSansArabic_SemiCondensed-Medium.ttf",
-      "NotoSansArabic_SemiCondensed-Regular.ttf",
-      "NotoSansArabic_SemiCondensed-SemiBold.ttf",
-      "NotoSansArabic_SemiCondensed-Thin.ttf",
-      "Scheherazade-Bold.ttf",
-      "Scheherazade-Regular.ttf",
       "ScheherazadeNew-Bold.ttf",
-      "ScheherazadeNew-Bold.woff",
-      "ScheherazadeNew-Bold.woff2",
       "ScheherazadeNew-Medium.ttf",
-      "ScheherazadeNew-Medium.woff",
-      "ScheherazadeNew-Medium.woff2",
       "ScheherazadeNew-Regular.ttf",
-      "ScheherazadeNew-Regular.woff",
-      "ScheherazadeNew-Regular.woff2",
       "ScheherazadeNew-SemiBold.ttf",
-      "ScheherazadeNew-SemiBold.woff",
-      "ScheherazadeNew-SemiBold.woff2",
-      "UthmanicHafs_V22.ttf",
-      "UthmanTN1.otf"
+      "UthmanicHafs_V22.ttf"
     ],
     "version": "2.2.0",
     "weights": {
@@ -145,12 +76,12 @@
     {
       "id": "V1",
       "question": "What axes does each variable font have, and how does it look when I change them?",
-      "answer": "2 variable font(s): NotoNaskhArabic-VariableFont_wght.ttf (wght 400–700); NotoSansArabic-VariableFont_wdth,wght.ttf (wght 100–900, wdth 62.5–100).",
+      "answer": "2 variable font(s): MarkaziText-VariableFont_wght.ttf (wght 400–700); NotoNaskhArabic-VariableFont_wght.ttf (wght 400–700).",
       "status": "info",
       "details": [],
       "data": [
         {
-          "font": "NotoNaskhArabic-VariableFont_wght.ttf",
+          "font": "MarkaziText-VariableFont_wght.ttf",
           "axes": [
             {
               "tag": "wght",
@@ -189,87 +120,40 @@
           ]
         },
         {
-          "font": "NotoSansArabic-VariableFont_wdth,wght.ttf",
+          "font": "NotoNaskhArabic-VariableFont_wght.ttf",
           "axes": [
             {
               "tag": "wght",
               "name": "Weight",
-              "min": 100.0,
+              "min": 400.0,
               "def": 400.0,
-              "max": 900.0,
+              "max": 700.0,
               "step": 1
-            },
-            {
-              "tag": "wdth",
-              "name": "Width",
-              "min": 62.5,
-              "def": 100.0,
-              "max": 100.0,
-              "step": 0.5
             }
           ],
           "named_instances": [
             {
-              "name": "Thin",
-              "coords": {
-                "wght": 100.0,
-                "wdth": 100.0
-              }
-            },
-            {
-              "name": "ExtraLight",
-              "coords": {
-                "wght": 200.0,
-                "wdth": 100.0
-              }
-            },
-            {
-              "name": "Light",
-              "coords": {
-                "wght": 300.0,
-                "wdth": 100.0
-              }
-            },
-            {
               "name": "Regular",
               "coords": {
-                "wght": 400.0,
-                "wdth": 100.0
+                "wght": 400.0
               }
             },
             {
               "name": "Medium",
               "coords": {
-                "wght": 500.0,
-                "wdth": 100.0
+                "wght": 500.0
               }
             },
             {
               "name": "SemiBold",
               "coords": {
-                "wght": 600.0,
-                "wdth": 100.0
+                "wght": 600.0
               }
             },
             {
               "name": "Bold",
               "coords": {
-                "wght": 700.0,
-                "wdth": 100.0
-              }
-            },
-            {
-              "name": "ExtraBold",
-              "coords": {
-                "wght": 800.0,
-                "wdth": 100.0
-              }
-            },
-            {
-              "name": "Black",
-              "coords": {
-                "wght": 900.0,
-                "wdth": 100.0
+                "wght": 700.0
               }
             }
           ]
